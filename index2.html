@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Builder — Grade 3 Spelling Adventure</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for playful storybook headings & Nunito for clear legibility -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --font-display: 'Fredoka', cursive, sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            user-select: none;
+            overflow-x: hidden;
+            background-color: #87CEEB;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: var(--font-display);
+        }
+
+        /* Default Craftpix-inspired Illustrated Storybook Meadow Backdrop */
+        .storybook-bg {
+            background: linear-gradient(180deg, #56CCF2 0%, #9BE2FE 55%, #C8F4FF 100%);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* 3D Glossy / Wooden Vector Tile Styling */
+        .letter-tile {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, opacity 0.2s ease;
+            box-shadow: 0 6px 0 #b45309, 0 10px 16px rgba(0, 0, 0, 0.22);
+            background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%);
+            border: 3px solid #FFFBEB;
+            position: relative;
+        }
+
+        .letter-tile::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 8%;
+            width: 84%;
+            height: 28%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 100%);
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .letter-tile:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 10px 0 #b45309, 0 14px 20px rgba(0, 0, 0, 0.26);
+        }
+
+        .letter-tile:active:not(:disabled) {
+            transform: translateY(3px) scale(0.97);
+            box-shadow: 0 2px 0 #b45309, 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Custom Image Tile mode (transparent wrapper when user uploads full Craftpix tile PNG/SVG) */
+        .letter-tile-custom {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22));
+        }
+        .letter-tile-custom::after {
+            display: none;
+        }
+        .letter-tile-custom:hover:not(:disabled) {
+            transform: translateY(-5px) scale(1.06);
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.28));
+        }
+
+        /* Empty Slot Styling */
+        .letter-slot {
+            box-shadow: inset 0 4px 8px rgba(120, 53, 15, 0.28), 0 3px 0 rgba(255, 255, 255, 0.85);
+            transition: all 0.2s ease;
+        }
+
+        .letter-slot-active {
+            border-color: #3B82F6 !important;
+            background-color: rgba(219, 234, 254, 0.85) !important;
+            transform: scale(1.04);
+        }
+
+        /* Error Shake Animation */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px) rotate(-2deg); }
+            40% { transform: translateX(7px) rotate(2deg); }
+            60% { transform: translateX(-5px) rotate(-1deg); }
+            80% { transform: translateX(5px) rotate(1deg); }
+        }
+
+        .tile-wrong {
+            animation: gentleShake 0.45s ease-in-out;
+            background: linear-gradient(180deg, #FCA5A5 0%, #EF4444 100%) !important;
+            box-shadow: 0 6px 0 #991B1B, 0 10px 15px rgba(239, 68, 68, 0.35) !important;
+            border-color: #FEE2E2 !important;
+            color: #FFFFFF !important;
+        }
+
+        .tile-wrong-custom {
+            animation: gentleShake 0.45s ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.95)) sepia(0.5) hue-rotate(-50deg) saturate(3) !important;
+        }
+
+        /* Celebration Pop Animation */
+        @keyframes popBounce {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Floating clouds */
+        @keyframes driftCloud {
+            0% { transform: translateX(-10vw); }
+            100% { transform: translateX(110vw); }
+        }
+        .cloud-drift-1 { animation: driftCloud 55s linear infinite; }
+        .cloud-drift-2 { animation: driftCloud 75s linear infinite; animation-delay: -25s; }
+
+        /* Tactile Chunky Game Buttons */
+        .btn-chunky {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn-chunky:active {
+            transform: translateY(3px);
+        }
+
+        /* Custom Scrollbar for Teacher & Asset tables */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.4);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col storybook-bg text-slate-800" id="app-body">
+
+    <!-- Decorative Vector Storybook Backdrop (Hidden if custom background uploaded) -->
+    <div id="default-scenery" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Sun -->
+        <div class="absolute top-16 right-12 w-24 h-24 rounded-full bg-amber-300 opacity-90 shadow-[0_0_50px_rgba(253,224,71,0.8)]"></div>
+        <!-- Animated Clouds -->
+        <svg class="cloud-drift-1 absolute top-20 left-0 w-44 h-20 text-white opacity-85" viewBox="0 0 200 90" fill="currentColor">
+            <path d="M45 75h110a30 30 0 0 0 5-59.5A45 45 0 0 0 73 18a35 35 0 0 0-28 57z"/>
+        </svg>
+        <svg class="cloud-drift-2 absolute top-36 left-0 w-56 h-24 text-white opacity-75" viewBox="0 0 200 90" fill="currentColor">
+            <path d="M45 75h110a30 30 0 0 0 5-59.5A45 45 0 0 0 73 18a35 35 0 0 0-28 57z"/>
+        </svg>
+        <!-- Rolling Green Hills -->
+        <svg class="absolute bottom-0 left-0 w-full h-48 md:h-64" preserveAspectRatio="none" viewBox="0 0 1440 320">
+            <path fill="#65A30D" d="M0,192L80,181.3C160,171,320,149,480,165.3C640,181,800,235,960,234.7C1120,235,1280,181,1360,154.7L1440,128L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+            <path fill="#84CC16" d="M0,224L120,213.3C240,203,480,181,720,192C960,203,1200,245,1320,266.7L1440,288L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+        </svg>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 bg-white/90 backdrop-blur-md border-b-4 border-amber-300 shadow-md px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 border-2 border-white shadow-md flex items-center justify-center text-white font-display font-bold text-2xl rotate-[-4deg]">
+                    A
+                </div>
+                <div>
+                    <h1 class="text-2xl font-display font-bold text-slate-800 leading-none tracking-tight">
+                        Alphabet <span class="text-orange-500">Builder</span>
+                    </h1>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-0.5">Grade 3 Spelling Quest</p>
+                </div>
+            </div>
+
+            <!-- 3 Main Mode Tabs -->
+            <nav class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-200">
+                <button onclick="switchMode('play')" id="nav-play"
+                    class="px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 transition-all bg-emerald-500 text-white shadow-[0_3px_0_#047857]">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Student Play</span>
+                </button>
+                <button onclick="switchMode('teacher')" id="nav-teacher"
+                    class="px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Teacher Dictionary</span>
+                </button>
+                <button onclick="switchMode('assets')" id="nav-assets"
+                    class="px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-images"></i>
+                    <span>Craftpix Asset Editor</span>
+                </button>
+            </nav>
+
+            <!-- Sound & Speech Quick Controls -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleSoundEffects()" id="btn-sfx-toggle" title="Toggle Sound Effects"
+                    class="w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 border-2 border-sky-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-volume-high" id="icon-sfx"></i>
+                </button>
+                <div class="hidden md:flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-800">
+                    <i class="fa-solid fa-gauge-high text-amber-500"></i>
+                    <label for="speech-rate">Voice:</label>
+                    <select id="speech-rate" class="bg-transparent font-extrabold text-amber-900 focus:outline-none cursor-pointer">
+                        <option value="0.7">Slow</option>
+                        <option value="0.9" selected>Normal</option>
+                        <option value="1.1">Fast</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Non-blocking Toast / Notification Banner -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: STUDENT PLAY MODE                                             -->
+    <!-- ===================================================================== -->
+    <main id="view-play" class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+        
+        <!-- Top HUD Bar: Progress, Difficulty Badge, Timer, Score -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-300 shadow-lg p-3.5 mb-5 flex flex-wrap items-center justify-between gap-4">
+            <!-- Round Progress -->
+            <div class="flex items-center gap-3">
+                <div class="bg-sky-100 text-sky-800 font-display font-bold px-3.5 py-1.5 rounded-2xl border-2 border-sky-300 text-sm sm:text-base">
+                    Word <span id="hud-word-num">1</span> / <span id="hud-word-total">12</span>
+                </div>
+                <span id="hud-difficulty" class="px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-700 border-2 border-emerald-300">
+                    Easy • 1x
+                </span>
+            </div>
+
+            <!-- Live Timer & Accuracy Indicator -->
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-slate-100 px-3.5 py-1.5 rounded-2xl border-2 border-slate-200">
+                    <i class="fa-regular fa-clock text-orange-500 text-lg"></i>
+                    <span id="hud-timer" class="font-display font-bold text-slate-700 text-lg tabular-nums">00s</span>
+                </div>
+                <div class="flex items-center gap-2 bg-amber-100 px-4 py-1.5 rounded-2xl border-2 border-amber-300 shadow-inner">
+                    <i class="fa-solid fa-star text-amber-500 text-lg"></i>
+                    <span class="text-xs font-extrabold uppercase text-amber-700">Score</span>
+                    <span id="hud-score" class="font-display font-bold text-amber-900 text-xl tabular-nums">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Gameplay Card -->
+        <div id="gameplay-board" class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-white shadow-2xl p-6 sm:p-8 flex flex-col items-center relative overflow-hidden">
+            
+            <!-- Audio Controls & Sentence Clue Box -->
+            <div class="w-full max-w-3xl bg-gradient-to-b from-sky-50 to-indigo-50/70 rounded-3xl border-3 border-sky-200 p-5 mb-6 text-center shadow-sm">
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
+                    <button onclick="speakTargetWord()"
+                        class="btn-chunky px-5 py-2.5 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 text-white font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#1D4ED8] border-2 border-sky-200 flex items-center gap-2.5 hover:brightness-105">
+                        <i class="fa-solid fa-volume-high text-xl animate-pulse"></i>
+                        <span>Hear Word</span>
+                    </button>
+                    <button onclick="speakClueSentence()"
+                        class="btn-chunky px-4 py-2.5 rounded-2xl bg-white hover:bg-sky-50 text-sky-700 font-display font-semibold text-sm sm:text-base shadow-[0_4px_0_#BAE6FD] border-2 border-sky-300 flex items-center gap-2">
+                        <i class="fa-solid fa-comment-dots text-sky-500"></i>
+                        <span>Hear Clue</span>
+                    </button>
+                </div>
+
+                <!-- Clue Display -->
+                <p id="clue-text" class="text-xl sm:text-2xl font-bold text-slate-700 leading-relaxed">
+                    "Loading your Grade 3 spelling adventure..."
+                </p>
+                <p class="text-xs font-bold text-slate-400 mt-2">
+                    <i class="fa-solid fa-keyboard mr-1"></i> Tip: Click letter tiles OR type directly on your keyboard!
+                </p>
+            </div>
+
+            <!-- Answer Letter Slots Row -->
+            <div class="w-full flex flex-col items-center mb-7">
+                <div id="answer-slots-container" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 min-h-[76px] p-3 rounded-3xl bg-amber-100/70 border-2 border-dashed border-amber-300">
+                    <!-- Dynamic Slots Injected Here -->
+                </div>
+                <div id="feedback-message" class="h-7 mt-2 text-sm sm:text-base font-extrabold text-center transition-all"></div>
+            </div>
+
+            <!-- Scrambled Letter Tile Pool -->
+            <div class="w-full max-w-3xl bg-amber-50/90 rounded-3xl border-3 border-amber-200 p-5 mb-6 shadow-inner">
+                <div class="text-center text-xs font-extrabold uppercase tracking-wider text-amber-700/80 mb-3">
+                    Letter Tiles — Tap or Type to Spell
+                </div>
+                <div id="letter-pool-container" class="flex flex-wrap items-center justify-center gap-3 min-h-[74px]">
+                    <!-- Dynamic Scrambled Tiles Injected Here -->
+                </div>
+            </div>
+
+            <!-- Bottom Action Bar -->
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+                <button onclick="clearCurrentAttempt()"
+                    class="btn-chunky px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-display font-bold text-base shadow-[0_4px_0_#94A3B8] flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Clear</span>
+                </button>
+
+                <button onclick="removeLastLetter()"
+                    class="btn-chunky px-5 py-3 rounded-2xl bg-amber-200 hover:bg-amber-300 text-amber-900 font-display font-bold text-base shadow-[0_4px_0_#D97706] flex items-center gap-2">
+                    <i class="fa-solid fa-delete-left"></i>
+                    <span>Backspace</span>
+                </button>
+
+                <button onclick="submitWordCheck()" id="btn-submit-word"
+                    class="btn-chunky px-8 py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 hover:brightness-105 text-white font-display font-bold text-lg shadow-[0_5px_0_#047857] border-2 border-emerald-200 flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Check Spelling</span>
+                </button>
+
+                <button onclick="skipToNextWord()"
+                    class="btn-chunky px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-500 font-display font-semibold text-sm border-2 border-slate-200 shadow-[0_3px_0_#CBD5E1] flex items-center gap-1.5"
+                    title="Skip this word">
+                    <span>Skip</span>
+                    <i class="fa-solid fa-forward"></i>
+                </button>
+            </div>
+
+            <!-- Word Solved Score Breakdown Overlay -->
+            <div id="word-success-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md z-20 flex flex-col items-center justify-center p-6 text-center">
+                <div class="animate-pop max-w-md w-full bg-gradient-to-b from-amber-50 to-white rounded-3xl border-4 border-amber-400 p-6 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-emerald-500 text-white flex items-center justify-center text-3xl shadow-lg">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-3xl font-display font-bold text-emerald-600 mb-1">Awesome Job!</h2>
+                    <p class="text-slate-600 font-bold mb-4">You spelled <span id="solved-word-label" class="text-orange-600 uppercase tracking-wider font-black">WORD</span>!</p>
+
+                    <!-- Score Breakdown Card -->
+                    <div class="bg-slate-50 rounded-2xl border-2 border-slate-200 p-4 mb-5 space-y-2 text-sm sm:text-base">
+                        <div class="flex justify-between items-center font-bold text-slate-700">
+                            <span>Base × Difficulty (<span id="breakdown-mult">1x</span>)</span>
+                            <span class="text-slate-900 font-extrabold" id="breakdown-base">+100</span>
+                        </div>
+                        <div class="flex justify-between items-center font-bold text-sky-700">
+                            <span><i class="fa-solid fa-bullseye mr-1"></i> Accuracy Bonus</span>
+                            <span class="font-extrabold" id="breakdown-accuracy">+50</span>
+                        </div>
+                        <div class="flex justify-between items-center font-bold text-amber-600">
+                            <span><i class="fa-solid fa-bolt mr-1"></i> Speed Bonus (<span id="breakdown-time">8s</span>)</span>
+                            <span class="font-extrabold" id="breakdown-speed">+50</span>
+                        </div>
+                        <div class="border-t-2 border-dashed border-slate-300 pt-2 flex justify-between items-center text-lg font-display font-bold text-emerald-600">
+                            <span>Word Total</span>
+                            <span id="breakdown-total">+200 pts</span>
+                        </div>
+                    </div>
+
+                    <button onclick="advanceAfterSuccess()" id="btn-next-word"
+                        class="btn-chunky w-full py-3.5 rounded-2xl bg-gradient-to-b from-orange-400 to-orange-600 text-white font-display font-bold text-xl shadow-[0_5px_0_#C2410C] border-2 border-orange-200 flex items-center justify-center gap-2">
+                        <span>Next Word</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- End of Session Summary Screen -->
+        <div id="session-summary-board" class="hidden bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-amber-300 shadow-2xl p-8 text-center animate-pop">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-b from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl shadow-lg rotate-3">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <h2 class="text-4xl font-display font-bold text-slate-800 mb-2">Quest Complete!</h2>
+            <p class="text-slate-600 font-bold text-lg mb-6">Here is how you did on your Grade 3 Spelling Challenge:</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+                <div class="bg-amber-50 border-3 border-amber-300 rounded-3xl p-4">
+                    <div class="text-xs font-extrabold uppercase text-amber-700 mb-1">Final Score</div>
+                    <div id="summary-total-score" class="text-3xl font-display font-bold text-amber-600">0</div>
+                </div>
+                <div class="bg-sky-50 border-3 border-sky-300 rounded-3xl p-4">
+                    <div class="text-xs font-extrabold uppercase text-sky-700 mb-1">Accuracy</div>
+                    <div id="summary-accuracy" class="text-3xl font-display font-bold text-sky-600">100%</div>
+                </div>
+                <div class="bg-emerald-50 border-3 border-emerald-300 rounded-3xl p-4">
+                    <div class="text-xs font-extrabold uppercase text-emerald-700 mb-1">Words Mastered</div>
+                    <div id="summary-mastered" class="text-3xl font-display font-bold text-emerald-600">12 / 12</div>
+                </div>
+            </div>
+
+            <!-- Mastered Words Badges -->
+            <div class="max-w-2xl mx-auto mb-8">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3">Words Practiced</h3>
+                <div id="summary-word-list" class="flex flex-wrap justify-center gap-2"></div>
+            </div>
+
+            <button onclick="startNewGameSession()"
+                class="btn-chunky px-8 py-4 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold text-xl shadow-[0_5px_0_#047857] border-2 border-emerald-200 inline-flex items-center gap-3">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Play Again</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: TEACHER WORD DICTIONARY SETUP                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-teacher" class="hidden relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-sky-300 shadow-2xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-5 mb-6">
+                <div>
+                    <h2 class="text-3xl font-display font-bold text-slate-800 flex items-center gap-2.5">
+                        <i class="fa-solid fa-chalkboard-user text-sky-500"></i>
+                        <span>Teacher Word Dictionary</span>
+                    </h2>
+                    <p class="text-slate-500 font-semibold text-sm mt-1">
+                        Customize the Grade 3 spelling list, difficulty multipliers, and spoken/written sentence clues.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="toggleBulkImportModal()"
+                        class="btn-chunky px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-display font-semibold text-sm border-2 border-indigo-300 flex items-center gap-2">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>Bulk Import</span>
+                    </button>
+                    <button onclick="resetDefaultDictionary()"
+                        class="btn-chunky px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-display font-semibold text-sm border-2 border-rose-300 flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Reset Default Grade 3 List</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add / Edit Word Form -->
+            <form id="teacher-word-form" onsubmit="handleSaveWord(event)" class="bg-sky-50/80 rounded-2xl border-2 border-sky-200 p-4 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <input type="hidden" id="edit-word-index" value="-1">
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Spelling Word (A–Z)</label>
+                    <input type="text" id="input-word" required placeholder="e.g. dolphin" maxlength="16"
+                        class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none font-bold uppercase text-slate-800 bg-white">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Difficulty</label>
+                    <select id="input-difficulty"
+                        class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none font-bold text-slate-800 bg-white">
+                        <option value="Easy">Easy (1x)</option>
+                        <option value="Medium">Medium (1.5x)</option>
+                        <option value="Hard">Hard (2x)</option>
+                    </select>
+                </div>
+                <div class="md:col-span-5">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Clue Sentence (use ___ for blank)</label>
+                    <input type="text" id="input-clue" required placeholder="e.g. A smart ___ leaped over the ocean wave."
+                        class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none font-semibold text-slate-800 bg-white">
+                </div>
+                <div class="md:col-span-2 flex gap-2">
+                    <button type="submit" id="btn-save-word"
+                        class="btn-chunky w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold shadow-[0_3px_0_#047857] flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i>
+                        <span id="btn-save-word-text">Add</span>
+                    </button>
+                    <button type="button" id="btn-cancel-edit" onclick="cancelEditWord()" class="hidden px-3 py-2.5 rounded-xl bg-slate-300 text-slate-700 font-bold">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Bulk Import Drawer -->
+            <div id="bulk-import-box" class="hidden bg-indigo-50 rounded-2xl border-2 border-indigo-200 p-4 mb-6">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-display font-bold text-indigo-900">Quick Bulk Import</h3>
+                    <button onclick="toggleBulkImportModal()" class="text-indigo-500 hover:text-indigo-800"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <p class="text-xs font-bold text-indigo-700 mb-2">
+                    Paste one word per line using the format: <code class="bg-white px-1.5 py-0.5 rounded border border-indigo-200">word | difficulty | clue sentence</code>
+                </p>
+                <textarea id="bulk-import-textarea" rows="4" placeholder="planet | Easy | Earth is the third ___ from the sun.&#10;journey | Medium | We packed our bags for a long ___.&#10;neighbor | Hard | Our friendly ___ waved from across the street."
+                    class="w-full p-3 rounded-xl border-2 border-indigo-300 font-mono text-xs sm:text-sm focus:outline-none focus:border-indigo-500 mb-3"></textarea>
+                <div class="flex justify-end gap-2">
+                    <button onclick="processBulkImport()" class="btn-chunky px-5 py-2 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm shadow-[0_3px_0_#3730A3]">
+                        Import Words
+                    </button>
+                </div>
+            </div>
+
+            <!-- Word List Table -->
+            <div class="overflow-x-auto rounded-2xl border-2 border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-xs font-extrabold uppercase tracking-wider border-b-2 border-slate-200">
+                            <th class="py-3 px-4">#</th>
+                            <th class="py-3 px-4">Word</th>
+                            <th class="py-3 px-4">Difficulty</th>
+                            <th class="py-3 px-4">Clue Sentence</th>
+                            <th class="py-3 px-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dictionary-table-body" class="divide-y divide-slate-100 text-sm font-semibold">
+                        <!-- Dynamic Rows -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 3: CRAFTPIX ASSET DROP-IN EDITOR                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-assets" class="hidden relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-amber-300 shadow-2xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-5 mb-6">
+                <div>
+                    <h2 class="text-3xl font-display font-bold text-slate-800 flex items-center gap-2.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+                        <span>Craftpix Asset Drop-In Editor</span>
+                    </h2>
+                    <p class="text-slate-500 font-semibold text-sm mt-1">
+                        Drop your downloaded PNG or SVG files from the Craftpix Alphabet Vector Asset Kit. Files are auto-mapped to A–Z by filename!
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="asset-storage-badge" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-extrabold border border-slate-200">
+                        0 / 26 Custom Letters Mapped
+                    </span>
+                    <button onclick="clearAllCustomAssets()"
+                        class="btn-chunky px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-display font-semibold text-sm border-2 border-rose-300 flex items-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Clear All Assets</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bulk Smart Dropzone + Optional Theme Extras -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+                <!-- Smart Bulk A-Z Dropzone -->
+                <div id="bulk-asset-dropzone"
+                    onclick="document.getElementById('bulk-asset-input').click()"
+                    class="lg:col-span-2 border-4 border-dashed border-amber-400 hover:border-orange-500 bg-amber-50/70 hover:bg-amber-100/70 rounded-3xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center min-h-[170px]">
+                    <input type="file" id="bulk-asset-input" multiple accept="image/png,image/svg+xml,image/webp,image/jpeg" class="hidden" onchange="handleBulkAssetFiles(this.files)">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-400 text-white flex items-center justify-center text-2xl shadow-md mb-3">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-800">Bulk Drop Craftpix Letter PNGs / SVGs Here</h3>
+                    <p class="text-sm font-semibold text-slate-600 max-w-lg mt-1">
+                        Select or drag multiple files at once (e.g., <code class="bg-white px-1.5 py-0.5 rounded text-orange-600">A.png</code>, <code class="bg-white px-1.5 py-0.5 rounded text-orange-600">letter_b.svg</code>, <code class="bg-white px-1.5 py-0.5 rounded text-orange-600">Tile_C.png</code>). We automatically detect A–Z!
+                    </p>
+                </div>
+
+                <!-- Custom Background & Slot Frame Uploads -->
+                <div class="bg-slate-50 rounded-3xl border-2 border-slate-200 p-4 flex flex-col justify-between gap-3">
+                    <div>
+                        <h4 class="font-display font-bold text-slate-700 text-sm uppercase tracking-wider mb-2">Optional Scene & Slot Art</h4>
+                        <!-- Custom Background -->
+                        <div class="flex items-center justify-between bg-white p-2.5 rounded-2xl border border-slate-200 mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <div id="preview-custom-bg" class="w-10 h-10 rounded-xl bg-sky-100 border border-sky-300 flex items-center justify-center text-sky-600 bg-cover bg-center">
+                                    <i class="fa-solid fa-image"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-extrabold text-slate-700">Game Backdrop</div>
+                                    <div class="text-[11px] text-slate-400 font-semibold" id="status-custom-bg">Default Storybook</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-1">
+                                <label class="px-2.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold cursor-pointer">
+                                    Upload
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleExtraAssetUpload(this.files[0], 'bg')">
+                                </label>
+                                <button onclick="removeExtraAsset('bg')" class="px-2 py-1.5 rounded-lg bg-slate-200 hover:bg-rose-200 text-slate-600 hover:text-rose-700 text-xs">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Empty Slot Frame -->
+                        <div class="flex items-center justify-between bg-white p-2.5 rounded-2xl border border-slate-200">
+                            <div class="flex items-center gap-2.5">
+                                <div id="preview-custom-slot" class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-600 bg-contain bg-no-repeat bg-center">
+                                    <i class="fa-regular fa-square"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-extrabold text-slate-700">Empty Tile Slot</div>
+                                    <div class="text-[11px] text-slate-400 font-semibold" id="status-custom-slot">Default Wooden Slot</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-1">
+                                <label class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
+                                    Upload
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleExtraAssetUpload(this.files[0], 'slot')">
+                                </label>
+                                <button onclick="removeExtraAsset('slot')" class="px-2 py-1.5 rounded-lg bg-slate-200 hover:bg-rose-200 text-slate-600 hover:text-rose-700 text-xs">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-semibold leading-tight">
+                        <i class="fa-solid fa-circle-info text-sky-500 mr-1"></i> Large PNGs are automatically optimized so your assets stay saved in the browser.
+                    </p>
+                </div>
+            </div>
+
+            <!-- A-Z Individual Letter Mapping Grid -->
+            <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-slate-700">A–Z Letter Tile Mapping (Click or Drop onto Any Letter)</h3>
+            </div>
+            <div id="alphabet-asset-grid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 lg:grid-cols-13 gap-3">
+                <!-- 26 Letter Cards Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /**
+         * ============================================================================
+         * ALPHABET BUILDER — GRADE 3 SPELLING QUEST
+         * Complete Single-File Interactive Web Application
+         * ============================================================================
+         */
+
+        // 1. DEFAULT GRADE 3 SPELLING DICTIONARY (12 Words across Easy, Medium, Hard)
+        const DEFAULT_DICTIONARY = [
+            { word: "PLANET", difficulty: "Easy", clue: "Earth is the third ___ from the sun." },
+            { word: "FOREST", difficulty: "Easy", clue: "Tall pine trees and deer live in the quiet ___." },
+            { word: "BRIDGE", difficulty: "Easy", clue: "Cars drove across the stone ___ over the river." },
+            { word: "CASTLE", difficulty: "Easy", clue: "The king and queen lived inside a giant stone ___." },
+            { word: "DOLPHIN", difficulty: "Medium", clue: "A playful gray ___ leaped high above the ocean waves." },
+            { word: "WHISTLE", difficulty: "Medium", clue: "The soccer referee blew her shiny silver ___." },
+            { word: "JOURNEY", difficulty: "Medium", clue: "We packed our backpacks for a long ___ across the mountains." },
+            { word: "LIBRARY", difficulty: "Medium", clue: "You can borrow exciting storybooks from the school ___." },
+            { word: "ADVENTURE", difficulty: "Hard", clue: "Exploring the hidden cave was our biggest summer ___." },
+            { word: "NEIGHBOR", difficulty: "Hard", clue: "Our friendly ___ waved from the house next door." },
+            { word: "STRENGTH", difficulty: "Hard", clue: "It takes great ___ to lift a heavy boulder." },
+            { word: "KNOWLEDGE", difficulty: "Hard", clue: "Reading every day fills your mind with wonderful ___." }
+        ];
+
+        const DIFFICULTY_CONFIG = {
+            Easy:   { multiplier: 1.0, distractors: 2, badgeClass: "bg-emerald-100 text-emerald-700 border-emerald-300" },
+            Medium: { multiplier: 1.5, distractors: 3, badgeClass: "bg-amber-100 text-amber-800 border-amber-300" },
+            Hard:   { multiplier: 2.0, distractors: 4, badgeClass: "bg-rose-100 text-rose-700 border-rose-300" }
+        };
+
+        const STORAGE_KEYS = {
+            DICTIONARY: "alphabet_builder_dictionary_v1",
+            ASSETS: "alphabet_builder_custom_assets_v1"
+        };
+
+        // 2. APPLICATION STATE
+        let dictionary = [];
+        let customAssets = {
+            letters: {}, // e.g. { A: "data:image/png;base64,...", B: "..." }
+            bg: null,
+            slot: null
+        };
+
+        let gameState = {
+            sessionWords: [],
+            currentIndex: 0,
+            score: 0,
+            totalWordsAttempted: 0,
+            firstTryPerfectCount: 0,
+            masteredWords: [],
+            // Per-word state
+            targetWord: "",
+            currentClue: "",
+            currentDifficulty: "Easy",
+            poolTiles: [],     // [{ id, char, used }]
+            placedSlots: [],   // [tileId | null]
+            wordMistakes: 0,   // Tracks wrong submissions & removals for accuracy bonus
+            wordStartTime: 0,
+            timerInterval: null,
+            elapsedSeconds: 0,
+            isWordSolved: false,
+            sfxEnabled: true
+        };
+
+        // Web Audio Context for crisp synthesized sound effects
+        let audioCtx = null;
+
+        // ============================================================================
+        // INITIALIZATION & STORAGE
+        // ============================================================================
+        window.addEventListener("DOMContentLoaded", () => {
+            loadDictionary();
+            loadCustomAssets();
+            applyCustomThemeAssets();
+            renderDictionaryTable();
+            renderAssetEditorGrid();
+            setupBulkDropzoneListeners();
+            startNewGameSession();
+        });
+
+        function loadDictionary() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.DICTIONARY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        dictionary = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("Could not read saved dictionary:", e);
+            }
+            dictionary = JSON.parse(JSON.stringify(DEFAULT_DICTIONARY));
+        }
+
+        function saveDictionary() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.DICTIONARY, JSON.stringify(dictionary));
+            } catch (e) {
+                showToast("Warning: Browser storage full; dictionary changes may not persist.", "error");
+            }
+        }
+
+        function loadCustomAssets() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.ASSETS);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    customAssets = {
+                        letters: parsed.letters || {},
+                        bg: parsed.bg || null,
+                        slot: parsed.slot || null
+                    };
+                }
+            } catch (e) {
+                console.warn("Could not read saved assets:", e);
+            }
+        }
+
+        function saveCustomAssets() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.ASSETS, JSON.stringify(customAssets));
+                return true;
+            } catch (e) {
+                showToast("Storage limit reached! Try uploading smaller PNG/SVG files.", "error");
+                return false;
+            }
+        }
+
+        // ============================================================================
+        // NAVIGATION BETWEEN 3 MAIN MODES
+        // ============================================================================
+        function switchMode(mode) {
+            const views = ["play", "teacher", "assets"];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                const btn = document.getElementById(`nav-${v}`);
+                if (v === mode) {
+                    el.classList.remove("hidden");
+                    btn.className = "px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 transition-all bg-emerald-500 text-white shadow-[0_3px_0_#047857]";
+                } else {
+                    el.classList.add("hidden");
+                    btn.className = "px-4 py-2 rounded-xl font-display font-semibold text-sm sm:text-base flex items-center gap-2 transition-all text-slate-600 hover:bg-white";
+                }
+            });
+
+            if (mode === "play") {
+                // Re-render current board in case assets or dictionary were modified
+                if (gameState.sessionWords.length === 0) {
+                    startNewGameSession();
+                } else {
+                    renderSlotsAndPool();
+                }
+            } else if (mode === "teacher") {
+                renderDictionaryTable();
+            } else if (mode === "assets") {
+                renderAssetEditorGrid();
+            }
+        }
+
+        // ============================================================================
+        // WEB SPEECH API (TEXT-TO-SPEECH) & WEB AUDIO SOUND EFFECTS
+        // ============================================================================
+        function speakText(text, rateMultiplier = 1.0) {
+            if (!("speechSynthesis" in window)) {
+                showToast("Text-to-Speech is not supported in this browser.", "error");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            const baseRate = parseFloat(document.getElementById("speech-rate").value || "0.9");
+            utterance.rate = Math.max(0.5, Math.min(1.5, baseRate * rateMultiplier));
+            utterance.pitch = 1.08; // Friendly, clear tone for Grade 3
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakTargetWord() {
+            if (!gameState.targetWord) return;
+            speakText(gameState.targetWord.toLowerCase(), 0.92);
+        }
+
+        function speakClueSentence() {
+            if (!gameState.currentClue) return;
+            // Replace underscores with a natural pause word "blank" for speech clarity
+            const readableClue = gameState.currentClue.replace(/_+/g, "blank");
+            speakText(readableClue, 1.0);
+        }
+
+        function toggleSoundEffects() {
+            gameState.sfxEnabled = !gameState.sfxEnabled;
+            const icon = document.getElementById("icon-sfx");
+            icon.className = gameState.sfxEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark text-rose-500";
+            showToast(gameState.sfxEnabled ? "Sound effects enabled" : "Sound effects muted", "info");
+        }
+
+        function playTone(type) {
+            if (!gameState.sfxEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === "pop") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === "remove") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(280, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === "wrong") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === "win") {
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = "triangle";
+                        o.frequency.setValueAtTime(freq, now + idx * 0.09);
+                        g.gain.setValueAtTime(0.16, now + idx * 0.09);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.32);
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.start(now + idx * 0.09);
+                        o.stop(now + idx * 0.09 + 0.34);
+                    });
+                }
+            } catch (e) {
+                // Ignore Web Audio errors if blocked prior to user interaction
+            }
+        }
+
+        // ============================================================================
+        // STUDENT PLAY MODE: CORE GAMEPLAY LOOP
+        // ============================================================================
+        function startNewGameSession() {
+            if (dictionary.length === 0) {
+                dictionary = JSON.parse(JSON.stringify(DEFAULT_DICTIONARY));
+            }
+
+            // Order words smoothly from Easy -> Medium -> Hard, shuffled within each tier
+            const byDiff = { Easy: [], Medium: [], Hard: [] };
+            dictionary.forEach(item => {
+                const tier = byDiff[item.difficulty] ? item.difficulty : "Easy";
+                byDiff[tier].push({ ...item });
+            });
+
+            const shuffle = arr => arr.sort(() => Math.random() - 0.5);
+            gameState.sessionWords = [
+                ...shuffle(byDiff.Easy),
+                ...shuffle(byDiff.Medium),
+                ...shuffle(byDiff.Hard)
+            ];
+
+            gameState.currentIndex = 0;
+            gameState.score = 0;
+            gameState.totalWordsAttempted = 0;
+            gameState.firstTryPerfectCount = 0;
+            gameState.masteredWords = [];
+
+            document.getElementById("hud-score").textContent = "0";
+            document.getElementById("session-summary-board").classList.add("hidden");
+            document.getElementById("gameplay-board").classList.remove("hidden");
+
+            loadWordAtIndex(0);
+        }
+
+        function loadWordAtIndex(index) {
+            clearInterval(gameState.timerInterval);
+            document.getElementById("word-success-overlay").classList.add("hidden");
+            document.getElementById("feedback-message").textContent = "";
+
+            if (index >= gameState.sessionWords.length) {
+                showSessionSummary();
+                return;
+            }
+
+            const entry = gameState.sessionWords[index];
+            gameState.currentIndex = index;
+            gameState.targetWord = entry.word.toUpperCase().replace(/[^A-Z]/g, "");
+            gameState.currentClue = entry.clue;
+            gameState.currentDifficulty = DIFFICULTY_CONFIG[entry.difficulty] ? entry.difficulty : "Easy";
+            gameState.wordMistakes = 0;
+            gameState.isWordSolved = false;
+            gameState.placedSlots = new Array(gameState.targetWord.length).fill(null);
+
+            // Update HUD
+            const config = DIFFICULTY_CONFIG[gameState.currentDifficulty];
+            document.getElementById("hud-word-num").textContent = index + 1;
+            document.getElementById("hud-word-total").textContent = gameState.sessionWords.length;
+            const diffBadge = document.getElementById("hud-difficulty");
+            diffBadge.textContent = `${gameState.currentDifficulty} • ${config.multiplier}x`;
+            diffBadge.className = `px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wide border-2 ${config.badgeClass}`;
+
+            document.getElementById("clue-text").textContent = `"${gameState.currentClue}"`;
+
+            // Build Scrambled Tile Pool (Target Word letters + Distractor letters)
+            const letters = gameState.targetWord.split("");
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let i = 0; i < config.distractors; i++) {
+                const randChar = alphabet[Math.floor(Math.random() * alphabet.length)];
+                letters.push(randChar);
+            }
+
+            // Shuffle pool
+            for (let i = letters.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [letters[i], letters[j]] = [letters[j], letters[i]];
+            }
+
+            gameState.poolTiles = letters.map((char, idx) => ({
+                id: `tile-${idx}-${char}`,
+                char,
+                used: false
+            }));
+
+            renderSlotsAndPool();
+
+            // Start non-stressful elapsed timer
+            gameState.wordStartTime = Date.now();
+            gameState.elapsedSeconds = 0;
+            document.getElementById("hud-timer").textContent = "0s";
+            gameState.timerInterval = setInterval(() => {
+                if (!gameState.isWordSolved) {
+                    gameState.elapsedSeconds = Math.floor((Date.now() - gameState.wordStartTime) / 1000);
+                    document.getElementById("hud-timer").textContent = `${gameState.elapsedSeconds}s`;
+                }
+            }, 500);
+
+            // Automatically pronounce the word once loaded (with brief delay for UI settle)
+            setTimeout(() => speakTargetWord(), 350);
+        }
+
+        function renderSlotsAndPool() {
+            const slotsContainer = document.getElementById("answer-slots-container");
+            const poolContainer = document.getElementById("letter-pool-container");
+            slotsContainer.innerHTML = "";
+            poolContainer.innerHTML = "";
+
+            const nextEmptyIndex = gameState.placedSlots.indexOf(null);
+
+            // Render Answer Slots
+            gameState.placedSlots.forEach((tileId, slotIdx) => {
+                const slotBtn = document.createElement("button");
+                slotBtn.type = "button";
+                slotBtn.dataset.slotIndex = slotIdx;
+
+                if (tileId) {
+                    const tile = gameState.poolTiles.find(t => t.id === tileId);
+                    const hasCustomImg = Boolean(customAssets.letters[tile.char]);
+
+                    slotBtn.className = `w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-display font-bold text-2xl sm:text-3xl text-slate-900 cursor-pointer ${
+                        hasCustomImg ? "letter-tile-custom" : "letter-tile"
+                    }`;
+                    slotBtn.title = "Click to return letter to pool";
+                    slotBtn.onclick = () => removeTileFromSlot(slotIdx);
+
+                    if (hasCustomImg) {
+                        const img = document.createElement("img");
+                        img.src = customAssets.letters[tile.char];
+                        img.alt = tile.char;
+                        img.className = "w-full h-full object-contain pointer-events-none";
+                        slotBtn.appendChild(img);
+                    } else {
+                        slotBtn.textContent = tile.char;
+                    }
+                } else {
+                    const isNext = slotIdx === nextEmptyIndex;
+                    slotBtn.className = `letter-slot w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-3 border-amber-400/80 bg-white/85 flex items-center justify-center font-display font-bold text-xl text-amber-400/60 ${
+                        isNext ? "letter-slot-active" : ""
+                    }`;
+                    if (customAssets.slot) {
+                        slotBtn.style.backgroundImage = `url(${customAssets.slot})`;
+                        slotBtn.style.backgroundSize = "contain";
+                        slotBtn.style.backgroundPosition = "center";
+                        slotBtn.style.backgroundRepeat = "no-repeat";
+                        slotBtn.style.border = "none";
+                        slotBtn.style.boxShadow = "none";
+                    }
+                    slotBtn.disabled = true;
+                }
+
+                slotsContainer.appendChild(slotBtn);
+            });
+
+            // Render Scrambled Letter Pool
+            gameState.poolTiles.forEach(tile => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const hasCustomImg = Boolean(customAssets.letters[tile.char]);
+
+                btn.className = `w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-display font-bold text-2xl sm:text-3xl text-slate-900 ${
+                    hasCustomImg ? "letter-tile-custom" : "letter-tile"
+                } ${tile.used ? "opacity-25 scale-90 pointer-events-none" : "cursor-pointer"}`;
+
+                btn.disabled = tile.used;
+                btn.onclick = () => placeTileIntoNextSlot(tile.id);
+
+                if (hasCustomImg) {
+                    const img = document.createElement("img");
+                    img.src = customAssets.letters[tile.char];
+                    img.alt = tile.char;
+                    img.className = "w-full h-full object-contain pointer-events-none";
+                    btn.appendChild(img);
+                } else {
+                    btn.textContent = tile.char;
+                }
+
+                poolContainer.appendChild(btn);
+            });
+        }
+
+        function placeTileIntoNextSlot(tileId) {
+            if (gameState.isWordSolved) return;
+            const emptyIdx = gameState.placedSlots.indexOf(null);
+            if (emptyIdx === -1) return; // All slots full
+
+            const tile = gameState.poolTiles.find(t => t.id === tileId);
+            if (!tile || tile.used) return;
+
+            tile.used = true;
+            gameState.placedSlots[emptyIdx] = tile.id;
+            document.getElementById("feedback-message").textContent = "";
+            playTone("pop");
+            renderSlotsAndPool();
+
+            // Auto-check if all slots are filled for responsive flow
+            if (!gameState.placedSlots.includes(null)) {
+                setTimeout(() => submitWordCheck(), 260);
+            }
+        }
+
+        function removeTileFromSlot(slotIdx) {
+            if (gameState.isWordSolved) return;
+            const tileId = gameState.placedSlots[slotIdx];
+            if (!tileId) return;
+
+            const tile = gameState.poolTiles.find(t => t.id === tileId);
+            if (tile) tile.used = false;
+            gameState.placedSlots[slotIdx] = null;
+
+            // Removing a placed tile deducts slightly from accuracy bonus (encourages careful thinking)
+            gameState.wordMistakes++;
+            document.getElementById("feedback-message").textContent = "";
+            playTone("remove");
+            renderSlotsAndPool();
+        }
+
+        function removeLastLetter() {
+            if (gameState.isWordSolved) return;
+            for (let i = gameState.placedSlots.length - 1; i >= 0; i--) {
+                if (gameState.placedSlots[i] !== null) {
+                    removeTileFromSlot(i);
+                    return;
+                }
+            }
+        }
+
+        function clearCurrentAttempt() {
+            if (gameState.isWordSolved) return;
+            let hadLetters = false;
+            gameState.placedSlots.forEach((tileId, idx) => {
+                if (tileId) {
+                    hadLetters = true;
+                    const tile = gameState.poolTiles.find(t => t.id === tileId);
+                    if (tile) tile.used = false;
+                    gameState.placedSlots[idx] = null;
+                }
+            });
+            if (hadLetters) {
+                gameState.wordMistakes++;
+                document.getElementById("feedback-message").textContent = "";
+                playTone("remove");
+                renderSlotsAndPool();
+            }
+        }
+
+        function submitWordCheck() {
+            if (gameState.isWordSolved) return;
+
+            if (gameState.placedSlots.includes(null)) {
+                const msg = document.getElementById("feedback-message");
+                msg.textContent = "Fill in all the letter slots first!";
+                msg.className = "h-7 mt-2 text-sm sm:text-base font-extrabold text-amber-600 text-center";
+                playTone("wrong");
+                return;
+            }
+
+            const attemptChars = gameState.placedSlots.map(id => {
+                const t = gameState.poolTiles.find(item => item.id === id);
+                return t ? t.char : "";
+            });
+            const attemptWord = attemptChars.join("");
+
+            if (attemptWord === gameState.targetWord) {
+                handleWordSuccess();
+            } else {
+                handleWordMistake(attemptChars);
+            }
+        }
+
+        function handleWordMistake(attemptChars) {
+            gameState.wordMistakes++;
+            playTone("wrong");
+
+            const msg = document.getElementById("feedback-message");
+            msg.textContent = "Almost! Tap the red letters to fix them and try again.";
+            msg.className = "h-7 mt-2 text-sm sm:text-base font-extrabold text-rose-600 text-center";
+
+            // Highlight only the incorrect letter slots in red/orange & shake them
+            const slotButtons = document.getElementById("answer-slots-container").children;
+            attemptChars.forEach((char, idx) => {
+                if (char !== gameState.targetWord[idx]) {
+                    const btn = slotButtons[idx];
+                    const hasCustom = Boolean(customAssets.letters[char]);
+                    btn.classList.remove("tile-wrong", "tile-wrong-custom");
+                    void btn.offsetWidth; // trigger reflow for animation replay
+                    btn.classList.add(hasCustom ? "tile-wrong-custom" : "tile-wrong");
+                }
+            });
+        }
+
+        function handleWordSuccess() {
+            gameState.isWordSolved = true;
+            clearInterval(gameState.timerInterval);
+            playTone("win");
+
+            const elapsed = Math.max(1, Math.floor((Date.now() - gameState.wordStartTime) / 1000));
+            const config = DIFFICULTY_CONFIG[gameState.currentDifficulty];
+
+            // 1. Base * Difficulty Multiplier
+            const basePoints = Math.round(100 * config.multiplier);
+
+            // 2. Accuracy Bonus (+50 max, -10 per mistake/removal, min 0)
+            const accuracyBonus = Math.max(0, 50 - gameState.wordMistakes * 10);
+
+            // 3. Time Bonus (+50 if <=10s, scales smoothly down to +10 at >=30s)
+            let speedBonus = 10;
+            if (elapsed <= 10) {
+                speedBonus = 50;
+            } else if (elapsed < 30) {
+                const ratio = (30 - elapsed) / 20; // 1.0 at 10s -> 0.0 at 30s
+                speedBonus = Math.round(10 + ratio * 40);
+            }
+
+            const totalEarned = basePoints + accuracyBonus + speedBonus;
+            gameState.score += totalEarned;
+            gameState.totalWordsAttempted++;
+            if (gameState.wordMistakes === 0) {
+                gameState.firstTryPerfectCount++;
+            }
+            gameState.masteredWords.push({
+                word: gameState.targetWord,
+                perfect: gameState.wordMistakes === 0
+            });
+
+            // Update HUD Score
+            document.getElementById("hud-score").textContent = gameState.score;
+
+            // Populate Breakdown Modal
+            document.getElementById("solved-word-label").textContent = gameState.targetWord;
+            document.getElementById("breakdown-mult").textContent = `${config.multiplier}x`;
+            document.getElementById("breakdown-base").textContent = `+${basePoints}`;
+            document.getElementById("breakdown-accuracy").textContent = `+${accuracyBonus}`;
+            document.getElementById("breakdown-time").textContent = `${elapsed}s`;
+            document.getElementById("breakdown-speed").textContent = `+${speedBonus}`;
+            document.getElementById("breakdown-total").textContent = `+${totalEarned} pts`;
+
+            const isLast = gameState.currentIndex >= gameState.sessionWords.length - 1;
+            document.getElementById("btn-next-word").innerHTML = isLast
+                ? `<span>Finish Quest</span><i class="fa-solid fa-flag-checkered"></i>`
+                : `<span>Next Word</span><i class="fa-solid fa-arrow-right"></i>`;
+
+            document.getElementById("word-success-overlay").classList.remove("hidden");
+            speakText(`Great job! ${gameState.targetWord.toLowerCase()}`, 1.0);
+        }
+
+        function advanceAfterSuccess() {
+            loadWordAtIndex(gameState.currentIndex + 1);
+        }
+
+        function skipToNextWord() {
+            gameState.totalWordsAttempted++;
+            loadWordAtIndex(gameState.currentIndex + 1);
+        }
+
+        function showSessionSummary() {
+            clearInterval(gameState.timerInterval);
+            document.getElementById("gameplay-board").classList.add("hidden");
+            const summaryBoard = document.getElementById("session-summary-board");
+            summaryBoard.classList.remove("hidden");
+
+            const totalWords = gameState.sessionWords.length;
+            const accuracyPct = totalWords > 0
+                ? Math.round((gameState.firstTryPerfectCount / totalWords) * 100)
+                : 100;
+
+            document.getElementById("summary-total-score").textContent = gameState.score;
+            document.getElementById("summary-accuracy").textContent = `${accuracyPct}%`;
+            document.getElementById("summary-mastered").textContent = `${gameState.masteredWords.length} / ${totalWords}`;
+
+            const listEl = document.getElementById("summary-word-list");
+            listEl.innerHTML = "";
+            gameState.masteredWords.forEach(item => {
+                const badge = document.createElement("span");
+                badge.className = item.perfect
+                    ? "px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-display font-bold text-sm flex items-center gap-1.5"
+                    : "px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 border-2 border-amber-300 font-display font-bold text-sm";
+                badge.innerHTML = item.perfect
+                    ? `<i class="fa-solid fa-star text-amber-500"></i> ${item.word}`
+                    : item.word;
+                listEl.appendChild(badge);
+            });
+        }
+
+        // Physical Desktop Keyboard Support in Student Play Mode
+        document.addEventListener("keydown", e => {
+            const playView = document.getElementById("view-play");
+            if (playView.classList.contains("hidden")) return;
+
+            // Ignore if user is typing in an input/select
+            if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+            // If Success Overlay is open, Enter advances to next word
+            if (gameState.isWordSolved) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    advanceAfterSuccess();
+                }
+                return;
+            }
+
+            if (e.key === "Backspace") {
+                e.preventDefault();
+                removeLastLetter();
+            } else if (e.key === "Enter") {
+                e.preventDefault();
+                submitWordCheck();
+            } else if (/^[a-zA-Z]$/.test(e.key)) {
+                const pressedChar = e.key.toUpperCase();
+                const availableTile = gameState.poolTiles.find(t => !t.used && t.char === pressedChar);
+                if (availableTile) {
+                    placeTileIntoNextSlot(availableTile.id);
+                }
+            }
+        });
+
+        // ============================================================================
+        // MODE 2: TEACHER DICTIONARY CRUD & BULK IMPORT
+        // ============================================================================
+        function renderDictionaryTable() {
+            const tbody = document.getElementById("dictionary-table-body");
+            tbody.innerHTML = "";
+
+            if (dictionary.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 font-bold">No words in dictionary. Add a word above or reset to default!</td></tr>`;
+                return;
+            }
+
+            dictionary.forEach((item, idx) => {
+                const cfg = DIFFICULTY_CONFIG[item.difficulty] || DIFFICULTY_CONFIG.Easy;
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-sky-50/50 transition";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-slate-400 font-bold">${idx + 1}</td>
+                    <td class="py-3 px-4 font-display font-bold text-slate-800 text-base tracking-wide">${escapeHtml(item.word)}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${cfg.badgeClass}">
+                            ${item.difficulty} (${cfg.multiplier}x)
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-600">${escapeHtml(item.clue)}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <button onclick="editDictionaryWord(${idx})" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 mr-1 transition" title="Edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteDictionaryWord(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 transition" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function handleSaveWord(e) {
+            e.preventDefault();
+            const rawWord = document.getElementById("input-word").value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+            const difficulty = document.getElementById("input-difficulty").value;
+            const clue = document.getElementById("input-clue").value.trim();
+            const editIdx = parseInt(document.getElementById("edit-word-index").value, 10);
+
+            if (rawWord.length < 2) {
+                showToast("Please enter a valid word (at least 2 letters A–Z).", "error");
+                return;
+            }
+
+            const entry = { word: rawWord, difficulty, clue };
+
+            if (editIdx >= 0) {
+                dictionary[editIdx] = entry;
+                showToast(`Updated "${rawWord}" in dictionary!`, "success");
+            } else {
+                dictionary.push(entry);
+                showToast(`Added "${rawWord}" to dictionary!`, "success");
+            }
+
+            saveDictionary();
+            cancelEditWord();
+            renderDictionaryTable();
+            startNewGameSession();
+        }
+
+        function editDictionaryWord(idx) {
+            const item = dictionary[idx];
+            if (!item) return;
+            document.getElementById("edit-word-index").value = idx;
+            document.getElementById("input-word").value = item.word;
+            document.getElementById("input-difficulty").value = item.difficulty;
+            document.getElementById("input-clue").value = item.clue;
+            document.getElementById("btn-save-word-text").textContent = "Update";
+            document.getElementById("btn-cancel-edit").classList.remove("hidden");
+            document.getElementById("input-word").focus();
+        }
+
+        function cancelEditWord() {
+            document.getElementById("edit-word-index").value = "-1";
+            document.getElementById("teacher-word-form").reset();
+            document.getElementById("btn-save-word-text").textContent = "Add";
+            document.getElementById("btn-cancel-edit").classList.add("hidden");
+        }
+
+        function deleteDictionaryWord(idx) {
+            if (dictionary.length <= 1) {
+                showToast("At least one word must remain in the dictionary.", "error");
+                return;
+            }
+            const removed = dictionary.splice(idx, 1)[0];
+            saveDictionary();
+            renderDictionaryTable();
+            startNewGameSession();
+            showToast(`Removed "${removed.word}".`, "info");
+        }
+
+        function resetDefaultDictionary() {
+            dictionary = JSON.parse(JSON.stringify(DEFAULT_DICTIONARY));
+            saveDictionary();
+            renderDictionaryTable();
+            startNewGameSession();
+            showToast("Restored default 12 Grade 3 spelling words!", "success");
+        }
+
+        function toggleBulkImportModal() {
+            document.getElementById("bulk-import-box").classList.toggle("hidden");
+        }
+
+        function processBulkImport() {
+            const text = document.getElementById("bulk-import-textarea").value;
+            const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+            let addedCount = 0;
+
+            lines.forEach(line => {
+                const parts = line.split("|").map(p => p.trim());
+                if (parts.length >= 1) {
+                    const cleanWord = parts[0].toUpperCase().replace(/[^A-Z]/g, "");
+                    if (cleanWord.length >= 2) {
+                        const diffInput = (parts[1] || "Easy").toLowerCase();
+                        let difficulty = "Easy";
+                        if (diffInput.startsWith("med")) difficulty = "Medium";
+                        else if (diffInput.startsWith("hard")) difficulty = "Hard";
+
+                        const clue = parts[2] || `Spell the word: ${"_".repeat(cleanWord.length)}`;
+                        dictionary.push({ word: cleanWord, difficulty, clue });
+                        addedCount++;
+                    }
+                }
+            });
+
+            if (addedCount > 0) {
+                saveDictionary();
+                renderDictionaryTable();
+                startNewGameSession();
+                document.getElementById("bulk-import-textarea").value = "";
+                toggleBulkImportModal();
+                showToast(`Imported ${addedCount} words into the dictionary!`, "success");
+            } else {
+                showToast("No valid words found. Check format: word | difficulty | clue", "error");
+            }
+        }
+
+        // ============================================================================
+        // MODE 3: CRAFTPIX ASSET DROP-IN EDITOR (SMART BULK AUTO-MAPPING)
+        // ============================================================================
+        function setupBulkDropzoneListeners() {
+            const dropzone = document.getElementById("bulk-asset-dropzone");
+            ["dragenter", "dragover"].forEach(evt => {
+                dropzone.addEventListener(evt, e => {
+                    e.preventDefault();
+                    dropzone.classList.add("bg-amber-200/80", "border-orange-500", "scale-[1.01]");
+                });
+            });
+            ["dragleave", "drop"].forEach(evt => {
+                dropzone.addEventListener(evt, e => {
+                    e.preventDefault();
+                    dropzone.classList.remove("bg-amber-200/80", "border-orange-500", "scale-[1.01]");
+                });
+            });
+            dropzone.addEventListener("drop", e => {
+                if (e.dataTransfer && e.dataTransfer.files) {
+                    handleBulkAssetFiles(e.dataTransfer.files);
+                }
+            });
+        }
+
+        /**
+         * Smartly detects which letter (A-Z) a filename represents:
+         * Supports patterns like: "A.png", "a.svg", "letter_B.png", "tile-c-01.png", "Font_D.svg"
+         */
+        function detectLetterFromFilename(filename) {
+            const nameWithoutExt = filename.replace(/\.[^/.]+$/, "");
+            // 1. Exact single character filename (e.g., "A.png", "z.svg")
+            if (/^[a-zA-Z]$/.test(nameWithoutExt)) {
+                return nameWithoutExt.toUpperCase();
+            }
+            // 2. Common Craftpix prefixes/suffixes (e.g., "letter_a", "tile-B", "char_C_01", "A_tile")
+            const tokenMatches = nameWithoutExt.split(/[^a-zA-Z]+/).filter(Boolean);
+            // Prefer standalone single-letter tokens (like "A" in "letter_A_gold")
+            const singleToken = tokenMatches.find(tok => tok.length === 1);
+            if (singleToken) {
+                return singleToken.toUpperCase();
+            }
+            // 3. Trailing single letter after digits/prefix (e.g. "tileA", "iconB")
+            const trailingMatch = nameWithoutExt.match(/([a-zA-Z])$/);
+            if (trailingMatch) {
+                return trailingMatch[1].toUpperCase();
+            }
+            return null;
+        }
+
+        async function handleBulkAssetFiles(fileList) {
+            const files = Array.from(fileList);
+            if (files.length === 0) return;
+
+            let mappedCount = 0;
+            let unmappedNames = [];
+
+            for (const file of files) {
+                const detectedLetter = detectLetterFromFilename(file.name);
+                if (detectedLetter && /^[A-Z]$/.test(detectedLetter)) {
+                    const dataUrl = await optimizeImageFileToDataUrl(file, 180);
+                    if (dataUrl) {
+                        customAssets.letters[detectedLetter] = dataUrl;
+                        mappedCount++;
+                    }
+                } else {
+                    unmappedNames.push(file.name);
+                }
+            }
+
+            saveCustomAssets();
+            renderAssetEditorGrid();
+
+            if (mappedCount > 0) {
+                showToast(`Auto-mapped ${mappedCount} Craftpix letter tile${mappedCount > 1 ? "s" : ""}!`, "success");
+            }
+            if (unmappedNames.length > 0) {
+                showToast(`Could not auto-detect letter for: ${unmappedNames.slice(0, 3).join(", ")}. Drop directly onto a letter card below!`, "info");
+            }
+        }
+
+        async function handleSingleLetterUpload(file, letter) {
+            if (!file) return;
+            const dataUrl = await optimizeImageFileToDataUrl(file, 180);
+            if (dataUrl) {
+                customAssets.letters[letter] = dataUrl;
+                saveCustomAssets();
+                renderAssetEditorGrid();
+                showToast(`Mapped custom tile for letter "${letter}"!`, "success");
+            }
+        }
+
+        function clearSingleLetterAsset(e, letter) {
+            e.stopPropagation();
+            delete customAssets.letters[letter];
+            saveCustomAssets();
+            renderAssetEditorGrid();
+            showToast(`Reset letter "${letter}" to default vector tile.`, "info");
+        }
+
+        async function handleExtraAssetUpload(file, type) {
+            if (!file) return;
+            const maxDim = type === "bg" ? 1280 : 180;
+            const dataUrl = await optimizeImageFileToDataUrl(file, maxDim);
+            if (dataUrl) {
+                customAssets[type] = dataUrl;
+                saveCustomAssets();
+                applyCustomThemeAssets();
+                renderAssetEditorGrid();
+                showToast(type === "bg" ? "Custom game backdrop applied!" : "Custom empty tile slot applied!", "success");
+            }
+        }
+
+        function removeExtraAsset(type) {
+            customAssets[type] = null;
+            saveCustomAssets();
+            applyCustomThemeAssets();
+            renderAssetEditorGrid();
+            showToast("Reset to default Craftpix-inspired artwork.", "info");
+        }
+
+        function clearAllCustomAssets() {
+            customAssets = { letters: {}, bg: null, slot: null };
+            saveCustomAssets();
+            applyCustomThemeAssets();
+            renderAssetEditorGrid();
+            showToast("Cleared all custom assets.", "info");
+        }
+
+        function applyCustomThemeAssets() {
+            const body = document.getElementById("app-body");
+            const defaultScenery = document.getElementById("default-scenery");
+
+            if (customAssets.bg) {
+                body.style.backgroundImage = `url(${customAssets.bg})`;
+                defaultScenery.classList.add("hidden");
+            } else {
+                body.style.backgroundImage = "";
+                defaultScenery.classList.remove("hidden");
+            }
+        }
+
+        /**
+         * Preserves crisp SVG data URLs directly, and resizes oversized raster PNGs
+         * onto an offscreen canvas so all 26 letters fit comfortably inside localStorage.
+         */
+        function optimizeImageFileToDataUrl(file, maxSize) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const result = e.target.result;
+                    if (file.type === "image/svg+xml") {
+                        resolve(result);
+                        return;
+                    }
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w <= maxSize && h <= maxSize) {
+                            resolve(result);
+                            return;
+                        }
+                        if (w > h) {
+                            h = Math.round((h * maxSize) / w);
+                            w = maxSize;
+                        } else {
+                            w = Math.round((w * maxSize) / h);
+                            h = maxSize;
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/png"));
+                    };
+                    img.onerror = () => resolve(null);
+                    img.src = result;
+                };
+                reader.onerror = () => resolve(null);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderAssetEditorGrid() {
+            const grid = document.getElementById("alphabet-asset-grid");
+            grid.innerHTML = "";
+
+            const mappedCount = Object.keys(customAssets.letters).length;
+            document.getElementById("asset-storage-badge").textContent = `${mappedCount} / 26 Custom Letters Mapped`;
+
+            // Update Extra Asset Previews
+            const bgPrev = document.getElementById("preview-custom-bg");
+            const bgStatus = document.getElementById("status-custom-bg");
+            if (customAssets.bg) {
+                bgPrev.style.backgroundImage = `url(${customAssets.bg})`;
+                bgPrev.innerHTML = "";
+                bgStatus.textContent = "Custom Image Active";
+            } else {
+                bgPrev.style.backgroundImage = "";
+                bgPrev.innerHTML = `<i class="fa-solid fa-image"></i>`;
+                bgStatus.textContent = "Default Storybook";
+            }
+
+            const slotPrev = document.getElementById("preview-custom-slot");
+            const slotStatus = document.getElementById("status-custom-slot");
+            if (customAssets.slot) {
+                slotPrev.style.backgroundImage = `url(${customAssets.slot})`;
+                slotPrev.innerHTML = "";
+                slotStatus.textContent = "Custom Slot Active";
+            } else {
+                slotPrev.style.backgroundImage = "";
+                slotPrev.innerHTML = `<i class="fa-regular fa-square"></i>`;
+                slotStatus.textContent = "Default Wooden Slot";
+            }
+
+            // Render 26 Interactive A-Z Cards
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+            letters.forEach(letter => {
+                const customUrl = customAssets.letters[letter];
+                const card = document.createElement("div");
+                card.className = `relative group rounded-2xl border-2 p-2.5 flex flex-col items-center justify-between cursor-pointer transition ${
+                    customUrl
+                        ? "bg-emerald-50/90 border-emerald-400 shadow-sm"
+                        : "bg-slate-50 border-slate-200 hover:border-amber-400 hover:bg-amber-50/50"
+                }`;
+
+                // Individual Drag & Drop onto card
+                card.addEventListener("dragover", e => {
+                    e.preventDefault();
+                    card.classList.add("border-orange-500", "scale-105");
+                });
+                card.addEventListener("dragleave", () => {
+                    card.classList.remove("border-orange-500", "scale-105");
+                });
+                card.addEventListener("drop", e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    card.classList.remove("border-orange-500", "scale-105");
+                    if (e.dataTransfer && e.dataTransfer.files[0]) {
+                        handleSingleLetterUpload(e.dataTransfer.files[0], letter);
+                    }
+                });
+
+                // Hidden file input per card
+                const fileInput = document.createElement("input");
+                fileInput.type = "file";
+                fileInput.accept = "image/png,image/svg+xml,image/webp,image/jpeg";
+                fileInput.className = "hidden";
+                fileInput.onchange = e => handleSingleLetterUpload(e.target.files[0], letter);
+                card.onclick = () => fileInput.click();
+
+                // Header badge
+                const topRow = document.createElement("div");
+                topRow.className = "w-full flex items-center justify-between text-xs font-extrabold mb-1";
+                topRow.innerHTML = `<span class="${customUrl ? "text-emerald-700" : "text-slate-500"}">${letter}</span>`;
+
+                if (customUrl) {
+                    const clearBtn = document.createElement("button");
+                    clearBtn.type = "button";
+                    clearBtn.className = "w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] hover:bg-rose-600";
+                    clearBtn.title = "Remove custom image";
+                    clearBtn.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+                    clearBtn.onclick = e => clearSingleLetterAsset(e, letter);
+                    topRow.appendChild(clearBtn);
+                }
+
+                // Tile Preview
+                const previewBox = document.createElement("div");
+                previewBox.className = "w-12 h-12 flex items-center justify-center my-1";
+                if (customUrl) {
+                    const img = document.createElement("img");
+                    img.src = customUrl;
+                    img.alt = letter;
+                    img.className = "w-full h-full object-contain drop-shadow";
+                    previewBox.appendChild(img);
+                } else {
+                    previewBox.innerHTML = `<div class="w-11 h-11 rounded-xl letter-tile flex items-center justify-center font-display font-bold text-lg text-slate-900">${letter}</div>`;
+                }
+
+                const statusLabel = document.createElement("span");
+                statusLabel.className = "text-[10px] font-bold text-slate-400 group-hover:text-amber-600";
+                statusLabel.textContent = customUrl ? "Custom" : "+ Upload";
+
+                card.appendChild(fileInput);
+                card.appendChild(topRow);
+                card.appendChild(previewBox);
+                card.appendChild(statusLabel);
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================================
+        // UTILITIES (TOAST NOTIFICATIONS & HTML ESCAPING)
+        // ============================================================================
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+
+            const colors = {
+                success: "bg-emerald-600 text-white border-emerald-300",
+                error: "bg-rose-600 text-white border-rose-300",
+                info: "bg-slate-800 text-white border-slate-600"
+            };
+
+            const icons = {
+                success: "fa-circle-check",
+                error: "fa-triangle-exclamation",
+                info: "fa-circle-info"
+            };
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-xl font-bold text-sm flex items-center gap-2.5 animate-pop ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-8px)";
+                toast.style.transition = "all 0.25s ease";
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+    </script>
+</body>
+</html>
