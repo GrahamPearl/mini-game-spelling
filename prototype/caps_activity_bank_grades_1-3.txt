@@ -1,0 +1,501 @@
+Level | Type | Prompt | Answer | Hint | Passage | Wrong options (choice only, separated by ;)
+1 | choice | Which vowel completes the word? (a cricket player hits the ball with it) b_t | a | Say the word slowly and listen to the sound in the middle. |  | e; u
+1 | choice | Which word begins with the same sound as 'pig'? | pen | Say both words. Listen to the first sound: /p/. |  | cup; hop
+1 | tiles | Build the word: you pedal it to ride along the road. | BIKE | Say it slowly. It has 4 letters and starts with 'b'. |  | 
+1 | choice | Which word begins with the same sound as 'leg'? | lake | Say both words. Listen to the first sound: /l/. |  | bin; sun
+1 | choice | Which vowel completes the word? (it carries many people along the road) b_s | u | Say the word slowly and listen to the sound in the middle. |  | e; a
+1 | tiles | Build the word: you sleep in it when you go camping. | TENT | Say it slowly. It has 4 letters and starts with 't'. |  | 
+1 | choice | Which word ends with the same sound as 'lid'? | sad | Say both words. Listen to the last sound: /d/. |  | ram; pot
+1 | choice | Which word ends with the same sound as 'bed'? | bad | Say both words. Listen to the last sound: /d/. |  | hat; hop
+1 | tiles | Build the word: you wear it on your head to keep off the sun. | HAT | Say it slowly. It has 3 letters and starts with 'h'. |  | 
+1 | choice | Which word rhymes with 'train'? | brain | Rhyming words end with the same sound: '-ain'. |  | frog; flame
+1 | choice | Which word ends with the same sound as 'pig'? | log | Say both words. Listen to the last sound: /g/. |  | hen; mop
+1 | choice | Which vowel completes the word? (a metal can that holds food) t_n | i | Say the word slowly and listen to the sound in the middle. |  | o; e
+1 | tiles | Build the word: wet, sticky soil. | MUD | Say it slowly. It has 3 letters and starts with 'm'. |  | 
+1 | choice | Which vowel completes the word? (a spider spins it to catch flies) w_b | e | Say the word slowly and listen to the sound in the middle. |  | a; o
+1 | tiles | Build the word: to make a hole in the ground with a spade. | DIG | Say it slowly. It has 3 letters and starts with 'd'. |  | 
+1 | tiles | Build the word: it shines in the sky during the day. | SUN | Say it slowly. It has 3 letters and starts with 's'. |  | 
+1 | tiles | Build the word: something you play with rules. | GAME | Say it slowly. It has 4 letters and starts with 'g'. |  | 
+1 | choice | Which vowel completes the word? (a small carpet on the floor) r_g | u | Say the word slowly and listen to the sound in the middle. |  | i; a
+1 | choice | Which word rhymes with 'pan'? | can | Rhyming words end with the same sound: '-an'. |  | swing; tip
+1 | choice | Which vowel completes the word? (a pet that barks) d_g | o | Say the word slowly and listen to the sound in the middle. |  | i; u
+1 | choice | Which word rhymes with 'rock'? | clock | Rhyming words end with the same sound: '-ock'. |  | cake; flame
+1 | tiles | Build the word: it spins to keep you cool on a hot day. | FAN | Say it slowly. It has 3 letters and starts with 'f'. |  | 
+1 | choice | Which word rhymes with 'jug'? | mug | Rhyming words end with the same sound: '-ug'. |  | jog; snake
+1 | choice | Which vowel completes the word? (a hard-shelled seed like a peanut) n_t | u | Say the word slowly and listen to the sound in the middle. |  | a; i
+1 | tiles | Build the word: a small purple fruit with a stone inside. | PLUM | Say it slowly. It has 4 letters and starts with 'p'. |  | 
+1 | choice | Which word rhymes with 'fill'? | pill | Rhyming words end with the same sound: '-ill'. |  | game; boat
+1 | tiles | Build the word: to hit your hands together to make a sound. | CLAP | Say it slowly. It has 4 letters and starts with 'c'. |  | 
+1 | tiles | Build the word: a pet that barks. | DOG | Say it slowly. It has 3 letters and starts with 'd'. |  | 
+1 | choice | Which word rhymes with 'but'? | hut | Rhyming words end with the same sound: '-ut'. |  | star; rug
+1 | choice | Which vowel completes the word? (it is used to catch fish or to play netball) n_t | e | Say the word slowly and listen to the sound in the middle. |  | i; u
+1 | choice | Which vowel completes the word? (you drink tea from it) c_p | u | Say the word slowly and listen to the sound in the middle. |  | i; o
+1 | tiles | Build the word: it carries many people along the road. | BUS | Say it slowly. It has 3 letters and starts with 'b'. |  | 
+1 | tiles | Build the word: a fish uses it to swim. | FIN | Say it slowly. It has 3 letters and starts with 'f'. |  | 
+1 | tiles | Build the word: you wear it around your waist to hold up trousers. | BELT | Say it slowly. It has 4 letters and starts with 'b'. |  | 
+1 | choice | Which vowel completes the word? (a very fast aeroplane) j_t | e | Say the word slowly and listen to the sound in the middle. |  | a; i
+1 | choice | Which word begins with the same sound as 'hill'? | hop | Say both words. Listen to the first sound: /h/. |  | jet; pet
+1 | choice | Which vowel completes the word? (a square container with a lid) b_x | o | Say the word slowly and listen to the sound in the middle. |  | a; i
+1 | tiles | Build the word: a wild animal with a bushy tail. | FOX | Say it slowly. It has 3 letters and starts with 'f'. |  | 
+1 | choice | Which word rhymes with 'three'? | tree | Rhyming words end with the same sound: '-ee'. |  | pill; hill
+1 | choice | Which word begins with the same sound as 'sand'? | six | Say both words. Listen to the first sound: /s/. |  | mud; fin
+1 | choice | Which word rhymes with 'mat'? | rat | Rhyming words end with the same sound: '-at'. |  | mill; man
+1 | choice | Which vowel completes the word? (you fry an egg in it) p_n | a | Say the word slowly and listen to the sound in the middle. |  | u; e
+1 | tiles | Build the word: you sit at it in the classroom. | DESK | Say it slowly. It has 4 letters and starts with 'd'. |  | 
+1 | tiles | Build the word: a large body of water with land around it. | LAKE | Say it slowly. It has 4 letters and starts with 'l'. |  | 
+1 | tiles | Build the word: to spring up into the air. | JUMP | Say it slowly. It has 4 letters and starts with 'j'. |  | 
+1 | tiles | Build the word: a vehicle that carries boxes and goods. | VAN | Say it slowly. It has 3 letters and starts with 'v'. |  | 
+1 | tiles | Build the word: a bird lays its eggs in it. | NEST | Say it slowly. It has 4 letters and starts with 'n'. |  | 
+1 | tiles | Build the word: a very fast aeroplane. | JET | Say it slowly. It has 3 letters and starts with 'j'. |  | 
+1 | choice | Which vowel completes the word? (you sleep in it at night) b_d | e | Say the word slowly and listen to the sound in the middle. |  | a; u
+1 | choice | Which word rhymes with 'sing'? | wing | Rhyming words end with the same sound: '-ing'. |  | shed; lake
+1 | tiles | Build the word: a green animal that jumps and croaks. | FROG | Say it slowly. It has 4 letters and starts with 'f'. |  | 
+1 | choice | Which word begins with the same sound as 'fork'? | fin | Say both words. Listen to the first sound: /f/. |  | hen; hat
+1 | tiles | Build the word: a metal can that holds food. | TIN | Say it slowly. It has 3 letters and starts with 't'. |  | 
+1 | tiles | Build the word: you sleep in it at night. | BED | Say it slowly. It has 3 letters and starts with 'b'. |  | 
+1 | tiles | Build the word: you smell with it. | NOSE | Say it slowly. It has 4 letters and starts with 'n'. |  | 
+1 | tiles | Build the word: a sweet treat with candles on a birthday. | CAKE | Say it slowly. It has 4 letters and starts with 'c'. |  | 
+1 | tiles | Build the word: water that falls from clouds. | RAIN | Say it slowly. It has 4 letters and starts with 'r'. |  | 
+1 | tiles | Build the word: a sharp little metal stick used in sewing. | PIN | Say it slowly. It has 3 letters and starts with 'p'. |  | 
+1 | choice | Which word ends with the same sound as 'hut'? | bat | Say both words. Listen to the last sound: /t/. |  | top; cup
+1 | tiles | Build the word: a hard-shelled seed like a peanut. | NUT | Say it slowly. It has 3 letters and starts with 'n'. |  | 
+1 | choice | Which word begins with the same sound as 'leaf'? | lake | Say both words. Listen to the first sound: /l/. |  | pig; wind
+1 | choice | Which word begins with the same sound as 'lamp'? | lid | Say both words. Listen to the first sound: /l/. |  | moon; tube
+1 | choice | Which word rhymes with 'but'? | nut | Rhyming words end with the same sound: '-ut'. |  | led; fed
+1 | choice | Which word rhymes with 'snake'? | lake | Rhyming words end with the same sound: '-ake'. |  | lock; pen
+1 | choice | Which vowel completes the word? (the number after five) s_x | i | Say the word slowly and listen to the sound in the middle. |  | a; o
+1 | choice | Which vowel completes the word? (a sweet red spread you put on bread) j_m | a | Say the word slowly and listen to the sound in the middle. |  | e; u
+1 | choice | Which word rhymes with 'hook'? | look | Rhyming words end with the same sound: '-ook'. |  | bake; mill
+1 | choice | Which word rhymes with 'zip'? | lip | Rhyming words end with the same sound: '-ip'. |  | bed; king
+1 | choice | Which word ends with the same sound as 'red'? | sad | Say both words. Listen to the last sound: /d/. |  | hat; bat
+1 | choice | Which word rhymes with 'but'? | cut | Rhyming words end with the same sound: '-ut'. |  | hill; log
+1 | choice | Which word begins with the same sound as 'zebra'? | zoo | Say both words. Listen to the first sound: /z/. |  | bug; home
+1 | tiles | Build the word: a farm animal that oinks. | PIG | Say it slowly. It has 3 letters and starts with 'p'. |  | 
+1 | choice | Which vowel completes the word? (you put rubbish in it) b_n | i | Say the word slowly and listen to the sound in the middle. |  | e; u
+1 | tiles | Build the word: it has five fingers. | HAND | Say it slowly. It has 4 letters and starts with 'h'. |  | 
+1 | choice | Which word rhymes with 'lip'? | hip | Rhyming words end with the same sound: '-ip'. |  | dig; fig
+1 | choice | Which vowel completes the word? (you pour water from it) j_g | u | Say the word slowly and listen to the sound in the middle. |  | e; i
+1 | tiles | Build the word: you write with it. | PEN | Say it slowly. It has 3 letters and starts with 'p'. |  | 
+1 | tiles | Build the word: you carry your books to school in it. | BAG | Say it slowly. It has 3 letters and starts with 'b'. |  | 
+1 | tiles | Build the word: a big lake of water kept for farms and towns. | DAM | Say it slowly. It has 3 letters and starts with 'd'. |  | 
+1 | choice | Which vowel completes the word? (it shows you where places are) m_p | a | Say the word slowly and listen to the sound in the middle. |  | o; u
+1 | choice | Which vowel completes the word? (a vehicle that carries boxes and goods) v_n | a | Say the word slowly and listen to the sound in the middle. |  | e; o
+1 | tiles | Build the word: you fry an egg in it. | PAN | Say it slowly. It has 3 letters and starts with 'p'. |  | 
+1 | tiles | Build the word: a farm bird that lays eggs. | HEN | Say it slowly. It has 3 letters and starts with 'h'. |  | 
+1 | tiles | Build the word: a small furry pet that purrs and says meow. | CAT | Say it slowly. It has 3 letters and starts with 'c'. |  | 
+1 | choice | Which vowel completes the word? (you carry your books to school in it) b_g | a | Say the word slowly and listen to the sound in the middle. |  | e; i
+1 | choice | Which word rhymes with 'king'? | swing | Rhyming words end with the same sound: '-ing'. |  | jug; zip
+1 | tiles | Build the word: to jump on one foot. | HOP | Say it slowly. It has 3 letters and starts with 'h'. |  | 
+1 | tiles | Build the word: a square container with a lid. | BOX | Say it slowly. It has 3 letters and starts with 'b'. |  | 
+1 | tiles | Build the word: a thick piece of wood from a tree. | LOG | Say it slowly. It has 3 letters and starts with 'l'. |  | 
+1 | choice | Which word rhymes with 'hat'? | mat | Rhyming words end with the same sound: '-at'. |  | sock; jug
+1 | choice | Which word begins with the same sound as 'pen'? | pan | Say both words. Listen to the first sound: /p/. |  | mat; cot
+1 | tiles | Build the word: it covers a pot or a tin. | LID | Say it slowly. It has 3 letters and starts with 'l'. |  | 
+1 | choice | Which vowel completes the word? (a thick piece of wood from a tree) l_g | o | Say the word slowly and listen to the sound in the middle. |  | a; i
+1 | tiles | Build the word: a thick cord used for skipping or pulling. | ROPE | Say it slowly. It has 4 letters and starts with 'r'. |  | 
+1 | choice | Which word begins with the same sound as 'cot'? | coat | Say both words. Listen to the first sound: /c/. |  | rain; well
+1 | tiles | Build the word: the place where you live. | HOME | Say it slowly. It has 4 letters and starts with 'h'. |  | 
+1 | tiles | Build the word: a small simple house. | HUT | Say it slowly. It has 3 letters and starts with 'h'. |  | 
+1 | tiles | Build the word: it flies on a pole and shows a country's colours. | FLAG | Say it slowly. It has 4 letters and starts with 'f'. |  | 
+1 | choice | Which word begins with the same sound as 'pin'? | pig | Say both words. Listen to the first sound: /p/. |  | log; hop
+1 | choice | Which word begins with the same sound as 'ten'? | tent | Say both words. Listen to the first sound: /t/. |  | lid; sit
+1 | tiles | Build the word: it has a trunk, branches and leaves. | TREE | Say it slowly. It has 4 letters and starts with 't'. |  | 
+1 | choice | Which vowel completes the word? (you chew it but do not swallow it) g_m | u | Say the word slowly and listen to the sound in the middle. |  | e; i
+1 | choice | Which word begins with the same sound as 'zip'? | zoo | Say both words. Listen to the first sound: /z/. |  | bat; pig
+1 | tiles | Build the word: you clean the floor with it. | MOP | Say it slowly. It has 3 letters and starts with 'm'. |  | 
+1 | choice | Which word ends with the same sound as 'mat'? | bat | Say both words. Listen to the last sound: /t/. |  | pan; lip
+1 | tiles | Build the word: you walk and run on it. | LEG | Say it slowly. It has 3 letters and starts with 'l'. |  | 
+1 | choice | Which vowel completes the word? (a small furry pet that purrs and says meow) c_t | a | Say the word slowly and listen to the sound in the middle. |  | e; i
+1 | choice | Which word begins with the same sound as 'hand'? | home | Say both words. Listen to the first sound: /h/. |  | bin; coat
+1 | tiles | Build the word: you wipe your feet on it at the door. | MAT | Say it slowly. It has 3 letters and starts with 'm'. |  | 
+1 | choice | Which word ends with the same sound as 'bin'? | pan | Say both words. Listen to the last sound: /n/. |  | ham; hat
+1 | tiles | Build the word: a tiny insect. | BUG | Say it slowly. It has 3 letters and starts with 'b'. |  | 
+1 | choice | Which word ends with the same sound as 'top'? | lip | Say both words. Listen to the last sound: /p/. |  | dog; gum
+1 | tiles | Build the word: the highest part of something. | TOP | Say it slowly. It has 3 letters and starts with 't'. |  | 
+1 | tiles | Build the word: an animal that lives with your family. | PET | Say it slowly. It has 3 letters and starts with 'p'. |  | 
+1 | tiles | Build the word: false hair that you wear on your head. | WIG | Say it slowly. It has 3 letters and starts with 'w'. |  | 
+1 | choice | Which word ends with the same sound as 'hat'? | cot | Say both words. Listen to the last sound: /t/. |  | hen; pan
+1 | tiles | Build the word: a spider spins it to catch flies. | WEB | Say it slowly. It has 3 letters and starts with 'w'. |  | 
+1 | choice | Which vowel completes the word? (a wild animal with a bushy tail) f_x | o | Say the word slowly and listen to the sound in the middle. |  | u; i
+1 | tiles | Build the word: it glows in the night sky. | MOON | Say it slowly. It has 4 letters and starts with 'm'. |  | 
+1 | choice | Which vowel completes the word? (wet, sticky soil) m_d | u | Say the word slowly and listen to the sound in the middle. |  | a; e
+1 | choice | Which word rhymes with 'van'? | can | Rhyming words end with the same sound: '-an'. |  | pop; goat
+1 | choice | Which word rhymes with 'far'? | jar | Rhyming words end with the same sound: '-ar'. |  | swing; hop
+1 | choice | Which word rhymes with 'bat'? | mat | Rhyming words end with the same sound: '-at'. |  | sing; bake
+1 | choice | Which word ends with the same sound as 'dig'? | wig | Say both words. Listen to the last sound: /g/. |  | pin; top
+1 | choice | Which word begins with the same sound as 'wing'? | web | Say both words. Listen to the first sound: /w/. |  | bat; car
+2 | choice | Which spelling completes the sentence? 'Thabo and Nandi said ___ like to swim.' | they | Look carefully at each spelling. Which one looks right? |  | thay; thei
+2 | tiles | Spell the sight word that completes the sentence: 'How ___ eggs are in the nest?' | MANY | It is a sight word with 4 letters. It starts with 'm'. |  | 
+2 | choice | Which spelling completes the sentence? 'Lerato is my best ___.' | friend | Look carefully at each spelling. Which one looks right? |  | freind; frend
+2 | choice | Which spelling completes the sentence? 'Mama ___ that supper was ready.' | said | Look carefully at each spelling. Which one looks right? |  | sed; siad
+2 | choice | Which spelling completes the sentence? 'I ___ like a glass of juice.' | would | Look carefully at each spelling. Which one looks right? |  | wood; wuld
+2 | dictation | Listen carefully, then type the whole sentence. | My brother and sister are going home. | Listen for each small word, then check the endings. |  | 
+2 | choice | Which spelling completes the sentence? 'Do you ___ the way to the library?' | know | Look carefully at each spelling. Which one looks right? |  | no; noe
+2 | tiles | Spell the sight word that completes the sentence: 'We sang ___ at assembly.' | TOGETHER | It is a sight word with 8 letters. It starts with 't'. |  | 
+2 | choice | Which spelling completes the sentence? 'The learners ___ happy to see the zebras.' | were | Look carefully at each spelling. Which one looks right? |  | wer; whir
+2 | tiles | Spell the sight word that completes the sentence: 'She ___ not find her shoe.' | COULD | It is a sight word with 5 letters. It starts with 'c'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'You must ___ the rope as hard as you can.' | PULL | It is a sight word with 4 letters. It starts with 'p'. |  | 
+2 | choice | Which spelling completes the sentence? 'It is ___ hot to run outside.' | too | Look carefully at each spelling. Which one looks right? |  | to; tuo
+2 | tiles | Spell the sight word that completes the sentence: 'She ___ her homework before supper.' | DOES | It is a sight word with 4 letters. It starts with 'd'. |  | 
+2 | choice | Which spelling completes the sentence? 'We play soccer ___ school.' | after | Look carefully at each spelling. Which one looks right? |  | afta; aftar
+2 | choice | Which spelling completes the sentence? 'Please read the story ___.' | again | Look carefully at each spelling. Which one looks right? |  | agen; agin
+2 | tiles | Spell the sight word that completes the sentence: 'We go home ___ the school bell rings.' | WHEN | It is a sight word with 4 letters. It starts with 'w'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'The children packed ___ bags.' | THEIR | It is a sight word with 5 letters. It starts with 't'. |  | 
+2 | dictation | Listen carefully, then type the whole sentence. | It was too hot to play outside. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Lerato is my best ___.' | FRIEND | It is a sight word with 6 letters. It starts with 'f'. |  | 
+2 | choice | Which spelling completes the sentence? 'Nandi ___ a coin in the sand.' | found | Look carefully at each spelling. Which one looks right? |  | fownd; foud
+2 | choice | Which spelling completes the sentence? 'Is this ___ pencil?' | your | Look carefully at each spelling. Which one looks right? |  | yor; youre
+2 | choice | Which spelling completes the sentence? 'The cat sleeps ___ the table.' | under | Look carefully at each spelling. Which one looks right? |  | undar; unda
+2 | choice | Which spelling completes the sentence? 'Sipho is a ___ reader.' | good | Look carefully at each spelling. Which one looks right? |  | gud; goood
+2 | tiles | Spell the sight word that completes the sentence: 'Thabo and Nandi said ___ like to swim.' | THEY | It is a sight word with 4 letters. It starts with 't'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'The cat sleeps ___ the table.' | UNDER | It is a sight word with 5 letters. It starts with 'u'. |  | 
+2 | choice | Which spelling completes the sentence? 'We ___ two goats and a hen at home.' | have | Look carefully at each spelling. Which one looks right? |  | hav; haev
+2 | choice | Which spelling completes the sentence? 'Many ___ wait at the taxi rank.' | people | Look carefully at each spelling. Which one looks right? |  | peple; poeple
+2 | dictation | Listen carefully, then type the whole sentence. | Because it was raining, we stayed inside. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Wash your hands ___ you eat.' | BEFORE | It is a sight word with 6 letters. It starts with 'b'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'My ___ drives a taxi.' | FATHER | It is a sight word with 6 letters. It starts with 'f'. |  | 
+2 | choice | Which spelling completes the sentence? 'A ___ bird sat on the fence.' | little | Look carefully at each spelling. Which one looks right? |  | litle; littel
+2 | tiles | Spell the sight word that completes the sentence: 'It is ___ hot to run outside.' | TOO | It is a sight word with 3 letters. It starts with 't'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Look over ___ — it is a giraffe!' | THERE | It is a sight word with 5 letters. It starts with 't'. |  | 
+2 | choice | Which spelling completes the sentence? 'Please put your bag over ___ on the desk.' | here | Look carefully at each spelling. Which one looks right? |  | hear; heer
+2 | choice | Which spelling completes the sentence? 'The children ran ___ the field.' | around | Look carefully at each spelling. Which one looks right? |  | arownd; aroun
+2 | dictation | Listen carefully, then type the whole sentence. | Do you have any water in your bag? | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Do you have ___ pets at home?' | ANY | It is a sight word with 3 letters. It starts with 'a'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Nandi ___ a coin in the sand.' | FOUND | It is a sight word with 5 letters. It starts with 'f'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Tell me ___ you saw at the zoo.' | WHAT | It is a sight word with 4 letters. It starts with 'w'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'The sun rises in the ___.' | MORNING | It is a sight word with 7 letters. It starts with 'm'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Please put your bag over ___ on the desk.' | HERE | It is a sight word with 4 letters. It starts with 'h'. |  | 
+2 | dictation | Listen carefully, then type the whole sentence. | Can you come and look at the big tree? | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'You must ___ the heavy door to open it.' | PUSH | It is a sight word with 4 letters. It starts with 'p'. |  | 
+2 | dictation | Listen carefully, then type the whole sentence. | He said that they would play after school. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'He stayed inside ___ it was raining.' | BECAUSE | It is a sight word with 7 letters. It starts with 'b'. |  | 
+2 | choice | Which spelling completes the sentence? 'How ___ eggs are in the nest?' | many | Look carefully at each spelling. Which one looks right? |  | meny; mani
+2 | dictation | Listen carefully, then type the whole sentence. | Some people always walk to school. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'We walk to ___ with our teacher.' | SCHOOL | It is a sight word with 6 letters. It starts with 's'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Please ___ and sit next to me.' | COME | It is a sight word with 4 letters. It starts with 'c'. |  | 
+2 | choice | Which spelling completes the sentence? 'We sang ___ at assembly.' | together | Look carefully at each spelling. Which one looks right? |  | togethar; togther
+2 | dictation | Listen carefully, then type the whole sentence. | I want to go to the park again. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'We are ___ to the beach tomorrow.' | GOING | It is a sight word with 5 letters. It starts with 'g'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Do you know ___ my hat is?' | WHERE | It is a sight word with 5 letters. It starts with 'w'. |  | 
+2 | choice | Which spelling completes the sentence? 'My gran ___ cooks pap on Sundays.' | always | Look carefully at each spelling. Which one looks right? |  | allways; olways
+2 | tiles | Spell the sight word that completes the sentence: 'My little ___ is five years old.' | BROTHER | It is a sight word with 7 letters. It starts with 'b'. |  | 
+2 | choice | Which spelling completes the sentence? 'You must ___ the rope as hard as you can.' | pull | Look carefully at each spelling. Which one looks right? |  | pul; puul
+2 | tiles | Spell the sight word that completes the sentence: 'The cow jumped ___ the fence.' | OVER | It is a sight word with 4 letters. It starts with 'o'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Please read the story ___.' | AGAIN | It is a sight word with 5 letters. It starts with 'a'. |  | 
+2 | choice | Which spelling completes the sentence? 'We ___ netball on Fridays.' | play | Look carefully at each spelling. Which one looks right? |  | plai; pley
+2 | tiles | Spell the sight word that completes the sentence: 'I ___ like a glass of juice.' | WOULD | It is a sight word with 5 letters. It starts with 'w'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'We ___ two goats and a hen at home.' | HAVE | It is a sight word with 4 letters. It starts with 'h'. |  | 
+2 | choice | Which spelling completes the sentence? 'She ___ her homework before supper.' | does | Look carefully at each spelling. Which one looks right? |  | duz; dose
+2 | choice | Which spelling completes the sentence? 'She ___ not find her shoe.' | could | Look carefully at each spelling. Which one looks right? |  | cood; culd
+2 | tiles | Spell the sight word that completes the sentence: 'We ___ netball on Fridays.' | PLAY | It is a sight word with 4 letters. It starts with 'p'. |  | 
+2 | choice | Which spelling completes the sentence? 'The sun rises in the ___.' | morning | Look carefully at each spelling. Which one looks right? |  | mourning; mornin
+2 | tiles | Spell the sight word that completes the sentence: 'Please ___ at the board.' | LOOK | It is a sight word with 4 letters. It starts with 'l'. |  | 
+2 | choice | Which spelling completes the sentence? 'Do you know ___ my hat is?' | where | Look carefully at each spelling. Which one looks right? |  | wear; wher
+2 | choice | Which spelling completes the sentence? 'The cow jumped ___ the fence.' | over | Look carefully at each spelling. Which one looks right? |  | ova; ovar
+2 | dictation | Listen carefully, then type the whole sentence. | They went to the shop with their mother. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'I saw a lion ___ at the game reserve.' | ONCE | It is a sight word with 4 letters. It starts with 'o'. |  | 
+2 | choice | Which spelling completes the sentence? 'He stayed inside ___ it was raining.' | because | Look carefully at each spelling. Which one looks right? |  | becos; becuse
+2 | tiles | Spell the sight word that completes the sentence: 'The soup is ___ hot.' | VERY | It is a sight word with 4 letters. It starts with 'v'. |  | 
+2 | choice | Which spelling completes the sentence? 'The soup is ___ hot.' | very | Look carefully at each spelling. Which one looks right? |  | vary; verry
+2 | choice | Which spelling completes the sentence? 'Tell me ___ you saw at the zoo.' | what | Look carefully at each spelling. Which one looks right? |  | wat; whut
+2 | choice | Which spelling completes the sentence? 'My ___ works at the clinic.' | mother | Look carefully at each spelling. Which one looks right? |  | mothar; muther
+2 | dictation | Listen carefully, then type the whole sentence. | Every morning, my father drives me to school. | Listen for each small word, then check the endings. |  | 
+2 | dictation | Listen carefully, then type the whole sentence. | Look over there and tell me what you see. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'It ___ a hot sunny day at the beach.' | WAS | It is a sight word with 3 letters. It starts with 'w'. |  | 
+2 | choice | Which spelling completes the sentence? 'Please ___ and sit next to me.' | come | Look carefully at each spelling. Which one looks right? |  | cum; kom
+2 | dictation | Listen carefully, then type the whole sentence. | Once there was a good dog under the table. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'My gran ___ cooks pap on Sundays.' | ALWAYS | It is a sight word with 6 letters. It starts with 'a'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'We walked ___ the long tunnel.' | THROUGH | It is a sight word with 7 letters. It starts with 't'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Can I have ___ water, please?' | SOME | It is a sight word with 4 letters. It starts with 's'. |  | 
+2 | choice | Which spelling completes the sentence? 'I have ___ brothers.' | two | Look carefully at each spelling. Which one looks right? |  | tow; too
+2 | tiles | Spell the sight word that completes the sentence: 'We play soccer ___ school.' | AFTER | It is a sight word with 5 letters. It starts with 'a'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'The learners ___ happy to see the zebras.' | WERE | It is a sight word with 4 letters. It starts with 'w'. |  | 
+2 | dictation | Listen carefully, then type the whole sentence. | Where did you put the little red bag? | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'The children ran ___ the field.' | AROUND | It is a sight word with 6 letters. It starts with 'a'. |  | 
+2 | choice | Which spelling completes the sentence? 'I saw a lion ___ at the game reserve.' | once | Look carefully at each spelling. Which one looks right? |  | wunce; onse
+2 | tiles | Spell the sight word that completes the sentence: 'Mama ___ that supper was ready.' | SAID | It is a sight word with 4 letters. It starts with 's'. |  | 
+2 | dictation | Listen carefully, then type the whole sentence. | We were very happy to see our friend. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'I ___ to play soccer after school.' | LIKE | It is a sight word with 4 letters. It starts with 'l'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'A ___ bird sat on the fence.' | LITTLE | It is a sight word with 6 letters. It starts with 'l'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'Is this ___ pencil?' | YOUR | It is a sight word with 4 letters. It starts with 'y'. |  | 
+2 | choice | Which spelling completes the sentence? 'We ___ look both ways before we cross.' | should | Look carefully at each spelling. Which one looks right? |  | shood; shud
+2 | choice | Which spelling completes the sentence? 'Look over ___ — it is a giraffe!' | there | Look carefully at each spelling. Which one looks right? |  | thare; ther
+2 | choice | Which spelling completes the sentence? 'We walk to ___ with our teacher.' | school | Look carefully at each spelling. Which one looks right? |  | scool; skool
+2 | tiles | Spell the sight word that completes the sentence: 'Many ___ wait at the taxi rank.' | PEOPLE | It is a sight word with 6 letters. It starts with 'p'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'I have ___ brothers.' | TWO | It is a sight word with 3 letters. It starts with 't'. |  | 
+2 | dictation | Listen carefully, then type the whole sentence. | We could not find the key anywhere. | Listen for each small word, then check the endings. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'My ___ works at the clinic.' | MOTHER | It is a sight word with 6 letters. It starts with 'm'. |  | 
+2 | choice | Which spelling completes the sentence? 'We walked ___ the long tunnel.' | through | Look carefully at each spelling. Which one looks right? |  | thru; throu
+2 | tiles | Spell the sight word that completes the sentence: 'My big ___ helps me with my homework.' | SISTER | It is a sight word with 6 letters. It starts with 's'. |  | 
+2 | choice | Which spelling completes the sentence? 'Please ___ your books in your bag.' | put | Look carefully at each spelling. Which one looks right? |  | pud; putt
+2 | choice | Which spelling completes the sentence? 'My little ___ is five years old.' | brother | Look carefully at each spelling. Which one looks right? |  | bruther; brothar
+2 | tiles | Spell the sight word that completes the sentence: 'Do you ___ the way to the library?' | KNOW | It is a sight word with 4 letters. It starts with 'k'. |  | 
+2 | choice | Which spelling completes the sentence? 'Do you have ___ pets at home?' | any | Look carefully at each spelling. Which one looks right? |  | eny; ani
+2 | choice | Which spelling completes the sentence? 'Gogo sweeps the yard ___ morning.' | every | Look carefully at each spelling. Which one looks right? |  | evry; evrey
+2 | choice | Which spelling completes the sentence? 'We go home ___ the school bell rings.' | when | Look carefully at each spelling. Which one looks right? |  | wen; whan
+2 | choice | Which spelling completes the sentence? 'It ___ a hot sunny day at the beach.' | was | Look carefully at each spelling. Which one looks right? |  | wos; wuz
+2 | choice | Which spelling completes the sentence? 'Please ___ at the board.' | look | Look carefully at each spelling. Which one looks right? |  | luk; loock
+2 | tiles | Spell the sight word that completes the sentence: 'Please ___ your books in your bag.' | PUT | It is a sight word with 3 letters. It starts with 'p'. |  | 
+2 | tiles | Spell the sight word that completes the sentence: 'We ___ look both ways before we cross.' | SHOULD | It is a sight word with 6 letters. It starts with 's'. |  | 
+2 | choice | Which spelling completes the sentence? 'Can I have ___ water, please?' | some | Look carefully at each spelling. Which one looks right? |  | sum; som
+2 | choice | Which spelling completes the sentence? 'I ___ a bowl of porridge.' | want | Look carefully at each spelling. Which one looks right? |  | wont; wunt
+2 | tiles | Spell the sight word that completes the sentence: 'Gogo sweeps the yard ___ morning.' | EVERY | It is a sight word with 5 letters. It starts with 'e'. |  | 
+2 | choice | Which spelling completes the sentence? 'My big ___ helps me with my homework.' | sister | Look carefully at each spelling. Which one looks right? |  | sistar; sistir
+2 | choice | Which spelling completes the sentence? 'My ___ drives a taxi.' | father | Look carefully at each spelling. Which one looks right? |  | fathar; farther
+2 | choice | Which spelling completes the sentence? 'You must ___ the heavy door to open it.' | push | Look carefully at each spelling. Which one looks right? |  | puch; posh
+2 | tiles | Spell the sight word that completes the sentence: 'I ___ a bowl of porridge.' | WANT | It is a sight word with 4 letters. It starts with 'w'. |  | 
+2 | choice | Which spelling completes the sentence? 'I ___ to play soccer after school.' | like | Look carefully at each spelling. Which one looks right? |  | lik; liek
+2 | tiles | Spell the sight word that completes the sentence: 'Sipho is a ___ reader.' | GOOD | It is a sight word with 4 letters. It starts with 'g'. |  | 
+2 | choice | Which spelling completes the sentence? 'The children packed ___ bags.' | their | Look carefully at each spelling. Which one looks right? |  | ther; thier
+2 | choice | Which spelling completes the sentence? 'Wash your hands ___ you eat.' | before | Look carefully at each spelling. Which one looks right? |  | befor; befour
+2 | choice | Which spelling completes the sentence? 'We are ___ to the beach tomorrow.' | going | Look carefully at each spelling. Which one looks right? |  | goin; gowing
+3 | choice | Which letters complete the word? ___own (a king wears it on his head) | cr | Say the word slowly and listen to the sound pattern. |  | pr; gr
+3 | tiles | Build the word: a tall plant with a trunk and branches. | TREE | Look for the 'tr' sound pattern in this 4-letter word. |  | 
+3 | choice | Which letters complete the word? ___ot (a small round mark) | sp | Say the word slowly and listen to the sound pattern. |  | st; sw
+3 | tiles | Build the word: the opposite of weak. | STRONG | Look for the 'str' sound pattern in this 6-letter word. |  | 
+3 | choice | Which letters complete the word? ___ay (to talk to God) | pr | Say the word slowly and listen to the sound pattern. |  | br; gr
+3 | tiles | Build the word: a living thing that grows in soil. | PLANT | Look for the 'pl' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? dol___in (a clever sea animal that jumps and clicks) | ph | Say the word slowly and listen to the sound pattern. |  | th; ch
+3 | proof | Find and fix the spelling mistakes in this paragraph. | shel>shell;wale>whale | There are 2 mistakes. Say the longer words slowly. | The shel was smooth and shiny. A white wale swam past the ship. | 
+3 | choice | Which letters complete the word? n___ (the dark time when we sleep) | ight | Say the word slowly and listen to the sound pattern. |  | ite; ate
+3 | choice | Which letters complete the word? ___ip (a short journey) | tr | Say the word slowly and listen to the sound pattern. |  | gr; br
+3 | tiles | Build the word: the opposite of open. | SHUT | Look for the 'sh' sound pattern in this 4-letter word. |  | 
+3 | dictation | Listen carefully, then type the whole sentence. | The black cloud covered the whole sky. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | choice | Which letters complete the word? ba___ (you wash in it with warm water) | th | Say the word slowly and listen to the sound pattern. |  | sh; ch
+3 | tiles | Build the word: the opposite of take. | BRING | Look for the 'br' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: the hard home of a snail or crab. | SHELL | Look for the 'sh' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: it goes around a picture. | FRAME | Look for the 'fr' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___ip (a big boat that sails across the sea) | sh | Say the word slowly and listen to the sound pattern. |  | ch; wh
+3 | proof | Find and fix the spelling mistakes in this paragraph. | sheap>sheep;Thre>Three | There are 2 mistakes. Say the longer words slowly. | The sheap stood under the shady tree. Thre brown frogs jumped into the pond. | 
+3 | choice | Which letters complete the word? ___ove (you wear it on your hand in winter) | gl | Say the word slowly and listen to the sound pattern. |  | fl; pl
+3 | choice | Which letters complete the word? ___ain (it runs on rails and carries passengers) | tr | Say the word slowly and listen to the sound pattern. |  | dr; fr
+3 | proof | Find and fix the spelling mistakes in this paragraph. | streem>stream;shood>should | There are 2 mistakes. Say the longer words slowly. | We could see the strong streem from the bridge. He shood wash the thick green glass. | 
+3 | proof | Find and fix the spelling mistakes in this paragraph. | sheap>sheep;elefant>elephant | There are 2 mistakes. Say the longer words slowly. | The sheap stood under the shady tree. The elefant sprayed water over its back. | 
+3 | tiles | Build the word: an apple or a banana is one. | FRUIT | Look for the 'fr' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: to hit your hands together. | CLAP | Look for the 'cl' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: a thin line where something has broken. | CRACK | Look for the 'cr' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: a big lorry for carrying heavy loads. | TRUCK | Look for the 'tr' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___est (the front part of your body) | ch | Say the word slowly and listen to the sound pattern. |  | wh; ph
+3 | tiles | Build the word: a place where you buy things. | SHOP | Look for the 'sh' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: the short, fat finger on your hand. | THUMB | Look for the 'th' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: a quarrel or struggle. | FIGHT | Look for the 'ight' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? tro___y (a cup you win in a competition) | ph | Say the word slowly and listen to the sound pattern. |  | wh; ch
+3 | choice | Which letters complete the word? ___ack (a path or the rails for a train) | tr | Say the word slowly and listen to the sound pattern. |  | dr; br
+3 | proof | Find and fix the spelling mistakes in this paragraph. | elefant>elephant;spreng>spring | There are 2 mistakes. Say the longer words slowly. | The elefant sprayed water over its back. Thandi sprinkled seeds on the spreng soil. | 
+3 | dictation | Listen carefully, then type the whole sentence. | The sheep stood under the shady tree. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | choice | Which letters complete the word? mo___ (an insect that flies at night around lights) | th | Say the word slowly and listen to the sound pattern. |  | ph; wh
+3 | dictation | Listen carefully, then type the whole sentence. | The chicken pecked at the thin brown bread. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: a king wears it on his head. | CROWN | Look for the 'cr' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___air (you sit on it at a table) | ch | Say the word slowly and listen to the sound pattern. |  | ph; th
+3 | tiles | Build the word: a grain used to make bread flour. | WHEAT | Look for the 'wh' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___ean (the opposite of dirty) | cl | Say the word slowly and listen to the sound pattern. |  | gl; sl
+3 | tiles | Build the word: to turn round and round. | SPIN | Look for the 'sp' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: the opposite of fat or thick. | THIN | Look for the 'th' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: newly made or picked, not old. | FRESH | Look for the 'fr' sound pattern in this 5-letter word. |  | 
+3 | dictation | Listen carefully, then type the whole sentence. | The elephant sprayed water over its back. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | choice | Which letters complete the word? ___op (a red light tells cars to do this) | st | Say the word slowly and listen to the sound pattern. |  | sk; sw
+3 | choice | Which letters complete the word? ___um (a purple fruit with a stone) | pl | Say the word slowly and listen to the sound pattern. |  | cl; fl
+3 | dictation | Listen carefully, then type the whole sentence. | A white whale swam past the ship. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: it tastes like sugar. | SWEET | Look for the 'sw' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___in (to turn round and round) | sp | Say the word slowly and listen to the sound pattern. |  | st; sw
+3 | tiles | Build the word: to speak very softly. | WHISPER | Look for the 'wh' sound pattern in this 7-letter word. |  | 
+3 | proof | Find and fix the spelling mistakes in this paragraph. | Thre>Three;dolfin>dolphin | There are 2 mistakes. Say the longer words slowly. | Thre brown frogs jumped into the pond. The dolfin leaped across the wave. | 
+3 | choice | Which letters complete the word? ___ink (to close and open your eyes quickly) | bl | Say the word slowly and listen to the sound pattern. |  | gl; sl
+3 | choice | Which letters complete the word? di___ (a plate or bowl that holds food) | sh | Say the word slowly and listen to the sound pattern. |  | th; wh
+3 | proof | Find and fix the spelling mistakes in this paragraph. | shood>should;dolfin>dolphin | There are 2 mistakes. Say the longer words slowly. | He shood wash the thick green glass. The dolfin leaped across the wave. | 
+3 | tiles | Build the word: you push it into a socket to switch on electricity. | PLUG | Look for the 'pl' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: a piece of cloth with a country's colours. | FLAG | Look for the 'fl' sound pattern in this 4-letter word. |  | 
+3 | choice | Which letters complete the word? ___op (to cut food with an axe or a knife) | ch | Say the word slowly and listen to the sound pattern. |  | sh; th
+3 | dictation | Listen carefully, then type the whole sentence. | The shell was smooth and shiny. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: a cup you win in a competition. | TROPHY | Look for the 'ph' sound pattern in this 6-letter word. |  | 
+3 | tiles | Build the word: all the letters from A to Z. | ALPHABET | Look for the 'ph' sound pattern in this 8-letter word. |  | 
+3 | tiles | Build the word: smooth and level, with no bumps. | FLAT | Look for the 'fl' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: you wear it on the top half of your body. | SHIRT | Look for the 'sh' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: the number after two. | THREE | Look for the 'th' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___in (the opposite of fat or thick) | th | Say the word slowly and listen to the sound pattern. |  | wh; sh
+3 | tiles | Build the word: to break with a sharp sound. | SNAP | Look for the 'sn' sound pattern in this 4-letter word. |  | 
+3 | dictation | Listen carefully, then type the whole sentence. | Three brown frogs jumped into the pond. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: a hard block used to build walls. | BRICK | Look for the 'br' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___im (to move through water) | sw | Say the word slowly and listen to the sound pattern. |  | sk; sn
+3 | choice | Which letters complete the word? c___ (the past tense of can) | ould | Say the word slowly and listen to the sound pattern. |  | ood; ud
+3 | tiles | Build the word: what you do in bed at night. | SLEEP | Look for the 'sl' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: a plate or bowl that holds food. | DISH | Look for the 'sh' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: you drink water from it. | GLASS | Look for the 'gl' sound pattern in this 5-letter word. |  | 
+3 | dictation | Listen carefully, then type the whole sentence. | The dolphin leaped across the wave. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: it tells you the time. | CLOCK | Look for the 'cl' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: a toy brick or a piece of wood. | BLOCK | Look for the 'bl' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: the colour of the sky on a sunny day. | BLUE | Look for the 'bl' sound pattern in this 4-letter word. |  | 
+3 | proof | Find and fix the spelling mistakes in this paragraph. | thru>through;dolfin>dolphin | There are 2 mistakes. Say the longer words slowly. | A clever fox crept thru the thorny grass. The dolfin leaped across the wave. | 
+3 | dictation | Listen carefully, then type the whole sentence. | She drank a cold glass of fresh milk. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | choice | Which letters complete the word? ele___ant (the biggest animal on land) | ph | Say the word slowly and listen to the sound pattern. |  | wh; th
+3 | choice | Which letters complete the word? ___ain (the part inside your head that thinks) | br | Say the word slowly and listen to the sound pattern. |  | fr; tr
+3 | choice | Which letters complete the word? ___oto (a picture taken with a camera) | ph | Say the word slowly and listen to the sound pattern. |  | wh; th
+3 | tiles | Build the word: what you do with water or juice. | DRINK | Look for the 'dr' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___ane (a flying machine with wings) | pl | Say the word slowly and listen to the sound pattern. |  | sl; bl
+3 | tiles | Build the word: shining strongly. | BRIGHT | Look for the 'ight' sound pattern in this 6-letter word. |  | 
+3 | tiles | Build the word: a small round mark. | SPOT | Look for the 'sp' sound pattern in this 4-letter word. |  | 
+3 | dictation | Listen carefully, then type the whole sentence. | Thandi sprinkled seeds on the spring soil. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | choice | Which letters complete the word? ___ate (you put your food on it) | pl | Say the word slowly and listen to the sound pattern. |  | fl; gl
+3 | tiles | Build the word: a long seat in a park. | BENCH | Look for the 'ch' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: you spread butter on a slice of it. | BREAD | Look for the 'br' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: the opposite of left. | RIGHT | Look for the 'ight' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: the front part of your body. | CHEST | Look for the 'ch' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___at (smooth and level, with no bumps) | fl | Say the word slowly and listen to the sound pattern. |  | bl; sl
+3 | tiles | Build the word: you chew with them. | TEETH | Look for the 'th' sound pattern in this 5-letter word. |  | 
+3 | dictation | Listen carefully, then type the whole sentence. | The bright moon shone over the quiet street. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: the past tense of can. | COULD | Look for the 'ould' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___ug (you push it into a socket to switch on electricity) | pl | Say the word slowly and listen to the sound pattern. |  | bl; cl
+3 | choice | Which letters complete the word? ___ing (the opposite of take) | br | Say the word slowly and listen to the sound pattern. |  | pr; tr
+3 | choice | Which letters complete the word? ___ower (a plant part that is often colourful and smells sweet) | fl | Say the word slowly and listen to the sound pattern. |  | cl; sl
+3 | tiles | Build the word: a narrow track for walking. | PATH | Look for the 'th' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: you wash in it with warm water. | BATH | Look for the 'th' sound pattern in this 4-letter word. |  | 
+3 | choice | Which letters complete the word? ___eet (it tastes like sugar) | sw | Say the word slowly and listen to the sound pattern. |  | sn; sp
+3 | tiles | Build the word: the opposite of fast. | SLOW | Look for the 'sl' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: what you do with your brain. | THINK | Look for the 'th' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: the darkest colour. | BLACK | Look for the 'bl' sound pattern in this 5-letter word. |  | 
+3 | proof | Find and fix the spelling mistakes in this paragraph. | elefant>elephant;chiken>chicken | There are 2 mistakes. Say the longer words slowly. | The elefant sprayed water over its back. The chiken pecked at the thin brown bread. | 
+3 | dictation | Listen carefully, then type the whole sentence. | A clever fox crept through the thorny grass. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: the opposite of dirty. | CLEAN | Look for the 'cl' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___um (you hit it with sticks) | dr | Say the word slowly and listen to the sound pattern. |  | br; tr
+3 | tiles | Build the word: you walk on it inside the house. | FLOOR | Look for the 'fl' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: to let tears fall from your eyes. | CRY | Look for the 'cr' sound pattern in this 3-letter word. |  | 
+3 | tiles | Build the word: a thin piece of wood from a tree. | STICK | Look for the 'st' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___oon (you eat soup with it) | sp | Say the word slowly and listen to the sound pattern. |  | sw; sk
+3 | tiles | Build the word: a playground seat that goes back and forth. | SWING | Look for the 'sw' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___ad (another word for happy) | gl | Say the word slowly and listen to the sound pattern. |  | fl; pl
+3 | tiles | Build the word: to cut food with an axe or a knife. | CHOP | Look for the 'ch' sound pattern in this 4-letter word. |  | 
+3 | tiles | Build the word: January is the first one of the year. | MONTH | Look for the 'th' sound pattern in this 5-letter word. |  | 
+3 | choice | Which letters complete the word? ___ell (the hard home of a snail or crab) | sh | Say the word slowly and listen to the sound pattern. |  | ph; th
+3 | choice | Which letters complete the word? ___idge (it carries a road over a river) | br | Say the word slowly and listen to the sound pattern. |  | pr; dr
+3 | tiles | Build the word: the colour of milk and snow. | WHITE | Look for the 'wh' sound pattern in this 5-letter word. |  | 
+3 | tiles | Build the word: an eight-legged animal that spins a web. | SPIDER | Look for the 'sp' sound pattern in this 6-letter word. |  | 
+3 | proof | Find and fix the spelling mistakes in this paragraph. | spreng>spring;chiken>chicken | There are 2 mistakes. Say the longer words slowly. | Thandi sprinkled seeds on the spreng soil. The chiken pecked at the thin brown bread. | 
+3 | dictation | Listen carefully, then type the whole sentence. | We could see the strong stream from the bridge. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | proof | Find and fix the spelling mistakes in this paragraph. | Thre>Three;chiken>chicken | There are 2 mistakes. Say the longer words slowly. | Thre brown frogs jumped into the pond. The chiken pecked at the thin brown bread. | 
+3 | dictation | Listen carefully, then type the whole sentence. | He should wash the thick green glass. | Listen for the blends and digraphs, like 'sh', 'ch', 'th' and 'br'. |  | 
+3 | tiles | Build the word: a white or grey shape in the sky. | CLOUD | Look for the 'cl' sound pattern in this 5-letter word. |  | 
+4 | dictation | Listen carefully, then type the whole sentence. | The farmer fed the hungry goats at sunrise. | Listen for the endings like -ed and the small joining words. |  | 
+4 | dictation | Listen carefully, then type the whole sentence. | Mpho washed the muddy boots before supper. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | How many ducks did Refilwe see? Spell the number word: | FOUR | Look for the number in the second sentence. | Refilwe went to the farm. She saw four ducks there. | 
+4 | tiles | Spell the missing word to finish the story: | PARROT | Re-read the first sentence. What animal does Fatima have? | Fatima has a brown parrot. The ___ sleeps in the kitchen. | 
+4 | choice | What did Lindiwe do last? | played soccer | Read the events in order. | Lindiwe ate breakfast, walked to school and then played soccer. | went to bed; brushed her teeth
+4 | dictation | Listen carefully, then type the whole sentence. | A small yellow bird sang in the garden. | Listen for the endings like -ed and the small joining words. |  | 
+4 | dictation | Listen carefully, then type the whole sentence. | Nandi packed two apples and a bottle of water. | Listen for the endings like -ed and the small joining words. |  | 
+4 | choice | What did Pieter do on Sunday? | read a book | Find Sunday in the story. | On Sunday, Pieter read a book. On Wednesday, he cleaned the yard. | cleaned the yard; played soccer
+4 | tiles | Who carried the drum? Spell the name: | SIPHO | Re-read the second sentence. | Sipho and Nandi went to the river. Sipho carried the drum. | 
+4 | tiles | Spell the missing word to finish the story: | HAMSTER | Re-read the first sentence. What animal does Amahle have? | Amahle has a black hamster. The ___ sleeps in the bedroom. | 
+4 | choice | Where does Fatima keep the kite? | In the kitchen | Find the sentence that says where. | Fatima has a purple kite. She keeps it in the kitchen. | In the garden; In the park
+4 | proof | Find and fix the spelling mistakes in this paragraph. | besid>beside;pakt>packed | There are 2 mistakes. Say the longer words slowly. | After the rain, the frogs croaked besid the river. Nandi pakt two apples and a bottle of water. | 
+4 | choice | Where does Thandi keep the bag? | In the shed | Find the sentence that says where. | Thandi has a black bag. She keeps it in the shed. | In the garden; In the yard
+4 | tiles | What colour is the bike? Spell the word: | BROWN | Look for the describing word before 'bike'. | Palesa has a brown bike. She keeps it in the bedroom. | 
+4 | tiles | How many goats did Amahle see? Spell the number word: | SIX | Look for the number in the second sentence. | Amahle went to the park. She saw six goats there. | 
+4 | tiles | What colour is the drum? Spell the word: | WHITE | Look for the describing word before 'drum'. | Amahle has a white drum. She keeps it in the bedroom. | 
+4 | tiles | How many hens did Pieter see? Spell the number word: | TWO | Look for the number in the second sentence. | Pieter went to the river. He saw two hens there. | 
+4 | tiles | Spell the missing word to finish the story: | PUPPY | Re-read the first sentence. What animal does Ruan have? | Ruan has a pink puppy. The ___ sleeps in the park. | 
+4 | choice | What did Zinhle do first? | woke up | Read the events in order. | Zinhle woke up, brushed her teeth and then ate breakfast. | did her homework; walked to school
+4 | tiles | Who carried the coat? Spell the name: | NANDI | Re-read the second sentence. | Nandi and Kabelo went to the farm. Nandi carried the coat. | 
+4 | tiles | Who carried the bag? Spell the name: | REFILWE | Re-read the second sentence. | Refilwe and Zanele went to the dam. Refilwe carried the bag. | 
+4 | tiles | Spell the missing number word: | FIVE | The first sentence tells you how many. | Nandi saw five frogs. There were ___ frogs in all. | 
+4 | proof | Find and fix the spelling mistakes in this paragraph. | stori>story;besid>beside | There are 2 mistakes. Say the longer words slowly. | The teacher read a funny stori to the class. After the rain, the frogs croaked besid the river. | 
+4 | choice | What did Refilwe do last? | played soccer | Read the events in order. | Refilwe ate breakfast, walked to school and then played soccer. | brushed her teeth; ate supper
+4 | tiles | Spell the missing number word: | EIGHT | The first sentence tells you how many. | Zinhle saw eight giraffes. There were ___ giraffes in all. | 
+4 | tiles | Spell the missing number word: | FIVE | The first sentence tells you how many. | Naledi saw five goats. There were ___ goats in all. | 
+4 | choice | What did Refilwe do last? | walked to school | Read the events in order. | Refilwe brushed her teeth, ate breakfast and then walked to school. | woke up; went to bed
+4 | tiles | What did the cat do? Spell the word: | PURRED | Find the action word after 'cat'. | Nandi walked to the dam. A cat purred near the gate. | 
+4 | choice | What did Jabu do first? | did his homework | Read the events in order. | Jabu did his homework, ate supper and then went to bed. | played soccer; woke up
+4 | choice | What did Refilwe do on Thursday? | baked a cake | Find Thursday in the story. | On Thursday, Refilwe baked a cake. On Wednesday, she read a book. | read a book; went to the clinic
+4 | tiles | What colour is the book? Spell the word: | BROWN | Look for the describing word before 'book'. | Sizwe has a brown book. He keeps it in the yard. | 
+4 | dictation | Listen carefully, then type the whole sentence. | The taxi stopped at the corner near the school. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | Spell the missing number word: | NINE | The first sentence tells you how many. | Jabu saw nine monkeys. There were ___ monkeys in all. | 
+4 | proof | Find and fix the spelling mistakes in this paragraph. | acros>across;mudy>muddy | There are 2 mistakes. Say the longer words slowly. | We watched the big ship sail acros the bay. Mpho washed the mudy boots before supper. | 
+4 | tiles | How many hens did Pieter see? Spell the number word: | FOUR | Look for the number in the second sentence. | Pieter went to the dam. He saw four hens there. | 
+4 | dictation | Listen carefully, then type the whole sentence. | Gogo cooked soft pap and sweet milk for supper. | Listen for the endings like -ed and the small joining words. |  | 
+4 | proof | Find and fix the spelling mistakes in this paragraph. | suppa>supper;besid>beside | There are 2 mistakes. Say the longer words slowly. | Gogo cooked soft pap and sweet milk for suppa. After the rain, the frogs croaked besid the river. | 
+4 | dictation | Listen carefully, then type the whole sentence. | The bus was late because of the heavy rain. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | Who carried the book? Spell the name: | ZANELE | Re-read the second sentence. | Zanele and Refilwe went to the dam. Zanele carried the book. | 
+4 | tiles | Spell the missing number word: | TWO | The first sentence tells you how many. | Liam saw two frogs. There were ___ frogs in all. | 
+4 | choice | Where does Bongani keep the ball? | In the park | Find the sentence that says where. | Bongani has a brown ball. He keeps it in the park. | In the classroom; In the garden
+4 | proof | Find and fix the spelling mistakes in this paragraph. | pakt>packed;stori>story | There are 2 mistakes. Say the longer words slowly. | Nandi pakt two apples and a bottle of water. The teacher read a funny stori to the class. | 
+4 | dictation | Listen carefully, then type the whole sentence. | The baboon climbed up the tall tree to find fruit. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | Who carried the coat? Spell the name: | THEMBA | Re-read the second sentence. | Themba and Lwazi went to the dam. Themba carried the coat. | 
+4 | tiles | Spell the missing number word: | TEN | The first sentence tells you how many. | Fatima saw ten ducks. There were ___ ducks in all. | 
+4 | tiles | How many ducks did Lwazi see? Spell the number word: | TWO | Look for the number in the second sentence. | Lwazi went to the dam. He saw two ducks there. | 
+4 | choice | What did Jabu do last? | ate supper | Read the events in order. | Jabu played soccer, did his homework and then ate supper. | walked to school; brushed his teeth
+4 | choice | What did Themba do on Tuesday? | cleaned the yard | Find Tuesday in the story. | On Tuesday, Themba cleaned the yard. On Monday, he went to the clinic. | went to the clinic; played soccer
+4 | proof | Find and fix the spelling mistakes in this paragraph. | suppa>supper;mudy>muddy | There are 2 mistakes. Say the longer words slowly. | Gogo cooked soft pap and sweet milk for suppa. Mpho washed the mudy boots before supper. | 
+4 | choice | What did Thabo do on Wednesday? | cleaned the yard | Find Wednesday in the story. | On Wednesday, Thabo cleaned the yard. On Tuesday, he visited Gogo. | visited Gogo; baked a cake
+4 | choice | Where does Liam keep the bike? | In the bedroom | Find the sentence that says where. | Liam has a green bike. He keeps it in the bedroom. | In the shed; In the kitchen
+4 | dictation | Listen carefully, then type the whole sentence. | After the rain, the frogs croaked beside the river. | Listen for the endings like -ed and the small joining words. |  | 
+4 | choice | What did Fatima do first? | played soccer | Read the events in order. | Fatima played soccer, did her homework and then ate supper. | ate breakfast; walked to school
+4 | choice | What did Kabelo do on Tuesday? | cleaned the yard | Find Tuesday in the story. | On Tuesday, Kabelo cleaned the yard. On Saturday, he planted seeds. | planted seeds; baked a cake
+4 | choice | Where does Ruan keep the cap? | In the classroom | Find the sentence that says where. | Ruan has a brown cap. He keeps it in the classroom. | In the bedroom; In the shed
+4 | proof | Find and fix the spelling mistakes in this paragraph. | mudy>muddy;shiney>shiny | There are 2 mistakes. Say the longer words slowly. | Mpho washed the mudy boots before supper. Lerato found a shiney stone in the sand. | 
+4 | tiles | What did the rooster do? Spell the word: | CROWED | Find the action word after 'rooster'. | Amahle walked to the river. A rooster crowed near the gate. | 
+4 | choice | What did Sipho do on Friday? | cleaned the yard | Find Friday in the story. | On Friday, Sipho cleaned the yard. On Monday, he baked a cake. | baked a cake; washed the car
+4 | choice | What did Kabelo do first? | woke up | Read the events in order. | Kabelo woke up, brushed his teeth and then ate breakfast. | went to bed; did his homework
+4 | choice | What did Lerato do first? | played soccer | Read the events in order. | Lerato played soccer, did her homework and then ate supper. | ate breakfast; went to bed
+4 | proof | Find and fix the spelling mistakes in this paragraph. | yelow>yellow;shiney>shiny | There are 2 mistakes. Say the longer words slowly. | A small yelow bird sang in the garden. Lerato found a shiney stone in the sand. | 
+4 | tiles | Who carried the ball? Spell the name: | NALEDI | Re-read the second sentence. | Naledi and Palesa went to the zoo. Naledi carried the ball. | 
+4 | proof | Find and fix the spelling mistakes in this paragraph. | hungery>hungry;clymed>climbed | There are 2 mistakes. Say the longer words slowly. | The farmer fed the hungery goats at sunrise. The baboon clymed up the tall tree to find fruit. | 
+4 | tiles | What did the rooster do? Spell the word: | CROWED | Find the action word after 'rooster'. | Jabu walked to the dam. A rooster crowed near the gate. | 
+4 | choice | What did Sipho do on Thursday? | went to the clinic | Find Thursday in the story. | On Thursday, Sipho went to the clinic. On Tuesday, he baked a cake. | baked a cake; played soccer
+4 | tiles | Spell the missing word to finish the story: | TORTOISE | Re-read the first sentence. What animal does Sizwe have? | Sizwe has a brown tortoise. The ___ sleeps in the bedroom. | 
+4 | tiles | What did the cow do? Spell the word: | MOOED | Find the action word after 'cow'. | Themba walked to the river. A cow mooed near the gate. | 
+4 | choice | Where does Nandi keep the coat? | In the shed | Find the sentence that says where. | Nandi has a brown coat. She keeps it in the shed. | In the yard; In the hall
+4 | dictation | Listen carefully, then type the whole sentence. | Thabo kicked the ball over the fence. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | How many sheep did Tshepo see? Spell the number word: | TWO | Look for the number in the second sentence. | Tshepo went to the river. He saw two sheep there. | 
+4 | choice | What did Lwazi do on Saturday? | visited Gogo | Find Saturday in the story. | On Saturday, Lwazi visited Gogo. On Monday, he played soccer. | played soccer; planted seeds
+4 | tiles | What did the dog do? Spell the word: | BARKED | Find the action word after 'dog'. | Sizwe walked to the zoo. A dog barked near the gate. | 
+4 | choice | Where does Liam keep the bottle? | In the shed | Find the sentence that says where. | Liam has a black bottle. He keeps it in the shed. | In the park; In the kitchen
+4 | choice | Where does Amahle keep the bag? | In the park | Find the sentence that says where. | Amahle has a blue bag. She keeps it in the park. | In the hall; In the classroom
+4 | choice | Where does Themba keep the ball? | In the yard | Find the sentence that says where. | Themba has a red ball. He keeps it in the yard. | In the bedroom; In the hall
+4 | choice | What did Aisha do last? | played soccer | Read the events in order. | Aisha ate breakfast, walked to school and then played soccer. | went to bed; ate supper
+4 | choice | What did Nandi do first? | ate breakfast | Read the events in order. | Nandi ate breakfast, walked to school and then played soccer. | woke up; brushed her teeth
+4 | proof | Find and fix the spelling mistakes in this paragraph. | stori>story;acros>across | There are 2 mistakes. Say the longer words slowly. | The teacher read a funny stori to the class. We watched the big ship sail acros the bay. | 
+4 | choice | Where does Sipho keep the bike? | In the garden | Find the sentence that says where. | Sipho has a brown bike. He keeps it in the garden. | In the shed; In the yard
+4 | tiles | Spell the missing number word: | FOUR | The first sentence tells you how many. | Zanele saw four frogs. There were ___ frogs in all. | 
+4 | tiles | What did the monkey do? Spell the word: | JUMPED | Find the action word after 'monkey'. | Sizwe walked to the zoo. A monkey jumped near the gate. | 
+4 | dictation | Listen carefully, then type the whole sentence. | We watched the big ship sail across the bay. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | Spell the missing word to finish the story: | KITTEN | Re-read the first sentence. What animal does Nandi have? | Nandi has a brown kitten. The ___ sleeps in the shed. | 
+4 | tiles | How many giraffes did Thandi see? Spell the number word: | TEN | Look for the number in the second sentence. | Thandi went to the zoo. She saw ten giraffes there. | 
+4 | choice | Where does Palesa keep the bottle? | In the hall | Find the sentence that says where. | Palesa has a purple bottle. She keeps it in the hall. | In the kitchen; In the classroom
+4 | tiles | What colour is the kite? Spell the word: | BROWN | Look for the describing word before 'kite'. | Nandi has a brown kite. She keeps it in the park. | 
+4 | proof | Find and fix the spelling mistakes in this paragraph. | stori>story;cornar>corner | There are 2 mistakes. Say the longer words slowly. | The teacher read a funny stori to the class. The taxi stopped at the cornar near the school. | 
+4 | choice | What did Bongani do on Saturday? | read a book | Find Saturday in the story. | On Saturday, Bongani read a book. On Wednesday, he visited Gogo. | visited Gogo; baked a cake
+4 | choice | What did Amahle do first? | played soccer | Read the events in order. | Amahle played soccer, did her homework and then ate supper. | went to bed; woke up
+4 | choice | What did Ruan do on Thursday? | visited Gogo | Find Thursday in the story. | On Thursday, Ruan visited Gogo. On Monday, he washed the car. | washed the car; planted seeds
+4 | tiles | Who carried the drum? Spell the name: | NALEDI | Re-read the second sentence. | Naledi and Palesa went to the park. Naledi carried the drum. | 
+4 | choice | What did Thabo do last? | did his homework | Read the events in order. | Thabo walked to school, played soccer and then did his homework. | ate breakfast; brushed his teeth
+4 | tiles | What did the duck do? Spell the word: | QUACKED | Find the action word after 'duck'. | Amahle walked to the farm. A duck quacked near the gate. | 
+4 | choice | Where does Fatima keep the bike? | In the classroom | Find the sentence that says where. | Fatima has a purple bike. She keeps it in the classroom. | In the hall; In the park
+4 | choice | Where does Thandi keep the kite? | In the bedroom | Find the sentence that says where. | Thandi has a black kite. She keeps it in the bedroom. | In the yard; In the shed
+4 | choice | Where does Bongani keep the kite? | In the classroom | Find the sentence that says where. | Bongani has a white kite. He keeps it in the classroom. | In the kitchen; In the park
+4 | choice | What did Lindiwe do on Sunday? | planted seeds | Find Sunday in the story. | On Sunday, Lindiwe planted seeds. On Saturday, she baked a cake. | baked a cake; cleaned the yard
+4 | proof | Find and fix the spelling mistakes in this paragraph. | shiney>shiny;cornar>corner | There are 2 mistakes. Say the longer words slowly. | Lerato found a shiney stone in the sand. The taxi stopped at the cornar near the school. | 
+4 | tiles | What colour is the bag? Spell the word: | ORANGE | Look for the describing word before 'bag'. | Tshepo has an orange bag. He keeps it in the park. | 
+4 | choice | What did Nandi do last? | walked to school | Read the events in order. | Nandi brushed her teeth, ate breakfast and then walked to school. | woke up; did her homework
+4 | choice | What did Refilwe do last? | ate breakfast | Read the events in order. | Refilwe woke up, brushed her teeth and then ate breakfast. | went to bed; walked to school
+4 | dictation | Listen carefully, then type the whole sentence. | The teacher read a funny story to the class. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | What colour is the drum? Spell the word: | WHITE | Look for the describing word before 'drum'. | Ruan has a white drum. He keeps it in the bedroom. | 
+4 | tiles | How many ducks did Fatima see? Spell the number word: | FIVE | Look for the number in the second sentence. | Fatima went to the park. She saw five ducks there. | 
+4 | tiles | Spell the missing number word: | SIX | The first sentence tells you how many. | Jabu saw six birds. There were ___ birds in all. | 
+4 | choice | Where does Zinhle keep the kite? | In the kitchen | Find the sentence that says where. | Zinhle has a purple kite. She keeps it in the kitchen. | In the garden; In the yard
+4 | choice | What did Liam do last? | went to bed | Read the events in order. | Liam did his homework, ate supper and then went to bed. | played soccer; brushed his teeth
+4 | choice | Where does Amahle keep the coat? | In the hall | Find the sentence that says where. | Amahle has a black coat. She keeps it in the hall. | In the classroom; In the park
+4 | tiles | Spell the missing word to finish the story: | KITTEN | Re-read the first sentence. What animal does Zinhle have? | Zinhle has a brown kitten. The ___ sleeps in the shed. | 
+4 | choice | What did Lindiwe do on Tuesday? | washed the car | Find Tuesday in the story. | On Tuesday, Lindiwe washed the car. On Saturday, she went to the clinic. | went to the clinic; played soccer
+4 | choice | What did Kabelo do on Monday? | cleaned the yard | Find Monday in the story. | On Monday, Kabelo cleaned the yard. On Saturday, he planted seeds. | planted seeds; washed the car
+4 | choice | What did Bongani do on Monday? | cleaned the yard | Find Monday in the story. | On Monday, Bongani cleaned the yard. On Friday, he went to the clinic. | went to the clinic; read a book
+4 | choice | Where does Ruan keep the bottle? | In the hall | Find the sentence that says where. | Ruan has a brown bottle. He keeps it in the hall. | In the bedroom; In the park
+4 | tiles | What colour is the coat? Spell the word: | BROWN | Look for the describing word before 'coat'. | Liam has a brown coat. He keeps it in the bedroom. | 
+4 | tiles | What colour is the bike? Spell the word: | YELLOW | Look for the describing word before 'bike'. | Themba has a yellow bike. He keeps it in the yard. | 
+4 | dictation | Listen carefully, then type the whole sentence. | Lerato found a shiny stone in the sand. | Listen for the endings like -ed and the small joining words. |  | 
+4 | tiles | Who carried the bottle? Spell the name: | THABO | Re-read the second sentence. | Thabo and Themba went to the river. Thabo carried the bottle. | 
+4 | tiles | Spell the missing word to finish the story: | TORTOISE | Re-read the first sentence. What animal does Kabelo have? | Kabelo has an orange tortoise. The ___ sleeps in the shed. | 
+4 | choice | What did Aisha do on Friday? | planted seeds | Find Friday in the story. | On Friday, Aisha planted seeds. On Monday, she visited Gogo. | visited Gogo; read a book
+4 | tiles | Spell the missing word to finish the story: | PARROT | Re-read the first sentence. What animal does Amahle have? | Amahle has a purple parrot. The ___ sleeps in the park. | 
+4 | choice | What did Lwazi do on Wednesday? | went to the clinic | Find Wednesday in the story. | On Wednesday, Lwazi went to the clinic. On Sunday, he read a book. | read a book; planted seeds
+4 | tiles | What did the dog do? Spell the word: | BARKED | Find the action word after 'dog'. | Zinhle walked to the dam. A dog barked near the gate. | 
+4 | choice | What did Naledi do on Tuesday? | cleaned the yard | Find Tuesday in the story. | On Tuesday, Naledi cleaned the yard. On Sunday, she baked a cake. | baked a cake; went to the clinic
+4 | tiles | What colour is the cap? Spell the word: | BLACK | Look for the describing word before 'cap'. | Tshepo has a black cap. He keeps it in the hall. | 
+4 | tiles | Spell the missing word to finish the story: | HAMSTER | Re-read the first sentence. What animal does Liam have? | Liam has a red hamster. The ___ sleeps in the park. | 

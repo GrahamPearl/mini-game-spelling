@@ -1,40 +1,71 @@
 #!/usr/bin/env python3
-"""CAPS Reading Quest classroom server (Python 3.8+, no packages needed).
-Run:   python3 server.py [port]        (default port 8000)
-Keep server.py, index.html and teacher-dashboard.html in one folder. Data is saved to data.json."""
-import json, os, sys, time, secrets, hashlib, hmac, socket, threading, shutil, datetime, random, re
-from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs
+"""CAPS Reading Quest classroom server v1.0 (Python 3.8+, standard library only).
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data.json")
-PAGES = {"/": "index.html", "/index.html": "index.html", "/teacher": "teacher-dashboard.html", "/teacher-dashboard.html": "teacher-dashboard.html"}
+Usage:  python3 server.py [--port 8000] [--data /path/to/data-folder] [--reset-teacher-pin]
+Learners open  http://<this-computer>:PORT/      Teacher opens  http://<this-computer>:PORT/teacher
+"""
+import json, os, sys, time, secrets, hashlib, hmac, socket, threading, shutil, datetime, random, re, mimetypes
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse, parse_qs, unquote
+
+VERSION = "1.0"
+APP = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.join(APP, "web")
+
+def arg(name, default=None):
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        if i + 1 < len(sys.argv): return sys.argv[i + 1]
+    return default
+
+CFG = {}
+if os.path.exists(os.path.join(APP, "config.json")):
+    try: CFG = json.load(open(os.path.join(APP, "config.json"), encoding="utf-8"))
+    except Exception: print("config.json is not valid JSON and was ignored.")
+DATA_DIR = os.path.abspath(arg("--data", CFG.get("data_dir", os.path.join(APP, "data"))))
+os.makedirs(DATA_DIR, exist_ok=True)
+DATA = os.path.join(DATA_DIR, "data.json"); BANK = os.path.join(DATA_DIR, "bank.json"); LOGF = os.path.join(DATA_DIR, "server.log")
 LOCK = threading.RLock(); TOK = {}; FAILS = {}
-OWN = ("lv", "st", "last", "att", "hu", "flu", "fluency", "days", "hint", "points")  # progress fields the server owns
-EDIT = ("name", "cls", "pin", "hl", "fal", "off", "pl")                  # fields the teacher may edit
+EDIT = ("name", "cls", "pin", "hl", "fal", "off", "pl")          # learner fields the teacher may edit
+MERGE = ("classes", "thr", "assign", "plc", "sba", "comments")    # shared settings the teacher may edit
+SEC_HEADERS = {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer"}
+
+def log(msg):
+    try:
+        with open(LOGF, "a", encoding="utf-8") as f: f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+    except OSError: pass
 
 def hpin(pin, salt): return hashlib.sha256((salt + str(pin)).encode()).hexdigest()
 def new_data():
     salt = secrets.token_hex(8)
-    return {"v": 1, "salt": salt, "pin_hash": hpin("1234", salt), "classes": [], "learners": [],
-            "thr": {"acc": 50, "days": 14, "hint": 60, "flu": 75}, "assign": [], "plc": {}, "sba": {}}
+    return {"v": 1, "salt": salt, "pin_hash": hpin("1234", salt), "year": str(datetime.date.today().year), "school": CFG.get("school", ""),
+            "classes": [], "learners": [], "thr": {"acc": 50, "days": 14, "hint": 60, "flu": 75}, "assign": [], "plc": {}, "sba": {},
+            "comments": {}, "assessments": [], "archive": {}}
 def load():
     if os.path.exists(DATA):
-        with open(DATA, encoding="utf-8") as f: return json.load(f)
-    return new_data()
+        with open(DATA, encoding="utf-8") as f: d = json.load(f)
+    else: d = new_data()
+    for k, v in new_data().items(): d.setdefault(k, v)
+    return d
 D = load()
-D.setdefault("assessments", [])
-BANK = os.path.join(HERE, "bank.json")
-BANKD = json.load(open(BANK, encoding="utf-8")) if os.path.exists(BANK) else []
 def save():
     tmp = DATA + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f: json.dump(D, f)
     os.replace(tmp, DATA)
+def backup(reason):
+    if not os.path.exists(DATA): return
+    bd = os.path.join(DATA_DIR, "backups"); os.makedirs(bd, exist_ok=True)
+    shutil.copy2(DATA, os.path.join(bd, "data-%s-%s.json" % (time.strftime("%Y%m%d-%H%M%S"), reason)))
+    for old in sorted(os.listdir(bd))[:-40]:
+        try: os.remove(os.path.join(bd, old))
+        except OSError: pass
 def locked(key, limit, window):
     now = time.time(); FAILS[key] = [t for t in FAILS.get(key, []) if now - t < window]; return len(FAILS[key]) >= limit
 def fail(key): FAILS.setdefault(key, []).append(time.time())
 def mint(role, who, hours):
-    t = secrets.token_hex(16); TOK[t] = (role, who, time.time() + hours * 3600); return t
+    now = time.time()
+    for k in [k for k, v in TOK.items() if v[2] < now]: TOK.pop(k, None)
+    t = secrets.token_hex(16); TOK[t] = (role, who, now + hours * 3600); return t
 
 def me(l):
     grade = next((c["grade"] for c in D["classes"] if c["id"] == l["cls"]), "")
@@ -52,7 +83,7 @@ def progress(l, b):
     if "placed" in b: l["pl"] = max(1, min(12, int(b["placed"]))); return
     lvl = str(max(1, min(12, int(b.get("level", 1)))))
     acc = max(0.0, min(100.0, float(b.get("acc", 0)))); sec = max(0.0, min(3600.0, float(b.get("sec", 0))))
-    used = 1 if int(b.get("hints", 0)) > 0 else 0
+    hints = max(0, min(3, int(b.get("hints", 0)))); mist = max(0, min(50, int(b.get("mistakes", 0)))); used = 1 if hints else 0
     s = l.setdefault("st", {}).setdefault(t, {}).setdefault(lvl, {"n": 0, "acc": 0, "sec": 0, "hints": 0})
     s["acc"] = (s["acc"] * s["n"] + acc) / (s["n"] + 1); s["sec"] = (s["sec"] * s["n"] + sec) / (s["n"] + 1)
     s["n"] += 1; s["hints"] += used
@@ -60,11 +91,17 @@ def progress(l, b):
     l["att"] = l.get("att", 0) + 1; l["hu"] = l.get("hu", 0) + used
     l["hint"] = round(100 * l["hu"] / l["att"]); l["last"] = datetime.date.today().isoformat()
     l["points"] = l.get("points", 0) + max(0, min(500, int(b.get("earned", 0))))
+    h = l.setdefault("hist", []); h.append({"d": time.strftime("%Y-%m-%d %H:%M"), "t": t, "l": int(lvl), "a": round(acc), "s": round(sec), "h": hints, "m": mist, "p": str(b.get("p", ""))[:110]})
+    del h[:-80]
 
 def export():
-    d = {k: v for k, v in D.items() if k not in ("pin_hash", "salt")}
-    today = datetime.date.today()
-    d["learners"] = [dict(l, days=(today - datetime.date.fromisoformat(l["last"])).days if l.get("last") else l.get("days", 0)) for l in D["learners"]]
+    d = {k: v for k, v in D.items() if k not in ("pin_hash", "salt", "archive")}
+    today = datetime.date.today(); out = []
+    for l in D["learners"]:
+        x = {k: v for k, v in l.items() if k != "hist"}
+        x["days"] = (today - datetime.date.fromisoformat(l["last"])).days if l.get("last") else l.get("days", 0)
+        out.append(x)
+    d["learners"] = out; d["archiveYears"] = sorted(D["archive"])
     return d
 
 def merge(inc, replace):
@@ -73,19 +110,42 @@ def merge(inc, replace):
         if not isinstance(l, dict) or not l.get("id"): continue
         o = old.get(l["id"])
         if replace or not o: nl = dict(l)
-        else: nl = dict(o); nl.update({k: l[k] for k in EDIT if k in l})
+        else:
+            nl = dict(o); nl.update({k: l[k] for k in EDIT if k in l})
         nl["pin"] = str(nl.get("pin", ""))
         if o and o.get("pin") != nl["pin"]: FAILS.pop("L" + l["id"], None)
         out.append(nl)
     D["learners"] = out
-    for k in ("classes", "thr", "assign", "plc", "sba"):
+    for k in MERGE:
         if k in inc: D[k] = inc[k]
+    if isinstance(inc.get("school"), str): D["school"] = inc["school"][:80]
     save()
+
+def promote(b):
+    classes, mv, ny = b.get("classes"), b.get("moves") or {}, str(b.get("year", ""))
+    if not (ny.isdigit() and len(ny) == 4): return "Enter the new year as four digits"
+    if not isinstance(classes, list): return "Class list missing"
+    ids = [c.get("id") for c in classes if isinstance(c, dict)]
+    if len(ids) != len(set(ids)) or not all(re.fullmatch(r"Grade [1-7]", str(c.get("grade", ""))) and c.get("id") for c in classes): return "Each class needs a unique name and a grade between 1 and 7"
+    active = [l for l in D["learners"] if not l.get("off")]
+    for l in active:
+        m = mv.get(l["id"])
+        if m != "__leave__" and m not in ids: return "No valid destination for " + l["name"]
+    backup("pre-promotion")
+    D["archive"][D["year"]] = {"year": D["year"], "classes": D["classes"], "sba": D["sba"], "assessments": D["assessments"], "comments": D["comments"],
+        "learners": [{k: l.get(k) for k in ("id", "name", "cls", "hl", "fal", "lv", "flu", "fluency", "pl", "points", "att", "hint")} for l in active]}
+    for l in active:
+        if mv[l["id"]] == "__leave__": l["off"] = True; l["left"] = D["year"]
+        else:
+            l["cls"] = mv[l["id"]]
+            for k in ("days", "hint", "att", "hu", "last", "hist"): l.pop(k, None)
+    D["classes"] = classes; D["year"] = ny; D["sba"] = {}; D["assessments"] = []; D["assign"] = []; D["plc"] = {}; D["comments"] = {}
+    save(); log("Year-end promotion applied: now " + ny); return None
 
 def norm(t): return re.sub(r"[^a-z0-9' ]", " ", str(t).lower()).split()
 
 def mark(it, r):
-    """Marks one answer (0..1). Answers never leave the server for choice, tiles or proofreading items."""
+    """Marks one answer (0..1) on the server so answers never reach the learner's device."""
     t = it["type"]; r = "" if r is None else str(r)
     if t == "tiles": return 1.0 if re.sub(r"[^A-Za-z]", "", r).upper() == it["answer"].upper() else 0.0
     if t == "choice": return 1.0 if r.strip() == it["answer"].strip() else 0.0
@@ -100,6 +160,7 @@ def mark(it, r):
         return max(0.0, (right - bad) / max(1, len(fx)))
     return 0.0
 
+BANKD = json.load(open(BANK, encoding="utf-8")) if os.path.exists(BANK) else []
 def import_bank(text):
     seen = {(i["level"], i["type"], i["prompt"], i.get("passage", ""), i["answer"]) for i in BANKD}; n = 0
     for ln in text.splitlines():
@@ -119,113 +180,76 @@ def import_bank(text):
         with open(BANK, "w", encoding="utf-8") as f: json.dump(BANKD, f)
     return n
 
+def tid(h):
+    e = TOK.get(h.headers.get("Authorization", "")[7:])
+    return e
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
-    def send(self, code, obj=None, ctype="application/json", raw=None):
+    def send(self, code, obj=None, ctype="application/json", raw=None, cache="no-store", extra=None):
         body = raw if raw is not None else json.dumps(obj).encode()
         self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(body)
+        self.send_header("Cache-Control", cache)
+        for k, v in {**SEC_HEADERS, **(extra or {})}.items(): self.send_header(k, v)
+        self.end_headers(); self.wfile.write(body)
     def body(self):
         n = int(self.headers.get("Content-Length") or 0)
-        if n > 5_000_000: return {}
+        if n > 20_000_000: return {}
         try: return json.loads(self.rfile.read(n) or b"{}")
         except Exception: return {}
     def auth(self, role):
         e = TOK.get(self.headers.get("Authorization", "")[7:])
         return e[1] if e and e[2] > time.time() and e[0] == role else None
-    def extra_get(self, u):
-        p = u.path; q = parse_qs(u.query)
-        if p not in ("/api/bank/stats", "/api/bank/draw"): return False
-        if not self.auth("teacher"): self.send(401, {"error": "Teachers only"}); return True
-        if p == "/api/bank/stats":
-            c = {}
-            for i in BANKD: c[str(i["level"])] = c.get(str(i["level"]), 0) + 1
-            self.send(200, {"total": len(BANKD), "levels": c}); return True
-        lv = {int(x) for x in q.get("levels", [""])[0].split(",") if x.isdigit()}
-        ty = {x for x in q.get("types", [""])[0].split(",") if x}
-        n = q.get("n", ["10"])[0]; n = max(1, min(100, int(n))) if n.isdigit() else 10
-        pool = [i for i in BANKD if (not lv or i["level"] in lv) and (not ty or i["type"] in ty)]
-        self.send(200, {"pool": len(pool), "items": random.sample(pool, min(n, len(pool)))}); return True
-
-    def extra_post(self, p, b):
-        teacher = self.auth("teacher")
-        if p in ("/api/bank", "/api/assess", "/api/fluency"):
-            if not teacher: self.send(401, {"error": "Teachers only"}); return True
-            if p == "/api/bank":
-                n = import_bank(str(b.get("text", ""))); self.send(200, {"added": n, "total": len(BANKD)}); return True
-            if p == "/api/fluency":
-                l = next((x for x in D["learners"] if x["id"] == b.get("id")), None); r = b.get("rec")
-                if not l or not isinstance(r, dict): self.send(404, {"error": "Unknown learner"}); return True
-                try: rec = {"d": str(r.get("d", ""))[:10], "pid": str(r.get("pid", ""))[:20], "t": str(r.get("t", ""))[:60], "wcpm": int(r["wcpm"]), "acc": int(r["acc"]),
-                            "secs": int(r["secs"]), "err": int(r["err"]), "att": int(r["att"]), "band": str(r.get("band", ""))[:30]}
-                except (KeyError, ValueError, TypeError): self.send(400, {"error": "Bad data"}); return True
-                l["fluency"] = (l.get("fluency", []) + [rec])[-40:]; l["flu"] = rec["wcpm"]; save(); self.send(200, {"ok": True}); return True
-            A = D["assessments"]; op = b.get("op")
-            if op == "save":
-                a = b.get("assessment") or {}
-                items = [i for i in a.get("items", []) if isinstance(i, dict) and i.get("type") in ("tiles", "choice", "dictation", "proof") and i.get("answer")][:60]
-                if not str(a.get("title", "")).strip() or not items or not a.get("cls"): self.send(400, {"error": "A title, a class and at least one item are needed"}); return True
-                ex = next((x for x in A if x["id"] == a.get("id")), None)
-                if ex and ex["results"]: self.send(400, {"error": "Results exist, so this assessment can no longer be edited"}); return True
-                try: lim = max(0, min(180, int(a.get("limit", 0))))
-                except (ValueError, TypeError): lim = 0
-                rec = {"id": ex["id"] if ex else "A" + secrets.token_hex(4), "title": str(a["title"]).strip()[:80], "cls": a["cls"], "track": a.get("track", "EN-HL"),
-                       "term": a.get("term", "T1"), "limit": lim, "showResult": bool(a.get("showResult", True)), "status": "draft",
-                       "items": [{"id": "q%d" % k, "level": i.get("level"), "type": i["type"], "prompt": i.get("prompt", ""), "passage": i.get("passage", ""),
-                                  "answer": i["answer"], "wrong": i.get("wrong", [])} for k, i in enumerate(items)], "results": {}, "started": {}}
-                if ex: A[A.index(ex)] = rec
-                else: A.append(rec)
-                save(); self.send(200, {"id": rec["id"]}); return True
-            a = next((x for x in A if x["id"] == b.get("id")), None)
-            if not a: self.send(404, {"error": "Not found"}); return True
-            if op == "status" and b.get("status") in ("draft", "open", "closed"): a["status"] = b["status"]
-            elif op == "delete": A.remove(a)
-            else: self.send(400, {"error": "Bad request"}); return True
-            save(); self.send(200, {"ok": True}); return True
-        if p in ("/api/assess/start", "/api/assess/submit"):
-            i = self.auth("learner"); l = next((x for x in D["learners"] if x["id"] == i), None)
-            if not l: self.send(401, {"error": "Sign in first"}); return True
-            a = next((x for x in D["assessments"] if x["id"] == b.get("id")), None)
-            if not a or a["status"] != "open" or a["cls"] != l["cls"] or a["track"] not in (l.get("hl"), l.get("fal")):
-                self.send(403, {"error": "This assessment is not open for you"}); return True
-            if l["id"] in a["results"]: self.send(403, {"error": "You have already completed this assessment"}); return True
-            now = time.time()
-            if p.endswith("start"):
-                st = a["started"].setdefault(l["id"], now); save()
-                rnd = random.Random(l["id"] + a["id"]); items = []
-                for it in a["items"]:
-                    o = {"id": it["id"], "type": it["type"], "prompt": it["prompt"], "passage": it.get("passage", "")}
-                    if it["type"] == "choice": ch = [it["answer"]] + list(it.get("wrong", [])); rnd.shuffle(ch); o["choices"] = ch
-                    if it["type"] == "dictation": o["say"] = it["answer"]  # needed for text-to-speech
-                    items.append(o)
-                self.send(200, {"title": a["title"], "limit": a["limit"], "remaining": max(0, int(st + a["limit"] * 60 - now)) if a["limit"] else 0, "items": items}); return True
-            ans = b.get("answers") if isinstance(b.get("answers"), dict) else {}
-            det = {it["id"]: round(mark(it, ans.get(it["id"])), 3) for it in a["items"]}
-            sc = round(sum(det.values()), 2); mx = len(a["items"]); pct = round(100 * sc / mx)
-            late = bool(a["limit"] and now > a["started"].get(l["id"], now) + a["limit"] * 60 + 30)
-            a["results"][l["id"]] = {"score": sc, "max": mx, "pct": pct, "late": late, "det": det, "date": datetime.date.today().isoformat()}
-            save(); self.send(200, {"score": sc, "max": mx, "pct": pct, "show": a["showResult"]}); return True
-        return False
-
+    def static(self, rel):
+        full = os.path.realpath(os.path.join(WEB, rel))
+        if not full.startswith(os.path.realpath(WEB) + os.sep) or not os.path.isfile(full): return self.send(404, {"error": "Not found"})
+        ct = mimetypes.guess_type(full)[0] or "application/octet-stream"
+        if full.endswith(".woff2"): ct = "font/woff2"
+        with open(full, "rb") as f:
+            self.send(200, ctype=ct + ("; charset=utf-8" if ct.startswith("text/") else ""), raw=f.read(), cache="no-store" if rel.endswith(".html") else "public, max-age=86400")
     def do_GET(self):
-        u = urlparse(self.path); p = u.path
-        if p in PAGES:
-            try:
-                with open(os.path.join(HERE, PAGES[p]), "rb") as f: return self.send(200, ctype="text/html; charset=utf-8", raw=f.read())
-            except OSError: return self.send(404, {"error": "Page file missing next to server.py"})
+        try: self.route_get()
+        except Exception as e: log("GET error %s: %r" % (self.path, e)); self.send(500, {"error": "Server error"})
+    def do_POST(self):
+        try: self.route_post()
+        except Exception as e: log("POST error %s: %r" % (self.path, e)); self.send(500, {"error": "Server error"})
+    def do_PUT(self):
+        try: self.route_put()
+        except Exception as e: log("PUT error %s: %r" % (self.path, e)); self.send(500, {"error": "Server error"})
+    def deny(self): self.send(401, {"error": "Teachers only"}); return True
+    def route_get(self):
+        u = urlparse(self.path); p = unquote(u.path); q = parse_qs(u.query)
+        if p in ("/", "/index.html"): return self.static("index.html")
+        if p in ("/teacher", "/teacher.html"): return self.static("teacher.html")
+        if p.startswith("/vendor/"): return self.static(p[1:])
         with LOCK:
-            if self.extra_get(u): return
+            if p == "/api/health": return self.send(200, {"ok": True, "version": VERSION, "year": D["year"]})
             if p == "/api/classes": return self.send(200, D["classes"])
             if p == "/api/roster":
-                c = parse_qs(u.query).get("cls", [""])[0]
+                c = q.get("cls", [""])[0]
                 return self.send(200, sorted(({"id": l["id"], "name": l["name"]} for l in D["learners"] if l["cls"] == c and not l.get("off")), key=lambda x: x["name"]))
-            if p == "/api/data":
-                return self.send(200, export()) if self.auth("teacher") else self.send(401, {"error": "Sign in first"})
             if p == "/api/me":
-                i = self.auth("learner"); l = next((x for x in D["learners"] if x["id"] == i), None)
+                l = next((x for x in D["learners"] if x["id"] == self.auth("learner")), None)
                 return self.send(200, me(l)) if l else self.send(401, {"error": "Sign in first"})
+            if p.startswith("/api/") and p not in ("/api/classes",):
+                if not self.auth("teacher"): return self.deny()
+                if p == "/api/data": return self.send(200, export())
+                if p == "/api/learner":
+                    l = next((x for x in D["learners"] if x["id"] == q.get("id", [""])[0]), None)
+                    return self.send(200, {"id": l["id"], "st": l.get("st", {}), "hist": l.get("hist", [])}) if l else self.send(404, {"error": "Unknown learner"})
+                if p == "/api/backup":
+                    return self.send(200, raw=json.dumps(D).encode(), extra={"Content-Disposition": 'attachment; filename="caps-backup-%s.json"' % time.strftime("%Y%m%d-%H%M")})
+                if p == "/api/bank/stats":
+                    c = {}
+                    for i in BANKD: c[str(i["level"])] = c.get(str(i["level"]), 0) + 1
+                    return self.send(200, {"total": len(BANKD), "levels": c})
+                if p == "/api/bank/draw":
+                    lv = {int(x) for x in q.get("levels", [""])[0].split(",") if x.isdigit()}; ty = {x for x in q.get("types", [""])[0].split(",") if x}
+                    n = q.get("n", ["10"])[0]; n = max(1, min(100, int(n))) if n.isdigit() else 10
+                    pool = [i for i in BANKD if (not lv or i["level"] in lv) and (not ty or i["type"] in ty)]
+                    return self.send(200, {"pool": len(pool), "items": random.sample(pool, min(n, len(pool)))})
         self.send(404, {"error": "Not found"})
-    def do_POST(self):
+    def route_post(self):
         p = urlparse(self.path).path; b = self.body()
         with LOCK:
             if p == "/api/login":
@@ -237,28 +261,89 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/teacher/login":
                 key = "T" + self.client_address[0]
                 if locked(key, 10, 600): return self.send(429, {"error": "Too many tries. Wait 10 minutes."})
-                if not hmac.compare_digest(hpin(b.get("pin", ""), D["salt"]), D["pin_hash"]): fail(key); return self.send(401, {"error": "Wrong PIN"})
+                if not hmac.compare_digest(hpin(b.get("pin", ""), D["salt"]), D["pin_hash"]): fail(key); log("Failed teacher login from " + self.client_address[0]); return self.send(401, {"error": "Wrong PIN"})
                 FAILS.pop(key, None); return self.send(200, {"token": mint("teacher", "t", 12)})
-            if p == "/api/teacher/pin":
-                if not self.auth("teacher"): return self.send(401, {"error": "Sign in first"})
-                pin = str(b.get("pin", ""))
-                if not (pin.isdigit() and 4 <= len(pin) <= 8): return self.send(400, {"error": "PIN must be 4 to 8 digits"})
-                D["pin_hash"] = hpin(pin, D["salt"]); save(); return self.send(200, {"ok": True})
             if p == "/api/progress":
-                i = self.auth("learner"); l = next((x for x in D["learners"] if x["id"] == i), None)
+                l = next((x for x in D["learners"] if x["id"] == self.auth("learner")), None)
                 if not l: return self.send(401, {"error": "Sign in first"})
                 try: progress(l, b)
                 except (ValueError, TypeError): return self.send(400, {"error": "Bad data"})
                 save(); return self.send(200, {"ok": True})
-            if self.extra_post(p, b): return
+            if p in ("/api/assess/start", "/api/assess/submit"): return self.learner_assess(p, b)
+            if not self.auth("teacher"): return self.deny()
+            if p == "/api/teacher/pin":
+                pin = str(b.get("pin", ""))
+                if not (pin.isdigit() and 4 <= len(pin) <= 8): return self.send(400, {"error": "PIN must be 4 to 8 digits"})
+                D["pin_hash"] = hpin(pin, D["salt"]); save(); log("Teacher PIN changed"); return self.send(200, {"ok": True})
+            if p == "/api/bank": n = import_bank(str(b.get("text", ""))); return self.send(200, {"added": n, "total": len(BANKD)})
+            if p == "/api/promote":
+                err = promote(b); return self.send(400, {"error": err}) if err else self.send(200, {"ok": True})
+            if p == "/api/restore":
+                if not isinstance(b, dict) or "learners" not in b or "classes" not in b or "pin_hash" not in b: return self.send(400, {"error": "That is not a CAPS backup file"})
+                backup("pre-restore"); D.clear(); D.update(b)
+                for k, v in new_data().items(): D.setdefault(k, v)
+                save(); log("Backup restored"); return self.send(200, {"ok": True})
+            if p == "/api/fluency":
+                l = next((x for x in D["learners"] if x["id"] == b.get("id")), None); r = b.get("rec")
+                if not l or not isinstance(r, dict): return self.send(404, {"error": "Unknown learner"})
+                try: rec = {"d": str(r.get("d", ""))[:10], "pid": str(r.get("pid", ""))[:20], "t": str(r.get("t", ""))[:60], "wcpm": int(r["wcpm"]), "acc": int(r["acc"]),
+                            "secs": int(r["secs"]), "err": int(r["err"]), "att": int(r["att"]), "band": str(r.get("band", ""))[:30]}
+                except (KeyError, ValueError, TypeError): return self.send(400, {"error": "Bad data"})
+                l["fluency"] = (l.get("fluency", []) + [rec])[-40:]; l["flu"] = rec["wcpm"]; save(); return self.send(200, {"ok": True})
+            if p == "/api/assess": return self.teacher_assess(b)
         self.send(404, {"error": "Not found"})
-    def do_PUT(self):
+    def route_put(self):
         u = urlparse(self.path)
         if u.path != "/api/data": return self.send(404, {"error": "Not found"})
-        if not self.auth("teacher"): return self.send(401, {"error": "Sign in first"})
+        if not self.auth("teacher"): return self.deny()
         replace = parse_qs(u.query).get("replace", ["0"])[0] == "1"; inc = self.body()
         with LOCK: merge(inc, replace)
         self.send(200, {"ok": True})
+    def teacher_assess(self, b):
+        A = D["assessments"]; op = b.get("op")
+        if op == "save":
+            a = b.get("assessment") or {}
+            items = [i for i in a.get("items", []) if isinstance(i, dict) and i.get("type") in ("tiles", "choice", "dictation", "proof") and i.get("answer")][:60]
+            if not str(a.get("title", "")).strip() or not items or not a.get("cls"): return self.send(400, {"error": "A title, a class and at least one item are needed"})
+            ex = next((x for x in A if x["id"] == a.get("id")), None)
+            if ex and ex["results"]: return self.send(400, {"error": "Results exist, so this assessment can no longer be edited"})
+            try: lim = max(0, min(180, int(a.get("limit", 0))))
+            except (ValueError, TypeError): lim = 0
+            rec = {"id": ex["id"] if ex else "A" + secrets.token_hex(4), "title": str(a["title"]).strip()[:80], "cls": a["cls"], "track": a.get("track", "EN-HL"),
+                   "term": a.get("term", "T1"), "limit": lim, "showResult": bool(a.get("showResult", True)), "status": "draft",
+                   "items": [{"id": "q%d" % k, "level": i.get("level"), "type": i["type"], "prompt": i.get("prompt", ""), "passage": i.get("passage", ""),
+                              "answer": i["answer"], "wrong": i.get("wrong", [])} for k, i in enumerate(items)], "results": {}, "started": {}}
+            if ex: A[A.index(ex)] = rec
+            else: A.append(rec)
+            save(); return self.send(200, {"id": rec["id"]})
+        a = next((x for x in A if x["id"] == b.get("id")), None)
+        if not a: return self.send(404, {"error": "Not found"})
+        if op == "status" and b.get("status") in ("draft", "open", "closed"): a["status"] = b["status"]; log("Assessment %s -> %s" % (a["title"], a["status"]))
+        elif op == "delete": A.remove(a)
+        else: return self.send(400, {"error": "Bad request"})
+        save(); return self.send(200, {"ok": True})
+    def learner_assess(self, p, b):
+        l = next((x for x in D["learners"] if x["id"] == self.auth("learner")), None)
+        if not l: return self.send(401, {"error": "Sign in first"})
+        a = next((x for x in D["assessments"] if x["id"] == b.get("id")), None)
+        if not a or a["status"] != "open" or a["cls"] != l["cls"] or a["track"] not in (l.get("hl"), l.get("fal")): return self.send(403, {"error": "This assessment is not open for you"})
+        if l["id"] in a["results"]: return self.send(403, {"error": "You have already completed this assessment"})
+        now = time.time()
+        if p.endswith("start"):
+            st = a["started"].setdefault(l["id"], now); save()
+            rnd = random.Random(l["id"] + a["id"]); items = []
+            for it in a["items"]:
+                o = {"id": it["id"], "type": it["type"], "prompt": it["prompt"], "passage": it.get("passage", "")}
+                if it["type"] == "choice": ch = [it["answer"]] + list(it.get("wrong", [])); rnd.shuffle(ch); o["choices"] = ch
+                if it["type"] == "dictation": o["say"] = it["answer"]  # needed for text-to-speech
+                items.append(o)
+            return self.send(200, {"title": a["title"], "limit": a["limit"], "remaining": max(0, int(st + a["limit"] * 60 - now)) if a["limit"] else 0, "items": items})
+        ans = b.get("answers") if isinstance(b.get("answers"), dict) else {}
+        det = {it["id"]: round(mark(it, ans.get(it["id"])), 3) for it in a["items"]}
+        sc = round(sum(det.values()), 2); mx = len(a["items"]); pct = round(100 * sc / mx)
+        late = bool(a["limit"] and now > a["started"].get(l["id"], now) + a["limit"] * 60 + 30)
+        a["results"][l["id"]] = {"score": sc, "max": mx, "pct": pct, "late": late, "det": det, "date": datetime.date.today().isoformat()}
+        save(); return self.send(200, {"score": sc, "max": mx, "pct": pct, "show": a["showResult"]})
 
 def lan_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -266,11 +351,29 @@ def lan_ip():
     except Exception: return "127.0.0.1"
     finally: s.close()
 
+def daily_backup():
+    while True:
+        time.sleep(86400)
+        with LOCK: backup("daily")
+
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    if os.path.exists(DATA):
-        os.makedirs(os.path.join(HERE, "backups"), exist_ok=True)
-        shutil.copy2(DATA, os.path.join(HERE, "backups", "data-" + time.strftime("%Y%m%d-%H%M%S") + ".json"))
-    ip = lan_ip()
-    print(f"\n  CAPS Reading Quest server running\n  Learners open:  http://{ip}:{port}/\n  Teacher opens:  http://{ip}:{port}/teacher   (first-run PIN 1234: change it in Settings)\n  Stop with Ctrl+C. Data file: {DATA}\n")
-    ThreadingHTTPServer(("0.0.0.0", port), H).serve_forever()
+    if "--reset-teacher-pin" in sys.argv:
+        D["pin_hash"] = hpin("1234", D["salt"]); save(); log("Teacher PIN reset from the command line")
+        print("\n  Teacher PIN reset to 1234. Start the server and change it in Settings.\n"); sys.exit(0)
+    port = int(arg("--port", CFG.get("port", sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].isdigit() else 8000)))
+    backup("start")
+    bdir = os.path.join(APP, "banks"); added = 0
+    if os.path.isdir(bdir):
+        for f in sorted(os.listdir(bdir)):
+            if f.endswith(".txt"): added += import_bank(open(os.path.join(bdir, f), encoding="utf-8").read())
+    try: srv = ThreadingHTTPServer(("0.0.0.0", port), H)
+    except OSError:
+        print("\n  Port %d is already in use. Close the other copy of the server, or start with:  python3 server.py --port 8080\n" % port); sys.exit(1)
+    threading.Thread(target=daily_backup, daemon=True).start()
+    ip = lan_ip(); log("Server started on port %d (data in %s)" % (port, DATA_DIR))
+    print("\n  CAPS Reading Quest server v%s is running  (activity bank: %d items%s)\n" % (VERSION, len(BANKD), ", %d newly loaded" % added if added else ""))
+    print("  Learners open :  http://%s:%d/" % (ip, port))
+    print("  Teacher opens :  http://%s:%d/teacher     (first-run PIN 1234: change it in Settings)" % (ip, port))
+    print("  Data folder   :  %s\n  Stop with Ctrl+C.\n" % DATA_DIR)
+    try: srv.serve_forever()
+    except KeyboardInterrupt: print("\n  Stopped."); backup("stop")
