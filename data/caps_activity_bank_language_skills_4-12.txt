@@ -1,0 +1,167 @@
+Level | Type | Prompt | Answer | Hint | Passage | Wrong options (choice only, separated by ;)
+4 | choice | Choose the correct plural of 'child'. | children | Some plurals change completely. |  | childs; childes
+4 | choice | Choose the correct plural of 'mouse'. | mice | Some plurals change completely. |  | mouses; mices
+4 | choice | Choose the correct plural of 'tooth'. | teeth | Some plurals change completely. |  | tooths; toothes
+4 | choice | Choose the correct plural of 'foot'. | feet | Some plurals change completely. |  | foots; feets
+4 | choice | Choose the correct plural of 'box'. | boxes | Words that end in x add -es. |  | boxs; boxies
+4 | choice | Choose the correct plural of 'baby'. | babies | Change the y to i and add -es. |  | babys; babyes
+4 | choice | Choose the correct plural of 'leaf'. | leaves | Many words that end in f change to -ves. |  | leafs; leafes
+4 | choice | Choose the correct plural of 'dress'. | dresses | Words that end in ss add -es. |  | dresss; dressies
+4 | choice | Yesterday, we ___ to the beach. | went | Use the past tense of 'go'. |  | goed; gone
+4 | choice | Thabo ___ his lunch before break. | ate | Use the past tense of 'eat'. |  | eated; eaten
+4 | choice | The dog ___ across the road. | ran | Use the past tense of 'run'. |  | runned; run
+4 | choice | She ___ a letter to her gran. | wrote | Use the past tense of 'write'. |  | writed; written
+4 | choice | He ___ a big fish at the dam. | caught | Use the past tense of 'catch'. |  | catched; catch
+4 | choice | We ___ new shoes yesterday. | bought | Use the past tense of 'buy'. |  | buyed; buy
+4 | choice | The boys ___ in the river. | swam | Use the past tense of 'swim'. |  | swimmed; swum
+4 | choice | I ___ a lion at the game reserve. | saw | Use the past tense of 'see'. |  | seen; seed
+4 | choice | She ate ___ orange. | an | Use 'an' before a vowel sound. |  | a; any
+4 | choice | He is ___ honest man. | an | The 'h' is silent, so the word starts with a vowel sound. |  | a; some
+4 | choice | Which sentence is written correctly? | The dog barked at the postman. | A sentence starts with a capital letter and ends with a full stop. |  | the dog barked at the postman.; The dog barked at the postman
+4 | choice | Which sentence is punctuated correctly? | Where is my school bag? | A question ends with a question mark. |  | Where is my school bag.; where is my school bag?
+5 | choice | The learners ___ in the hall. | are | The subject is plural. |  | is; am
+5 | choice | My brother ___ a taxi driver. | is | The subject is singular. |  | are; am
+5 | choice | Zinhle and Amahle ___ best friends. | are | Two people make a plural subject. |  | is; was
+5 | choice | Each of the boys ___ a ball. | has | 'Each' is singular. |  | have; are
+5 | choice | The children ___ playing outside. | are | The subject is plural. |  | is; be
+5 | choice | Sipho and ___ went to the shop. | I | Remove 'Sipho and' to test: 'I went to the shop.' |  | me; myself
+5 | choice | Give the book to Thandi and ___. | me | Remove 'Thandi and' to test: 'Give the book to me.' |  | I; myself
+5 | choice | The girl lost ___ bag. | her | You need a word that shows ownership before 'bag'. |  | she; hers
+5 | choice | That bag is ___. | mine | Choose the word that can stand alone. |  | my; me
+5 | choice | ___ is my teacher, Mrs Naidoo. | She | Choose the subject pronoun. |  | Her; Hers
+5 | choice | In 'The tall boy kicked the ball quickly', which word is the adverb? | quickly | An adverb tells how an action is done. |  | tall; kicked
+5 | choice | In 'The tall boy kicked the ball quickly', which word is the adjective? | tall | An adjective describes a noun. |  | boy; kicked
+5 | choice | In 'The tall boy kicked the ball quickly', which word is the verb? | kicked | A verb is an action word. |  | tall; ball
+5 | choice | Which is the proper noun in 'The girl lives in Cape Town'? | Cape Town | A proper noun names a particular place or person. |  | girl; lives
+5 | choice | Table Mountain is ___ than Lion's Head. | higher | Compare two things with -er. |  | highest; more high
+5 | choice | She is the ___ runner in the school. | fastest | Compare three or more things with -est. |  | faster; most fast
+5 | choice | This puzzle is ___ than the last one. | more difficult | Long adjectives use 'more'. |  | difficulter; most difficult
+5 | choice | good, better, ___ | best | Good is an irregular adjective. |  | goodest; most good
+5 | choice | The bird flew ___ the open window. | through | Think about movement from one side to the other. |  | beneath; among
+5 | choice | The shop is ___ the bank and the library. | between | You need a word for two things on either side. |  | under; against
+5 | choice | Which is the correct short form of 'do not'? | don't | The apostrophe replaces the missing letter. |  | do'nt; dont
+5 | choice | 'They are' becomes ___. | they're | The apostrophe replaces the missing letter. |  | their; theyre
+6 | choice | Which phrase shows that the bag belongs to ONE girl? | the girl's bag | Singular possession: add apostrophe + s. |  | the girls' bag; the girls bag
+6 | choice | Which phrase shows that the bags belong to SEVERAL girls? | the girls' bags | Plural possession: the apostrophe goes after the s. |  | the girl's bags; the girls bags
+6 | choice | I wanted to play outside, ___ it was raining. | but | Does the second idea go against the first? |  | because; so
+6 | choice | She stayed at home ___ she was ill. | because | Does the second part give a reason? |  | but; or
+6 | choice | Do you want tea ___ coffee? | or | You are offering a choice. |  | but; so
+6 | choice | Right now, Sipho ___ his homework. | is doing | The action is happening now. |  | did; had done
+6 | choice | Next week, we ___ to the museum. | will go | The action is in the future. |  | went; have gone
+6 | choice | She has ___ her lunch already. | eaten | Use the past participle after 'has'. |  | ate; eating
+6 | choice | By the time we arrived, the film ___. | had started | The film started before we arrived. |  | has started; starts
+6 | choice | Which sentence is punctuated correctly? | "Come inside," said Gogo. | Put a comma inside the closing speech marks. |  | "Come inside" said Gogo.; "Come inside, said Gogo."
+6 | choice | Which sentence has a grammar mistake? | Me and Sipho went to the shop. | Test it: would you say 'Me went to the shop'? |  | Sipho and I went to the shop.; We went to the shop.
+6 | choice | Which sentence uses 'their' correctly? | The learners packed their bags. | 'Their' shows ownership. |  | Their going to the zoo.; The bags are over their.
+6 | choice | Which sentence uses 'its' correctly? | The dog wagged its tail. | 'It's' means 'it is'. |  | Its raining outside.; The cat is licking it's paw.
+6 | choice | Which sentence uses 'your' correctly? | Is this your pencil? | 'You're' means 'you are'. |  | Your very kind.; Do you know if your coming?
+7 | choice | Which group of words is a complete sentence? | The baby slept all night. | A sentence has a subject and a verb and makes complete sense. |  | Because the baby slept.; Sleeping all night.
+7 | choice | Which group of words is a fragment (not a complete sentence)? | When the bell rang. | A fragment leaves the reader waiting for more. |  | The bell rang.; Learners left.
+7 | choice | Which sentence is joined correctly? | It was cold, so we wore jerseys. | Two sentences need a joining word, not just a comma. |  | It was cold we wore jerseys.; It was cold, we wore jerseys.
+7 | choice | In 'The old dog barked loudly', what is the subject? | The old dog | The subject is who or what does the action. |  | barked loudly; loudly
+7 | choice | What is the verb in 'Thabo kicked the ball over the fence'? | kicked | The verb is the action. |  | ball; fence
+7 | choice | Which sentence is a command? | Close the door, please. | A command tells someone to do something. |  | The door is closed.; Is the door closed?
+7 | choice | Which sentence is an exclamation? | What a lovely surprise! | An exclamation shows strong feeling. |  | Is it a surprise?; It is a surprise.
+7 | choice | In 'The baby giggled happily', which word is the adverb? | happily | An adverb tells how. |  | baby; giggled
+7 | choice | Which word is an abstract noun? | bravery | You cannot touch an abstract noun. |  | table; river
+7 | choice | A group of lions is called a ___. | pride | Collective nouns name groups. |  | herd; flock
+7 | choice | A group of fish is called a ___. | shoal | Collective nouns name groups. |  | pride; hive
+8 | choice | Which sentence keeps the same tense? | She opened the door and walked in. | All verbs should be in the same time. |  | She opened the door and walks in.; She opens the door and walked in.
+8 | choice | The girl ___ won the race is my cousin. | who | The word refers to a person. |  | which; whose
+8 | choice | The book ___ I borrowed was exciting. | that | The word refers to a thing. |  | who; whose
+8 | choice | In 'Sipho was tired but he kept running', which word is the conjunction? | but | A conjunction joins two ideas. |  | tired; kept
+8 | choice | In 'The cat jumped onto the roof', which word is the preposition? | onto | A preposition shows position or direction. |  | jumped; roof
+8 | choice | Which sentence is in the active voice? | The dog chased the cat. | In the active voice the subject does the action. |  | The cat was chased by the dog.; The cat has been chased.
+9 | choice | Which sentence is in the passive voice? | The window was broken by the ball. | In the passive voice the subject receives the action. |  | The ball broke the window.; The ball is breaking the window.
+9 | choice | Change to the passive: 'The chef cooked the meal.' | The meal was cooked by the chef. | Move the object to the front. |  | The meal cooked the chef.; The chef was cooked by the meal.
+9 | choice | Sipho said, 'I am tired.' Which is the correct reported speech? | Sipho said that he was tired. | Change the pronoun and the tense. |  | Sipho said that I was tired.; Sipho said that he were tired.
+9 | choice | Which sentence has a double negative? | I don't know nothing. | Two negative words cancel each other out. |  | I don't know anything.; I know nothing.
+10 | choice | If I ___ you, I would study harder. | were | Use the subjunctive for imaginary situations. |  | was; am
+10 | choice | Which sentence uses a semicolon correctly? | It was raining; we stayed inside. | A semicolon joins two complete sentences. |  | It was; raining we stayed inside.; It was raining; because we stayed inside.
+10 | choice | Which sentence uses a colon correctly? | You will need three things: a pen, a ruler and a pencil. | A colon follows a complete statement and introduces a list. |  | You will need: three things a pen, a ruler and a pencil.; You will: need three things, a pen a ruler and a pencil.
+10 | choice | Which sentence has parallel structure? | She likes swimming, reading and cooking. | List items should have the same form. |  | She likes swimming, to read and cooking.; She likes to swim, reading and to cook.
+11 | choice | Neither the teacher nor the learners ___ ready. | were | The verb agrees with the nearer subject. |  | was; is
+11 | choice | Which sentence uses a comma correctly? | After school, we played soccer. | A comma follows an introductory phrase. |  | After, school we played soccer.; After school we, played soccer.
+11 | choice | Which part of 'We stayed inside because it was raining' is the subordinate clause? | because it was raining | A subordinate clause cannot stand on its own. |  | We stayed inside; stayed inside because
+11 | choice | In 'Although she was tired, Zanele finished the race', which is the main clause? | Zanele finished the race | The main clause can stand alone. |  | Although she was tired; she was tired
+12 | choice | Which sentence avoids unnecessary words? | The meeting starts at noon. | Choose the clear, concise sentence. |  | The meeting will be starting at the time of twelve noon.; The meeting, which is going to start, is at noon.
+12 | choice | Which sentence uses 'whom' correctly? | To whom did you give the letter? | Use 'whom' for the object of a verb or preposition. |  | Whom is going to the shop?; Whom gave you the letter?
+4 | choice | ___ going to the zoo on Friday. | They're | Which word means 'they are'? |  | Their; There
+4 | choice | The learners put ___ books away. | their | Which word shows ownership? |  | there; they're
+4 | choice | Please put the box over ___. | there | Which word shows place? |  | their; they're
+4 | choice | I want to go to the shop ___. | too | Which word means 'also'? |  | to; two
+4 | choice | She has ___ sisters. | two | Which word is the number? |  | to; too
+4 | choice | Can you ___ the music? | hear | You hear with your ears. |  | here; hare
+4 | choice | Come ___ and sit next to me. | here | Which word shows place? |  | hear; hair
+4 | choice | I will ___ a letter to my gran. | write | Which word means to put words on paper? |  | right; rite
+4 | choice | Turn ___ at the corner. | right | Which word shows direction? |  | write; rite
+4 | choice | We saw a whale in the ___. | sea | Which word names the ocean? |  | see; cee
+4 | choice | I can ___ the mountain from here. | see | Which word means to look? |  | sea; sey
+4 | choice | Where will you ___ your new jersey? | wear | Which word means to have clothes on? |  | where; ware
+4 | choice | ___ is my bag? | Where | Which word asks about place? |  | Wear; Were
+4 | choice | Our team ___ the match. | won | Which word means 'came first'? |  | one; wan
+4 | choice | I ate ___ apple. | one | Which word is the number? |  | won; wan
+4 | choice | Mama will ___ bread at the shop. | buy | Which word means to purchase? |  | by; bye
+4 | choice | The shop is ___ the bank. | by | Which word means 'next to'? |  | buy; bye
+4 | choice | It was a ___ of cake. | piece | Which word means a part of something? |  | peace; pease
+4 | choice | We hope for ___ in the world. | peace | Which word means calm and no war? |  | piece; pese
+4 | choice | The ___ was cold and windy. | weather | Which word is about rain, sun and wind? |  | whether; wether
+4 | choice | I do not know ___ it will rain. | whether | Which word means 'if'? |  | weather; wether
+4 | choice | Press the ___ to stop the bicycle. | brake | Which word is part of a bicycle? |  | break; braik
+4 | choice | Do not ___ the glass. | break | Which word means to smash? |  | brake; breik
+4 | choice | I ___ the answer. | knew | Which word is the past tense of 'know'? |  | new; gnu
+4 | choice | She wore a ___ dress. | new | Which word means 'not old'? |  | knew; gnu
+4 | choice | Sipho ___ the ball over the fence. | threw | Which word is the past tense of 'throw'? |  | through; thru
+4 | choice | We walked ___ the tunnel. | through | Which word means 'from one side to the other'? |  | threw; thru
+5 | choice | The dog wagged ___ tail. | its | 'It's' means 'it is'. |  | it's; its'
+5 | choice | ___ a lovely day. | It's | Say it as 'It is a lovely day'. |  | Its; Its'
+5 | choice | ___ pencil is this? | Whose | 'Who's' means 'who is'. |  | Who's; Hoose
+5 | choice | ___ coming to the party? | Who's | Say it as 'Who is coming'. |  | Whose; Hoos
+5 | choice | ___ my best friend. | You're | Say it as 'You are my best friend'. |  | Your; Yore
+5 | choice | Is this ___ pencil? | your | 'You're' means 'you are'. |  | you're; yore
+9 | choice | The ___ of our school is Mr Dlamini. | principal | The head of a school. |  | principle; principel
+9 | choice | Honesty is an important ___. | principle | A rule or belief. |  | principal; principel
+10 | choice | I need paper, pens and other ___. | stationery | Stationery has an e for envelope. |  | stationary; stationairy
+10 | choice | The bus was ___ at the traffic light. | stationary | Stationary means not moving. |  | stationery; stationairy
+10 | choice | Everyone ___ Sipho passed the test. | except | Which word means 'but not'? |  | accept; expect
+10 | choice | I will ___ your invitation. | accept | Which word means 'agree to take'? |  | except; expect
+11 | choice | Pollution can ___ our health. | affect | Affect is usually a verb. |  | effect; afect
+11 | choice | Pollution has a bad ___ on our health. | effect | Effect is usually a noun. |  | affect; efect
+12 | choice | He paid me a ___ on my speech. | compliment | A compliment is praise. |  | complement; complament
+12 | choice | The sauce is a perfect ___ to the meal. | complement | A complement completes something. |  | compliment; complament
+4 | tiles | Spell the word that completes the sentence: 'I can ___ the birds singing.' | HEAR | You hear with your ears. 4 letters. |  | 
+4 | tiles | Spell the word that completes the sentence: 'I will ___ a letter to my gran.' | WRITE | It starts with a silent w. 5 letters. |  | 
+4 | tiles | Spell the word that completes the sentence: 'The learners put ___ books away.' | THEIR | It shows ownership. 5 letters. |  | 
+5 | tiles | Spell the word that completes the sentence: 'The ___ was cold and windy.' | WEATHER | It is about rain, sun and wind. 7 letters. |  | 
+5 | tiles | Spell the word that completes the sentence: 'It was a ___ of cake.' | PIECE | Remember: a piece of pie. 5 letters. |  | 
+9 | tiles | Spell the word that completes the sentence: 'The ___ of the school is Mr Dlamini.' | PRINCIPAL | The head of a school. 9 letters. |  | 
+10 | tiles | Spell the word that completes the sentence: 'I need paper, pens and other ___.' | STATIONERY | Stationery has an e for envelope. 10 letters. |  | 
+11 | tiles | Spell the word that completes the sentence: 'Pollution has a bad ___ on our health.' | EFFECT | Effect is usually a noun. 6 letters. |  | 
+12 | tiles | Spell the word that completes the sentence: 'He paid me a ___ on my speech.' | COMPLIMENT | A compliment is praise. 10 letters. |  | 
+6 | choice | Word bank: gigantic, timid, grateful, ancient, narrow, crowded. Choose the best word: The ___ mouse hid when the cat walked in. | timid | Try each word in the gap. Which one makes sense? |  | gigantic; grateful
+6 | choice | Word bank: gigantic, timid, grateful, ancient, narrow, crowded. Choose the best word: We were ___ for the warm blankets. | grateful | Try each word in the gap. Which one makes sense? |  | gigantic; timid
+6 | choice | Word bank: gigantic, timid, grateful, ancient, narrow, crowded. Choose the best word: The ___ bridge only allowed one car at a time. | narrow | Try each word in the gap. Which one makes sense? |  | gigantic; timid
+6 | choice | Word bank: gigantic, timid, grateful, ancient, narrow, crowded. Choose the best word: The taxi rank was so ___ that we could hardly move. | crowded | Try each word in the gap. Which one makes sense? |  | gigantic; timid
+6 | choice | Word bank: gigantic, timid, grateful, ancient, narrow, crowded. Choose the best word: The ___ ruins were thousands of years old. | ancient | Try each word in the gap. Which one makes sense? |  | gigantic; timid
+7 | choice | Word bank: reluctant, abundant, fragile, essential, hesitant, vacant. Choose the best word: Fruit is ___ in summer, so it is cheap. | abundant | Try each word in the gap. Which one makes sense? |  | reluctant; fragile
+7 | choice | Word bank: reluctant, abundant, fragile, essential, hesitant, vacant. Choose the best word: Handle the ___ vase gently. | fragile | Try each word in the gap. Which one makes sense? |  | reluctant; abundant
+7 | choice | Word bank: reluctant, abundant, fragile, essential, hesitant, vacant. Choose the best word: He was ___ to speak in front of the class. | reluctant | Try each word in the gap. Which one makes sense? |  | abundant; fragile
+7 | choice | Word bank: reluctant, abundant, fragile, essential, hesitant, vacant. Choose the best word: The seat was ___, so I sat down. | vacant | Try each word in the gap. Which one makes sense? |  | reluctant; abundant
+8 | choice | Word bank: frustrated, sincere, deliberate, enormous, cautious, fortunate. Choose the best word: The tourist was ___ on the narrow path and stepped slowly. | cautious | Try each word in the gap. Which one makes sense? |  | frustrated; sincere
+8 | choice | Word bank: frustrated, sincere, deliberate, enormous, cautious, fortunate. Choose the best word: He gave a ___ apology and really meant it. | sincere | Try each word in the gap. Which one makes sense? |  | frustrated; deliberate
+8 | choice | Word bank: frustrated, sincere, deliberate, enormous, cautious, fortunate. Choose the best word: The ___ pause let the audience think. | deliberate | Try each word in the gap. Which one makes sense? |  | frustrated; sincere
+9 | choice | Word bank: persistent, ambiguous, inevitable, prosperous, reluctant, vacant. Choose the best word: The question was ___ and could mean two things. | ambiguous | Try each word in the gap. Which one makes sense? |  | persistent; inevitable
+9 | choice | Word bank: persistent, ambiguous, inevitable, prosperous, reluctant, vacant. Choose the best word: Her ___ practice finally won her the trophy. | persistent | Try each word in the gap. Which one makes sense? |  | ambiguous; inevitable
+9 | choice | Word bank: persistent, ambiguous, inevitable, prosperous, reluctant, vacant. Choose the best word: The shop became ___ after the new highway opened. | prosperous | Try each word in the gap. Which one makes sense? |  | persistent; ambiguous
+4 | choice | Which word comes FIRST in alphabetical order? | apple | Compare the first letters. |  | bread; mango
+4 | choice | Put these words in order: cat, dog, fish. Which word is in the middle? | dog | Put them in order: cat, dog, fish. |  | cat; fish
+4 | choice | Which word comes LAST in alphabetical order: tiger, lion, zebra? | zebra | The letter z is near the end of the alphabet. |  | tiger; lion
+5 | choice | Which word comes FIRST in a dictionary: brown, bring, brush? | bring | They all start with br. Compare the third letter. |  | brown; brush
+5 | choice | Guide words are 'farm' and 'fish'. Which word is on this page? | fence | The word must come after 'farm' and before 'fish'. |  | fair; flag
+5 | choice | Guide words are 'mouse' and 'music'. Which word is on this page? | mud | The word must come after 'mouse' and before 'music'. |  | moon; muzzle
+5 | choice | In a dictionary, what does 'v.' after a word tell you? | It is a verb | Dictionaries use short forms for parts of speech. |  | It is a noun; It is a village
+5 | choice | In a dictionary, what does 'adj.' after a word tell you? | It is an adjective | Dictionaries use short forms for parts of speech. |  | It is an adverb; It is a name
+6 | choice | Which part of a dictionary entry shows how to say the word? | The pronunciation guide | Look for the letters in brackets or slashes. |  | The guide words; The example sentence
+6 | choice | A thesaurus helps you to find ___. | words with similar meanings | A thesaurus lists synonyms. |  | how words are pronounced; words in other languages
+6 | choice | Which word comes FIRST in a dictionary: receive, recent, recipe? | receive | Compare letter by letter: 'rece-' comes before 'reci-', then compare the letters after 'rece'. |  | recent; recipe
+6 | choice | Which word comes LAST in a dictionary: station, stationary, stationery? | stationery | Compare 'a' with 'e' after 'station'. |  | station; stationary

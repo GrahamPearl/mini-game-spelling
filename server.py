@@ -40,7 +40,7 @@ def new_data():
     salt = secrets.token_hex(8)
     return {"v": 1, "salt": salt, "pin_hash": hpin("1234", salt), "year": str(datetime.date.today().year), "school": CFG.get("school", ""),
             "classes": [], "learners": [], "thr": {"acc": 50, "days": 14, "hint": 60, "flu": 75}, "assign": [], "plc": {}, "sba": {},
-            "comments": {}, "assessments": [], "archive": {}}
+            "comments": {}, "assessments": [], "archive": {}, "badgelib": []}
 def load():
     if os.path.exists(DATA):
         with open(DATA, encoding="utf-8") as f: d = json.load(f)
@@ -72,7 +72,7 @@ def me(l):
     tr = [l.get("hl", "EN-HL"), l.get("fal")]
     asg = [a for a in D["assign"] if a.get("cls") == l["cls"] and a.get("track") in tr and (not a.get("who") or a["who"] == l["name"])]
     return {"id": l["id"], "name": l["name"], "cls": l["cls"], "grade": grade, "hl": l.get("hl"), "fal": l.get("fal"),
-            "stats": l.get("st", {}), "pl": l.get("pl"), "points": l.get("points", 0), "assign": asg,
+            "stats": l.get("st", {}), "pl": l.get("pl"), "points": l.get("points", 0), "assign": asg, "badges": l.get("badges", []),
             "plc": any(D["plc"].get(l["cls"] + t) for t in tr),
             "assess": [{"id": a["id"], "title": a["title"], "n": len(a["items"]), "limit": a["limit"]} for a in D["assessments"]
                        if a["status"] == "open" and a["cls"] == l["cls"] and a["track"] in tr and l["id"] not in a["results"]]}
@@ -93,9 +93,15 @@ def progress(l, b):
     l["points"] = l.get("points", 0) + max(0, min(500, int(b.get("earned", 0))))
     h = l.setdefault("hist", []); h.append({"d": time.strftime("%Y-%m-%d %H:%M"), "t": t, "l": int(lvl), "a": round(acc), "s": round(sec), "h": hints, "m": mist, "p": str(b.get("p", ""))[:110]})
     del h[:-80]
+    sk = re.sub(r"[^a-z]", "", str(b.get("skill", "")).lower())[:12]
+    if sk:
+        k = l.setdefault("sk", {})
+        if sk in k or len(k) < 20:
+            s = k.setdefault(sk, {"n": 0, "acc": 0})
+            s["acc"] = (s["acc"] * s["n"] + acc) / (s["n"] + 1); s["n"] += 1
 
 def export():
-    d = {k: v for k, v in D.items() if k not in ("pin_hash", "salt", "archive")}
+    d = {k: v for k, v in D.items() if k not in ("pin_hash", "salt", "archive", "badgelib")}
     today = datetime.date.today(); out = []
     for l in D["learners"]:
         x = {k: v for k, v in l.items() if k != "hist"}
@@ -162,7 +168,7 @@ def mark(it, r):
 
 BANKD = json.load(open(BANK, encoding="utf-8")) if os.path.exists(BANK) else []
 def import_bank(text):
-    seen = {(i["level"], i["type"], i["prompt"], i.get("passage", ""), i["answer"]) for i in BANKD}; n = 0
+    seen = {(i["level"], i["type"], i["prompt"], i.get("passage", ""), i["answer"]): i for i in BANKD}; n = upd = 0
     for ln in text.splitlines():
         p = [x.strip() for x in ln.split("|")]
         if len(p) < 4 or not p[0].isdigit() or not 1 <= int(p[0]) <= 12: continue
@@ -172,13 +178,46 @@ def import_bank(text):
         psg = p[5] if len(p) > 5 else ""
         if not p[2] or not ans or (ty == "choice" and not wr): continue
         key = (int(p[0]), ty, p[2], psg, ans)
-        if key in seen: continue
-        seen.add(key); n += 1
-        BANKD.append({"id": "b" + secrets.token_hex(4), "level": int(p[0]), "type": ty, "prompt": p[2], "answer": ans,
-                      "hint": p[4] if len(p) > 4 else "", "passage": psg, "wrong": wr})
-    if n:
+        sk = re.sub(r"[^a-z]", "", (p[7] if len(p) > 7 else "").lower())[:12]
+        if key in seen:
+            if sk and not seen[key].get("skill"): seen[key]["skill"] = sk; upd += 1
+            continue
+        n += 1
+        seen[key] = {"id": "b" + secrets.token_hex(4), "level": int(p[0]), "type": ty, "prompt": p[2], "answer": ans,
+                     "hint": p[4] if len(p) > 4 else "", "passage": psg, "wrong": wr, "skill": sk}
+        BANKD.append(seen[key])
+    if n or upd:
         with open(BANK, "w", encoding="utf-8") as f: json.dump(BANKD, f)
     return n
+
+SK_HINTS = (("Literal question", "literal"), ("Inference question", "inference"), ("Evaluation question", "evaluation"),
+            ("Vocabulary question", "vocab"), ("Main-idea question", "main"), ("Decide using ONLY", "tf"),
+            ("Cause-and-effect question", "cause"), ("Point-of-view question", "pov"), ("Fact-or-opinion question", "fact"),
+            ("Purpose question", "purpose"), ("Title question", "title"), ("Word-structure question", "morphology"),
+            ("Root question", "roots"), ("Register question", "register"))
+
+def skill_of(i):
+    if i.get("skill"): return i["skill"]
+    h = i.get("hint") or ""
+    return next((k for pre, k in SK_HINTS if h.startswith(pre)), "")
+
+def sid(i):                                  # real passages (100+ characters) group their questions into a set
+    ps = i.get("passage") or ""
+    return hashlib.md5(ps.encode()).hexdigest()[:8] if i["type"] == "choice" and len(ps) >= 100 else ""
+
+def pick(pool, n, keep=True):                # random items; a passage set is never split
+    g, units = {}, []
+    for i in pool:
+        s = sid(i) if keep else ""
+        if s:
+            if s not in g: g[s] = []; units.append(g[s])
+            g[s].append(i)
+        else: units.append([i])
+    random.shuffle(units); res = []
+    for u in units:
+        if len(res) >= n: break
+        res.extend(u)
+    return res
 
 def tid(h):
     e = TOK.get(h.headers.get("Authorization", "")[7:])
@@ -228,6 +267,15 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/roster":
                 c = q.get("cls", [""])[0]
                 return self.send(200, sorted(({"id": l["id"], "name": l["name"]} for l in D["learners"] if l["cls"] == c and not l.get("off")), key=lambda x: x["name"]))
+            if p == "/api/badges":
+                if not (self.auth("learner") or self.auth("teacher")): return self.deny()
+                return self.send(200, D["badgelib"])
+            if p == "/api/practice":
+                l = next((x for x in D["learners"] if x["id"] == self.auth("learner")), None)
+                if not l: return self.send(401, {"error": "Sign in first"})
+                lv = q.get("level", [""])[0]; n = q.get("n", ["10"])[0]; n = max(1, min(30, int(n))) if n.isdigit() else 10
+                pool = [i for i in BANKD if lv.isdigit() and i["level"] == int(lv)]
+                return self.send(200, {"items": [dict(i, skill=skill_of(i)) for i in pick(pool, n)]})
             if p == "/api/me":
                 l = next((x for x in D["learners"] if x["id"] == self.auth("learner")), None)
                 return self.send(200, me(l)) if l else self.send(401, {"error": "Sign in first"})
@@ -247,7 +295,9 @@ class H(BaseHTTPRequestHandler):
                     lv = {int(x) for x in q.get("levels", [""])[0].split(",") if x.isdigit()}; ty = {x for x in q.get("types", [""])[0].split(",") if x}
                     n = q.get("n", ["10"])[0]; n = max(1, min(100, int(n))) if n.isdigit() else 10
                     pool = [i for i in BANKD if (not lv or i["level"] in lv) and (not ty or i["type"] in ty)]
-                    return self.send(200, {"pool": len(pool), "items": random.sample(pool, min(n, len(pool)))})
+                    keep = q.get("sets", ["1"])[0] == "1"
+                    its = pick(pool, n, True) if keep else random.sample(pool, min(n, len(pool)))
+                    return self.send(200, {"pool": len(pool), "items": [dict(i, skill=skill_of(i)) for i in its]})
         self.send(404, {"error": "Not found"})
     def route_post(self):
         p = urlparse(self.path).path; b = self.body()
@@ -271,6 +321,8 @@ class H(BaseHTTPRequestHandler):
                 save(); return self.send(200, {"ok": True})
             if p in ("/api/assess/start", "/api/assess/submit"): return self.learner_assess(p, b)
             if not self.auth("teacher"): return self.deny()
+            if p == "/api/badge/lib": return self.badge_lib(b)
+            if p == "/api/badge/award": return self.badge_award(b)
             if p == "/api/teacher/pin":
                 pin = str(b.get("pin", ""))
                 if not (pin.isdigit() and 4 <= len(pin) <= 8): return self.send(400, {"error": "PIN must be 4 to 8 digits"})
@@ -299,6 +351,36 @@ class H(BaseHTTPRequestHandler):
         replace = parse_qs(u.query).get("replace", ["0"])[0] == "1"; inc = self.body()
         with LOCK: merge(inc, replace)
         self.send(200, {"ok": True})
+    def badge_lib(self, b):
+        op = b.get("op")
+        if op == "add":
+            img = str(b.get("img", "")); name = str(b.get("name", "")).strip()[:40]
+            if not re.match(r"data:image/(png|jpeg|webp|svg\+xml);base64,", img) or len(img) > 400_000:
+                return self.send(400, {"error": "Use a PNG, JPG, WEBP or SVG image under 300 KB"})
+            if not name: return self.send(400, {"error": "Badge needs a name"})
+            D["badgelib"].append({"id": "B" + secrets.token_hex(3), "name": name, "img": img, "cat": str(b.get("cat", "General"))[:20]})
+        elif op == "delete":
+            D["badgelib"] = [x for x in D["badgelib"] if x["id"] != b.get("id")]
+        else: return self.send(400, {"error": "Bad request"})
+        save(); return self.send(200, {"ok": True})
+
+    def badge_award(self, b):
+        bd = next((x for x in D["badgelib"] if x["id"] == b.get("badge")), None)
+        ids = set(b.get("ids")) if isinstance(b.get("ids"), list) else set()
+        if not bd: return self.send(404, {"error": "Unknown badge"})
+        why = str(b.get("why", "")).strip()[:80]; n = 0
+        for l in D["learners"]:
+            if l["id"] not in ids or l.get("off"): continue
+            bl = l.setdefault("badges", [])
+            if b.get("op") == "revoke":
+                for i in range(len(bl) - 1, -1, -1):
+                    if bl[i]["bid"] == bd["id"]: del bl[i]; n += 1; break
+            else:
+                if any(a["bid"] == bd["id"] and a.get("why") == why for a in bl): continue   # no duplicate for the same reason
+                bl.append({"bid": bd["id"], "name": bd["name"], "why": why, "d": datetime.date.today().isoformat()}); n += 1
+        save(); log("Badge %s %s for %d learner(s)" % (bd["name"], b.get("op", "award"), n))
+        return self.send(200, {"changed": n})
+
     def teacher_assess(self, b):
         A = D["assessments"]; op = b.get("op")
         if op == "save":
@@ -312,7 +394,8 @@ class H(BaseHTTPRequestHandler):
             rec = {"id": ex["id"] if ex else "A" + secrets.token_hex(4), "title": str(a["title"]).strip()[:80], "cls": a["cls"], "track": a.get("track", "EN-HL"),
                    "term": a.get("term", "T1"), "limit": lim, "showResult": bool(a.get("showResult", True)), "status": "draft",
                    "items": [{"id": "q%d" % k, "level": i.get("level"), "type": i["type"], "prompt": i.get("prompt", ""), "passage": i.get("passage", ""),
-                              "answer": i["answer"], "wrong": i.get("wrong", [])} for k, i in enumerate(items)], "results": {}, "started": {}}
+                              "answer": i["answer"], "wrong": i.get("wrong", []),
+                              "skill": re.sub(r"[^a-z]", "", str(i.get("skill", "")).lower())[:12]} for k, i in enumerate(items)], "results": {}, "started": {}}
             if ex: A[A.index(ex)] = rec
             else: A.append(rec)
             save(); return self.send(200, {"id": rec["id"]})
@@ -334,7 +417,7 @@ class H(BaseHTTPRequestHandler):
             rnd = random.Random(l["id"] + a["id"]); items = []
             for it in a["items"]:
                 o = {"id": it["id"], "type": it["type"], "prompt": it["prompt"], "passage": it.get("passage", "")}
-                if it["type"] == "choice": ch = [it["answer"]] + list(it.get("wrong", [])); rnd.shuffle(ch); o["choices"] = ch
+                if it["type"] == "choice": ch = [it["answer"]] + list(it.get("wrong", [])); rnd.shuffle(ch); ch = ["True", "False", "Not stated"] if sorted(ch) == ["False", "Not stated", "True"] else ch; o["choices"] = ch
                 if it["type"] == "dictation": o["say"] = it["answer"]  # needed for text-to-speech
                 items.append(o)
             return self.send(200, {"title": a["title"], "limit": a["limit"], "remaining": max(0, int(st + a["limit"] * 60 - now)) if a["limit"] else 0, "items": items})

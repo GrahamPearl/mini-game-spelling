@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPS Reading Quest — Grades 1–7 Scaffolded Literacy</title>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/vendor/app.css">
+    <link rel="stylesheet" href="/vendor/fonts.css">
+    <link rel="stylesheet" href="/vendor/fa/css/all.min.css">
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <!-- Font Awesome -->
+
+    <style>
+        :root {
+            --font-display: 'Fredoka', cursive, sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            user-select: none;
+            overflow-x: hidden;
+            background-color: #87CEEB;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: var(--font-display);
+        }
+
+        .storybook-bg {
+            background: linear-gradient(180deg, #56CCF2 0%, #9BE2FE 55%, #C8F4FF 100%);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* 3D Glossy / Wooden Vector Tile Styling */
+        .letter-tile {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, opacity 0.2s ease;
+            box-shadow: 0 6px 0 #b45309, 0 10px 16px rgba(0, 0, 0, 0.22);
+            background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%);
+            border: 3px solid #FFFBEB;
+            position: relative;
+        }
+
+        .letter-tile::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 8%;
+            width: 84%;
+            height: 28%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 100%);
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .letter-tile:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 10px 0 #b45309, 0 14px 20px rgba(0, 0, 0, 0.26);
+        }
+
+        .letter-tile:active:not(:disabled) {
+            transform: translateY(3px) scale(0.97);
+            box-shadow: 0 2px 0 #b45309, 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .letter-tile-custom {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            filter: drop-shadow(0 6px 6px rgba(0,0,0,0.22));
+        }
+        .letter-tile-custom::after { display: none; }
+        .letter-tile-custom:hover:not(:disabled) {
+            transform: translateY(-5px) scale(1.06);
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.28));
+        }
+
+        .letter-slot {
+            box-shadow: inset 0 4px 8px rgba(120, 53, 15, 0.28), 0 3px 0 rgba(255, 255, 255, 0.85);
+            transition: all 0.2s ease;
+        }
+
+        .letter-slot-active {
+            border-color: #3B82F6 !important;
+            background-color: rgba(219, 234, 254, 0.85) !important;
+            transform: scale(1.04);
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px) rotate(-2deg); }
+            40% { transform: translateX(7px) rotate(2deg); }
+            60% { transform: translateX(-5px) rotate(-1deg); }
+            80% { transform: translateX(5px) rotate(1deg); }
+        }
+
+        .tile-wrong {
+            animation: gentleShake 0.45s ease-in-out;
+            background: linear-gradient(180deg, #FCA5A5 0%, #EF4444 100%) !important;
+            box-shadow: 0 6px 0 #991B1B, 0 10px 15px rgba(239, 68, 68, 0.35) !important;
+            border-color: #FEE2E2 !important;
+            color: #FFFFFF !important;
+        }
+
+        .tile-wrong-custom {
+            animation: gentleShake 0.45s ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.95)) sepia(0.5) hue-rotate(-50deg) saturate(3) !important;
+        }
+
+        @keyframes popBounce {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes driftCloud {
+            0% { transform: translateX(-10vw); }
+            100% { transform: translateX(110vw); }
+        }
+        .cloud-drift-1 { animation: driftCloud 55s linear infinite; }
+        .cloud-drift-2 { animation: driftCloud 75s linear infinite; animation-delay: -25s; }
+
+        .btn-chunky { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+        .btn-chunky:active { transform: translateY(3px); }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.4); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+            input, textarea { user-select: text; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col storybook-bg text-slate-800" id="app-body">
+
+    <!-- Decorative Storybook Scenery -->
+    <div id="default-scenery" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-16 right-12 w-24 h-24 rounded-full bg-amber-300 opacity-90 shadow-[0_0_50px_rgba(253,224,71,0.8)]"></div>
+        <svg class="cloud-drift-1 absolute top-20 left-0 w-44 h-20 text-white opacity-85" viewBox="0 0 200 90" fill="currentColor">
+            <path d="M45 75h110a30 30 0 0 0 5-59.5A45 45 0 0 0 73 18a35 35 0 0 0-28 57z"/>
+        </svg>
+        <svg class="cloud-drift-2 absolute top-36 left-0 w-56 h-24 text-white opacity-75" viewBox="0 0 200 90" fill="currentColor">
+            <path d="M45 75h110a30 30 0 0 0 5-59.5A45 45 0 0 0 73 18a35 35 0 0 0-28 57z"/>
+        </svg>
+        <svg class="absolute bottom-0 left-0 w-full h-48 md:h-64" preserveAspectRatio="none" viewBox="0 0 1440 320">
+            <path fill="#65A30D" d="M0,192L80,181.3C160,171,320,149,480,165.3C640,181,800,235,960,234.7C1120,235,1280,181,1360,154.7L1440,128L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+            <path fill="#84CC16" d="M0,224L120,213.3C240,203,480,181,720,192C960,203,1200,245,1320,266.7L1440,288L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+        </svg>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 bg-white/95 backdrop-blur-md border-b-4 border-amber-300 shadow-md px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 border-2 border-white shadow-md flex items-center justify-center text-white font-display font-bold text-2xl rotate-[-4deg]">
+                    R
+                </div>
+                <div>
+                    <h1 class="text-2xl font-display font-bold text-slate-800 leading-none tracking-tight">
+                        CAPS <span class="text-orange-500">Reading Quest</span>
+                    </h1>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-0.5">Grades 1–7 • 12 Scaffolded Levels</p>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs -->
+            <nav class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-200">
+                <button onclick="switchMode('play')" id="nav-play"
+                    class="px-3.5 py-2 rounded-xl font-display font-semibold text-sm flex items-center gap-2 transition-all bg-emerald-500 text-white shadow-[0_3px_0_#047857]">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Learner Quest</span>
+                </button>
+                <button onclick="switchMode('heatmap')" id="nav-heatmap"
+                    class="px-3.5 py-2 rounded-xl font-display font-semibold text-sm flex items-center gap-2 transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-table-cells"></i>
+                    <span>Progression Heatmap</span>
+                </button>
+                <button onclick="switchMode('fluency')" id="nav-fluency"
+                    class="px-3.5 py-2 rounded-xl font-display font-semibold text-sm flex items-center gap-2 transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span>Fluency Check</span>
+                </button>
+                <button onclick="switchMode('teacher')" id="nav-teacher"
+                    class="px-3.5 py-2 rounded-xl font-display font-semibold text-sm flex items-center gap-2 transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Activity Bank</span>
+                </button>
+                <button onclick="switchMode('assets')" id="nav-assets"
+                    class="px-3.5 py-2 rounded-xl font-display font-semibold text-sm flex items-center gap-2 transition-all text-slate-600 hover:bg-white">
+                    <i class="fa-solid fa-images"></i>
+                    <span>Tile Assets</span>
+                </button>
+            </nav>
+
+            <!-- Active Learner & Audio Controls -->
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-emerald-50 border-2 border-emerald-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-emerald-900">
+                    <i class="fa-solid fa-user-graduate text-emerald-600"></i>
+                    <select id="active-learner-select" onchange="handleLearnerChange(this.value)" class="bg-transparent font-extrabold text-emerald-900 focus:outline-none cursor-pointer max-w-[150px]">
+                    </select>
+                </div>
+                <button onclick="toggleSoundEffects()" id="btn-sfx-toggle" title="Toggle Sound Effects"
+                    class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 border-2 border-sky-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-volume-high" id="icon-sfx"></i>
+                </button>
+                <select id="speech-rate" title="Speech Rate" class="hidden sm:block bg-amber-50 border-2 border-amber-200 rounded-xl px-2 py-1.5 text-xs font-extrabold text-amber-900 focus:outline-none cursor-pointer">
+                    <option value="0.75">Slow Voice</option>
+                    <option value="0.95" selected>Normal Voice</option>
+                    <option value="1.15">Fast Voice</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <div id="cell-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this)closeCellModal()" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl border-4 border-emerald-300 shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5">
+            <div class="flex justify-between items-start mb-3"><h3 id="cell-modal-title" class="font-display font-bold text-xl text-slate-800"></h3>
+                <button onclick="closeCellModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+            <div id="cell-modal-body"></div>
+        </div>
+    </div>
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MODE 1: LEARNER QUEST -->
+    <main id="view-play" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-5 flex flex-col">
+
+        <!-- Phase & 12-Level Scaffolded Map Strip -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-300 shadow-lg p-3.5 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5" id="phase-filter-tabs">
+                    <button onclick="selectPhaseFilter('ALL')" data-phase="ALL" class="phase-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-800 text-white">All 12 Levels</button>
+                    <button onclick="selectPhaseFilter('P1')" data-phase="P1" class="phase-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">Phase 1: Gr 1–3 (L1–L4)</button>
+                    <button onclick="selectPhaseFilter('P2')" data-phase="P2" class="phase-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-800 hover:bg-sky-200">Phase 2: Gr 4–5 (L5–L8)</button>
+                    <button onclick="selectPhaseFilter('P3')" data-phase="P3" class="phase-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-purple-100 text-purple-800 hover:bg-purple-200">Phase 3: Gr 6–7 (L9–L12)</button>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-extrabold">
+                    <button onclick="startPlacement()" class="btn-chunky px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-extrabold"><i class="fa-solid fa-route mr-1"></i>5-Min Placement Check</button>
+                    <span class="text-slate-500">Recommended Next: <strong id="hud-recommended-lvl" class="text-orange-600">Level 1</strong></span>
+                    <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-xl border border-amber-300">
+                        <i class="fa-solid fa-star text-amber-500 mr-1"></i><span id="hud-score">0</span> pts
+                    </span>
+                </div>
+            </div>
+
+            <!-- 12 Level Pills -->
+            <div id="level-selector-grid" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-1.5">
+            </div>
+        </div>
+
+        <!-- Active Gameplay Card -->
+        <div id="gameplay-board" class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-white shadow-2xl p-5 sm:p-7 flex flex-col items-center relative overflow-hidden">
+
+            <div id="placement-banner" class="hidden w-full mb-4 flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border-2 border-indigo-300 rounded-2xl px-4 py-2 text-sm font-extrabold text-indigo-900"><span id="placement-text"></span><button onclick="nextPlacement(false)" class="px-3 py-1 rounded-xl bg-white border border-indigo-300 text-xs">Not sure — skip</button></div>
+            <!-- Level Metadata Header -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span id="hud-phase-badge" class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        Gr 1–3 • Foundation
+                    </span>
+                    <h2 id="hud-level-title" class="font-display font-bold text-lg sm:text-xl text-slate-800">
+                        Level 1: Phonics & Letter-Sound Mapping
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-sky-100 text-sky-800 font-display font-bold px-3 py-1 rounded-xl text-xs sm:text-sm border border-sky-200">
+                        Task <span id="hud-item-num">1</span> / <span id="hud-item-total">2</span>
+                    </span>
+                    <span class="bg-slate-100 text-slate-700 font-display font-bold px-3 py-1 rounded-xl text-xs sm:text-sm border border-slate-200 tabular-nums">
+                        <i class="fa-regular fa-clock text-orange-500 mr-1"></i><span id="hud-timer">0s</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Reading Passage & Audio Prompt Box -->
+            <div class="w-full max-w-3xl bg-gradient-to-b from-sky-50 to-indigo-50/70 rounded-3xl border-2 border-sky-200 p-5 mb-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="hud-skill-tag" class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">
+                        CAPS Focus: Phonemic Decoding
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="speakPassageAndPrompt()"
+                            class="btn-chunky px-3.5 py-1.5 rounded-xl bg-gradient-to-b from-sky-400 to-blue-600 text-white font-display font-bold text-xs sm:text-sm shadow-[0_3px_0_#1D4ED8] flex items-center gap-1.5">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Read Aloud</span>
+                        </button>
+                        <button onclick="revealScaffoldHint()" id="btn-scaffold-hint"
+                            class="btn-chunky px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-display font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                            <span>Scaffold Hint</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="reading-passage-box" class="hidden bg-white/90 rounded-2xl border border-sky-200 p-3.5 mb-3 text-slate-700 text-base sm:text-lg leading-relaxed font-semibold">
+                </div>
+
+                <p id="clue-text" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug text-center">
+                    Loading activity...
+                </p>
+
+                <div id="scaffold-hint-box" class="hidden mt-3 bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-2">
+                    <i class="fa-solid fa-hands-holding-child text-amber-600 text-base"></i>
+                    <span id="scaffold-hint-text"></span>
+                </div>
+            </div>
+
+            <!-- INTERACTION MODE A: TILE SPELLING -->
+            <div id="interaction-tiles-area" class="w-full flex flex-col items-center">
+                <div id="answer-slots-container" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 min-h-[72px] p-3 rounded-3xl bg-amber-100/70 border-2 border-dashed border-amber-300 mb-3">
+                </div>
+
+                <div class="w-full max-w-3xl bg-amber-50/90 rounded-3xl border-2 border-amber-200 p-4 mb-4 shadow-inner">
+                    <div class="text-center text-[11px] font-extrabold uppercase tracking-wider text-amber-700/80 mb-2.5">
+                        Tap Letter Tiles or Type on Keyboard
+                    </div>
+                    <div id="letter-pool-container" class="flex flex-wrap items-center justify-center gap-2.5 min-h-[68px]">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="clearCurrentAttempt()" class="btn-chunky px-4 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-display font-bold text-sm shadow-[0_3px_0_#94A3B8]">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Clear
+                    </button>
+                    <button onclick="removeLastLetter()" class="btn-chunky px-4 py-2.5 rounded-2xl bg-amber-200 hover:bg-amber-300 text-amber-900 font-display font-bold text-sm shadow-[0_3px_0_#D97706]">
+                        <i class="fa-solid fa-delete-left mr-1"></i> Backspace
+                    </button>
+                    <button onclick="submitTileCheck()" class="btn-chunky px-7 py-2.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold text-base shadow-[0_4px_0_#047857]">
+                        <i class="fa-solid fa-check-circle mr-1"></i> Check Answer
+                    </button>
+                </div>
+            </div>
+
+            <!-- INTERACTION MODE C: DICTATION & PROOFREADING -->
+            <div id="interaction-text-area" class="hidden w-full max-w-3xl flex flex-col items-center gap-3 mb-2">
+                <div id="dict-block" class="hidden w-full flex flex-col items-center gap-3">
+                    <div class="flex gap-2">
+                        <button onclick="speakDictation(false)" class="btn-chunky px-4 py-2 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 text-white font-display font-bold text-sm shadow-[0_3px_0_#1D4ED8]"><i class="fa-solid fa-volume-high mr-1"></i>Hear Sentence</button>
+                        <button onclick="speakDictation(true)" class="btn-chunky px-4 py-2 rounded-2xl bg-white text-sky-700 border-2 border-sky-300 font-display font-bold text-sm shadow-[0_3px_0_#BAE6FD]"><i class="fa-solid fa-snail mr-1"></i>Hear Slowly</button>
+                    </div>
+                    <input id="dict-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type what you hear..." onkeydown="if(event.key==='Enter')submitDictation()"
+                        class="w-full px-4 py-3 rounded-2xl border-4 border-sky-300 text-lg font-bold focus:outline-none focus:border-sky-500">
+                    <div id="dict-diff" class="flex flex-wrap gap-1.5 text-base font-bold"></div>
+                    <button onclick="submitDictation()" class="btn-chunky px-7 py-2.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold shadow-[0_4px_0_#047857]"><i class="fa-solid fa-check-circle mr-1"></i>Check Sentence</button>
+                </div>
+                <div id="proof-block" class="hidden w-full flex flex-col items-center gap-3">
+                    <p class="text-xs font-extrabold text-slate-500">Tap a word you think is wrong, then type the correct spelling.</p>
+                    <div id="proof-words" class="w-full bg-white rounded-2xl border-2 border-sky-200 p-4 text-lg leading-10 font-semibold"></div>
+                    <button onclick="submitProof()" class="btn-chunky px-7 py-2.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold shadow-[0_4px_0_#047857]"><i class="fa-solid fa-check-circle mr-1"></i>Check Corrections</button>
+                </div>
+            </div>
+            <!-- INTERACTION MODE B: COMPREHENSION CHOICE -->
+            <div id="interaction-choice-area" class="hidden w-full max-w-3xl flex flex-col gap-2.5 mb-2">
+            </div>
+
+            <div id="feedback-message" class="h-6 mt-2.5 text-sm font-extrabold text-center"></div>
+
+            <!-- Task Success Feedback Overlay -->
+            <div id="word-success-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md z-20 flex flex-col items-center justify-center p-6 text-center">
+                <div class="animate-pop max-w-md w-full bg-gradient-to-b from-emerald-50 to-white rounded-3xl border-4 border-emerald-400 p-6 shadow-2xl">
+                    <div class="w-14 h-14 mx-auto mb-2 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-emerald-700 mb-1" id="success-heading">Well Read!</h3>
+                    <p class="text-sm font-bold text-slate-600 mb-3" id="success-explanation"></p>
+
+                    <div class="bg-slate-50 rounded-2xl border-2 border-slate-200 p-3.5 mb-4 space-y-1.5 text-xs sm:text-sm">
+                        <div class="flex justify-between font-bold text-slate-700">
+                            <span>Level Mastery Score</span>
+                            <span id="breakdown-points" class="text-emerald-600 font-extrabold">+150 pts</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-sky-700">
+                            <span>First-Try Accuracy</span>
+                            <span id="breakdown-acc-label">100% (No Errors)</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-amber-700">
+                            <span>Scaffold Independence</span>
+                            <span id="breakdown-hint-label">Independent</span>
+                        </div>
+                    </div>
+
+                    <button onclick="advanceAfterSuccess()" id="btn-next-word"
+                        class="btn-chunky w-full py-3 rounded-2xl bg-gradient-to-b from-orange-400 to-orange-600 text-white font-display font-bold text-lg shadow-[0_4px_0_#C2410C] flex items-center justify-center gap-2">
+                        <span>Continue</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODE 2: TEACHER PROGRESSION HEATMAP -->
+    <section id="view-heatmap" class="hidden relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-emerald-300 shadow-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 flex items-center gap-2.5">
+                        <i class="fa-solid fa-table-cells text-emerald-600"></i>
+                        <span>Class Reading Progression Heatmap (Levels 1–12)</span>
+                    </h2>
+                    <p class="text-slate-500 font-semibold text-xs sm:text-sm mt-1">
+                        Track scaffolded CAPS reading mastery across any grade. Click any learner row or level cell to inspect error patterns & fluency.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportTelemetryJson()" class="btn-chunky px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-display font-bold text-xs sm:text-sm border border-sky-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Export JSON</span>
+                    </button>
+                    <button onclick="exportTelemetryCsv()" class="btn-chunky px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-display font-bold text-xs sm:text-sm border border-emerald-300 flex items-center gap-1.5"><i class="fa-solid fa-file-csv"></i><span>Export CSV</span></button>
+                    <label class="btn-chunky px-3.5 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-display font-bold text-xs sm:text-sm border border-indigo-300 flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i>
+                        <span>Import JSON</span>
+                        <input type="file" accept=".json" class="hidden" onchange="importTelemetryJson(this.files[0])">
+                    </label>
+                    <button onclick="seedSampleClassTelemetry()" class="btn-chunky px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-display font-bold text-xs sm:text-sm border border-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Demo Class Data</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add Learner Bar + Legend -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-50 rounded-2xl border border-slate-200 p-3.5 mb-5">
+                <form onsubmit="handleAddLearner(event)" class="flex flex-wrap items-center gap-2">
+                    <input type="text" id="new-learner-name" required placeholder="Learner Name (e.g. Thabo M.)"
+                        class="px-3 py-1.5 rounded-xl border-2 border-slate-300 text-xs sm:text-sm font-bold focus:outline-none focus:border-emerald-500 bg-white">
+                    <select id="new-learner-grade" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 text-xs sm:text-sm font-bold bg-white">
+                        <option value="Grade 1">Grade 1</option>
+                        <option value="Grade 2">Grade 2</option>
+                        <option value="Grade 3" selected>Grade 3</option>
+                        <option value="Grade 4">Grade 4</option>
+                        <option value="Grade 5">Grade 5</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                    </select>
+                    <button type="submit" class="btn-chunky px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xs sm:text-sm shadow-[0_2px_0_#047857]">
+                        + Add Learner
+                    </button>
+                </form>
+
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
+                    <span class="text-slate-500 uppercase">Mastery Scale:</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200">Not Started</span>
+                    <span class="px-2 py-1 rounded-lg bg-rose-200 text-rose-900 border border-rose-300">&lt;50% Needs Support</span>
+                    <span class="px-2 py-1 rounded-lg bg-amber-200 text-amber-900 border border-amber-300">50–79% Developing</span>
+                    <span class="px-2 py-1 rounded-lg bg-emerald-400 text-emerald-950 border border-emerald-500">80–100% Mastered</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 mb-3 text-xs font-extrabold text-slate-600">
+                <label>Grade <select id="hm-grade" onchange="renderHeatmapMatrix()" class="ml-1 px-2 py-1 rounded-lg border-2 border-slate-300 bg-white"><option value="ALL">All grades</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option></select></label>
+                <label>Sort <select id="hm-sort" onchange="renderHeatmapMatrix()" class="ml-1 px-2 py-1 rounded-lg border-2 border-slate-300 bg-white"><option value="name">Name</option><option value="mastery">Total Mastery</option><option value="support">Needs Support</option></select></label>
+                <span id="hm-count" class="text-slate-400"></span>
+            </div>
+            <!-- Heatmap Matrix Table -->
+            <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 mb-5">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-white text-[11px] font-extrabold uppercase tracking-wider">
+                            <th rowspan="2" class="py-2.5 px-3 border-r border-slate-700 min-w-[170px]">Learner (Grade)</th>
+                            <th colspan="4" class="py-1.5 px-2 text-center bg-emerald-800 border-r border-slate-700">Phase 1: Grades 1–3 (Foundation)</th>
+                            <th colspan="4" class="py-1.5 px-2 text-center bg-sky-800 border-r border-slate-700">Phase 2: Grades 4–5 (Intermediate)</th>
+                            <th colspan="4" class="py-1.5 px-2 text-center bg-purple-800 border-r border-slate-700">Phase 3: Grades 6–7 (Senior)</th>
+                            <th rowspan="2" class="py-2.5 px-3 text-center min-w-[90px]">Mastered</th>
+                        </tr>
+                        <tr class="bg-slate-100 text-slate-700 font-extrabold border-b-2 border-slate-300" id="heatmap-level-headers">
+                        </tr>
+                    </thead>
+                    <tbody id="heatmap-table-body" class="divide-y divide-slate-200 font-bold">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Individual Learner Diagnostic Panel -->
+            <div id="learner-diagnostic-panel" class="bg-sky-50/90 rounded-2xl border-2 border-sky-200 p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-display font-bold text-lg text-slate-800" id="diag-learner-title">
+                        Select a learner row above to view diagnostic feedback
+                    </h3>
+                    <span id="diag-learner-rec" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold border border-amber-300"></span>
+                </div>
+                <div id="diag-learner-details" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-semibold text-slate-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODE 3: TEACHER ACTIVITY BANK -->
+    <section id="view-teacher" class="hidden relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-sky-300 shadow-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800">
+                        <i class="fa-solid fa-book-open text-sky-500 mr-2"></i>CAPS 12-Level Activity Bank
+                    </h2>
+                    <p class="text-slate-500 font-semibold text-sm mt-1">
+                        Inspect or add reading items across Levels 1–12.
+                    </p>
+                </div>
+                <button onclick="resetDefaultActivities()" class="btn-chunky px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-display font-bold text-xs sm:text-sm border border-rose-300">
+                    Reset Default CAPS Activities
+                </button>
+            </div>
+
+            <!-- Quick Add Activity Form -->
+            <form onsubmit="handleAddActivity(event)" class="bg-sky-50 rounded-2xl border-2 border-sky-200 p-4 mb-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Target Level (1–12)</label>
+                    <select id="add-act-level" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white"></select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Mode</label>
+                    <select id="add-act-type" onchange="toggleActivityFormFields()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white">
+                        <option value="tiles">Tile Build</option>
+                        <option value="choice">Comprehension Choice</option>
+                        <option value="dictation">Dictation (answer = sentence)</option>
+                        <option value="proof">Proofread (answer = wrong&gt;right;wrong&gt;right)</option>
+                    </select>
+                </div>
+                <div class="md:col-span-4">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Prompt / Cloze Sentence</label>
+                    <input type="text" id="add-act-prompt" required placeholder="e.g. Complete the word: ___ight (bright)"
+                        class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1" id="add-act-answer-label">Target Word</label>
+                    <input type="text" id="add-act-answer" required placeholder="BRIGHT"
+                        class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold uppercase bg-white">
+                </div>
+                <div class="md:col-span-1">
+                    <button type="submit" class="btn-chunky w-full py-2 rounded-xl bg-emerald-500 text-white font-display font-bold text-sm shadow-[0_3px_0_#047857]" id="btn-act-save">Add</button>
+                </div>
+                <div class="md:col-span-6">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Optional Reading Passage (for L4–L12)</label>
+                    <input type="text" id="add-act-passage" placeholder="Short paragraph read by learner before answering..."
+                        class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-semibold bg-white">
+                </div>
+                <div class="md:col-span-6">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Scaffold Hint (shown if learner struggles)</label>
+                    <input type="text" id="add-act-hint" required placeholder="e.g. Listen to the initial blend 'br' + 'ight'."
+                        class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-semibold bg-white">
+                </div>
+            <input type="hidden" id="add-act-edit-idx" value="-1">
+                <div class="md:col-span-12">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Wrong Options for Choice mode (separate with ;)</label>
+                    <input type="text" id="add-act-distractors" placeholder="e.g. It is raining softly; The sun is shining"
+                        class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-semibold bg-white">
+                </div>
+            </form>
+            <details class="bg-indigo-50 rounded-2xl border-2 border-indigo-200 p-3 mb-5">
+                <summary class="font-display font-bold text-indigo-900 cursor-pointer text-sm">Bulk import (pipe-delimited or CSV)</summary>
+                <p class="text-xs font-bold text-indigo-700 my-2">One per line: <code class="bg-white px-1 rounded">level | tiles or choice | prompt | answer | hint | passage (optional) | wrong1; wrong2 (choice only)</code></p>
+                <input type="file" accept=".txt,.csv,.tsv" onchange="loadBulkFile(this.files[0])" class="block text-xs font-bold mb-2">
+                <textarea id="bulk-act-text" rows="4" class="w-full p-2 rounded-xl border-2 border-indigo-300 font-mono text-xs mb-2"></textarea>
+                <button type="button" onclick="bulkImportActivities()" class="btn-chunky px-4 py-1.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-xs">Import Activities</button>
+            </details>
+
+            <div class="flex items-center gap-2 mb-2 text-xs font-extrabold text-slate-600"><label for="act-filter">Show level</label><select id="act-filter" onchange="renderActivityBankTable()" class="px-2 py-1 rounded-lg border-2 border-slate-300 bg-white"><option value="ALL">All (first 400)</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option><option value="10">Level 10</option><option value="11">Level 11</option><option value="12">Level 12</option></select></div>
+            <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 max-h-[420px]">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="sticky top-0 bg-slate-100 text-slate-700 font-extrabold uppercase border-b-2 border-slate-200">
+                        <tr>
+                            <th class="py-2.5 px-3">Level</th>
+                            <th class="py-2.5 px-3">Type</th>
+                            <th class="py-2.5 px-3">Prompt & Passage</th>
+                            <th class="py-2.5 px-3">Answer</th>
+                            <th class="py-2.5 px-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activity-bank-tbody" class="divide-y divide-slate-100 font-semibold"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODE: ORAL READING FLUENCY (TEACHER-LED) -->
+    <section id="view-fluency" class="hidden relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-purple-300 shadow-2xl p-6">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-1"><i class="fa-solid fa-stopwatch text-purple-500 mr-2"></i>Oral Reading Fluency (Teacher-Led)</h2>
+            <p class="text-slate-500 font-semibold text-sm mb-4">Learner reads aloud: <span id="fl-learner" class="font-extrabold text-emerald-700"></span>. Press <b>Start</b>, tap each misread word, press <b>Stop</b>, then tap the last word the learner read.</p>
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <select id="fl-pass" onchange="renderFluencyView()" class="px-3 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white"></select>
+                <button onclick="flStart()" class="btn-chunky px-4 py-2 rounded-xl bg-emerald-500 text-white font-display font-bold text-sm shadow-[0_3px_0_#047857]"><i class="fa-solid fa-play mr-1"></i>Start</button>
+                <button onclick="flStop()" class="btn-chunky px-4 py-2 rounded-xl bg-rose-500 text-white font-display font-bold text-sm shadow-[0_3px_0_#9F1239]"><i class="fa-solid fa-stop mr-1"></i>Stop</button>
+                <button onclick="renderFluencyView()" class="btn-chunky px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-display font-bold text-sm">Reset</button>
+                <span id="fl-timer" class="font-display font-bold text-xl tabular-nums text-slate-700">0.0s</span>
+                <span id="fl-status" class="text-xs font-extrabold text-purple-700"></span>
+            </div>
+            <div id="fl-passage" class="bg-sky-50 rounded-2xl border-2 border-sky-200 p-4 text-xl leading-10 font-semibold mb-4"></div>
+            <div id="fl-result" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 mb-4"></div>
+            <h3 class="font-display font-bold text-slate-700 mb-1">Recent fluency records</h3>
+            <div id="fl-history" class="text-xs font-semibold text-slate-700"></div>
+        </div>
+    </section>
+
+    <!-- MODE 4: CRAFTPIX TILE ASSET EDITOR -->
+    <section id="view-assets" class="hidden relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-amber-300 shadow-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-2"></i>Craftpix Letter Tile Editor
+                    </h2>
+                    <p class="text-slate-500 font-semibold text-sm mt-1">
+                        Bulk drop PNG/SVG letter tiles (auto-mapped by filename A–Z) for tile-building levels.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="asset-storage-badge" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-extrabold border border-slate-200">0 / 26 Mapped</span>
+                    <button onclick="clearAllCustomAssets()" class="btn-chunky px-3.5 py-2 rounded-xl bg-rose-100 text-rose-700 font-display font-bold text-xs border border-rose-300">Clear Assets</button>
+                </div>
+            </div>
+
+            <div id="bulk-asset-dropzone" onclick="document.getElementById('bulk-asset-input').click()"
+                class="border-4 border-dashed border-amber-400 hover:border-orange-500 bg-amber-50/70 rounded-3xl p-5 text-center cursor-pointer transition mb-6">
+                <input type="file" id="bulk-asset-input" multiple accept="image/png,image/svg+xml,image/webp,image/jpeg" class="hidden" onchange="handleBulkAssetFiles(this.files)">
+                <p class="font-display font-bold text-lg text-slate-800">Drop A–Z Letter PNG/SVG Files Here or Click to Browse</p>
+                <p class="text-xs font-semibold text-slate-500 mt-1">Supports filenames like A.png, letter_b.svg, Tile_C.png</p>
+            </div>
+
+            <div id="alphabet-asset-grid" class="grid grid-cols-4 sm:grid-cols-7 md:grid-cols-9 gap-2.5"></div>
+        </div>
+    </section>
+
+    <script>
+        const LEVELS_META = [
+            { level: 1,  phase: "P1", phaseLabel: "Gr 1–3 • Foundation", title: "L1: Phonics & Sound Mapping",      skill: "Phonics & CVC Decoding",        errorTag: "Phonics/Decoding" },
+            { level: 2,  phase: "P1", phaseLabel: "Gr 1–3 • Foundation", title: "L2: High-Frequency Sight Words",   skill: "Sight Word Automaticity",       errorTag: "Sight Recognition" },
+            { level: 3,  phase: "P1", phaseLabel: "Gr 1–3 • Foundation", title: "L3: Blends, Digraphs & Families",  skill: "Consonant Blends & Digraphs",   errorTag: "Blends/Digraphs" },
+            { level: 4,  phase: "P1", phaseLabel: "Gr 1–3 • Foundation", title: "L4: Sentence Cloze & Meaning",     skill: "Literal Sentence Comprehension",errorTag: "Sentence Cloze" },
+            { level: 5,  phase: "P2", phaseLabel: "Gr 4–5 • Intermediate", title: "L5: Syllables, Prefixes & Suffixes", skill: "Word Structure & Affixes",    errorTag: "Morphology/Affixes" },
+            { level: 6,  phase: "P2", phaseLabel: "Gr 4–5 • Intermediate", title: "L6: Context Clues & Vocabulary",     skill: "Contextual Word Meaning",     errorTag: "Context Vocabulary" },
+            { level: 7,  phase: "P2", phaseLabel: "Gr 4–5 • Intermediate", title: "L7: Fact vs. Opinion & Retrieval",   skill: "Direct Information Retrieval",errorTag: "Literal Retrieval" },
+            { level: 8,  phase: "P2", phaseLabel: "Gr 4–5 • Intermediate", title: "L8: Inference & Figurative Basics",  skill: "Inferential & Simile Reading",errorTag: "Inference/Figurative" },
+            { level: 9,  phase: "P3", phaseLabel: "Gr 6–7 • Senior", title: "L9: Morphemes, Roots & Register",       skill: "Academic Roots & Register",   errorTag: "Roots/Register" },
+            { level: 10, phase: "P3", phaseLabel: "Gr 6–7 • Senior", title: "L10: Main Idea & Summarizing",          skill: "Central Theme & Purpose",     errorTag: "Main Idea/Summary" },
+            { level: 11, phase: "P3", phaseLabel: "Gr 6–7 • Senior", title: "L11: Cause-Effect & Point of View",     skill: "Logical Relations & Tone",    errorTag: "Cause/Viewpoint" },
+            { level: 12, phase: "P3", phaseLabel: "Gr 6–7 • Senior", title: "L12: Critical Evaluation & Synthesis",  skill: "Evidence & Bias Evaluation",  errorTag: "Critical Evaluation" }
+        ];
+
+        const RAW_BANK = `
+1|t||Gogo says: A bird lays eggs in a ___ made of twigs.|NEST|Sound it out: /n/ /e/ /s/ /t/. Four sounds, four letters.
+1|t||Sipho wears a ___ on his head in the hot sun.|HAT|Short 'a' sound: /h/ /a/ /t/.
+1|t||Mama pours rooibos tea into a ___.|CUP|Short 'u' sound: /k/ /u/ /p/.
+1|t||The warthog rolls in the ___ to stay cool.|MUD|Short 'u' sound: /m/ /u/ /d/.
+1|t||Gogo bakes a ___ for my birthday. (Magic e!)|CAKE|Magic e makes the 'a' say its name: C-A-K-E.
+1|t||We climb the ___ behind our school. (rhymes with fill)|HILL|Onset-rime: H + ILL.
+2|t||___ are going to the library today.|THEY|Starts with 'TH' followed by 'EY'.
+2|t||Please come ___ my classroom.|INTO|Two small words joined: IN + TO.
+2|t||I ___ to read a new book.|WANT|It rhymes with 'pant': W-A-N-T.
+2|t||Yesterday we ___ to the shop.|WENT|Past tense of 'go'. Starts with W.
+2|t||Thabo ___ a lion at the game reserve.|SAW|Three letters: S-A-W.
+2|t||Can I ___ some water, please?|HAVE|It ends with a silent 'e'.
+3|t||The morning sun is very ___.|BRIGHT|Starts with 'BR' and uses the '-ight' pattern.
+3|t||The referee blew her silver ___.|WHISTLE|Starts with 'WH' and ends with 'LE'.
+3|t||A ___ of clear water runs down the mountain.|STREAM|Starts with the 'STR' blend; 'EA' says /ee/.
+3|t||Flowers bloom in ___ after winter.|SPRING|Starts with the 'SPR' blend and ends in 'NG'.
+3|t||A ___ lays eggs on the farm.|CHICKEN|Starts with the 'CH' digraph; has 'CK' in the middle.
+3|t||I ___ not find my school shoe.|COULD|The '-ould' family: C + OULD.
+4|t|After the summer rain, frogs croaked beside the muddy river bank.|Which word describes the river bank? Spell it:|MUDDY|Look at the describing word right before 'river bank'.
+4|t|Nandi packed two ripe naartjies and a bottle of water for the school hike.|Spell the word that tells what Nandi is going on:|HIKE|Check the last word of the sentence.
+4|t|Lerato fed the hungry goat. Then the goat ate all the grass.|How did the goat feel before it was fed? Spell the word:|HUNGRY|Find the describing word before 'goat' in sentence one.
+4|t|A big storm hit Durban. The wind blew and the waves crashed on the beach.|Spell the place where the waves crashed:|BEACH|Look at the end of sentence two.
+4|t|Sipho put on his school shoes. He ran to catch the taxi.|What did Sipho run to catch? Spell it:|TAXI|Look at the last word of the story.
+4|t|The baboon grabbed a banana and climbed up the tall tree.|Spell what the baboon climbed:|TREE|It is the last word and rhymes with 'free'.
+5|t|The prefix 'un-' means 'not'.|Build the word meaning 'not safe':|UNSAFE|Combine UN + SAFE.
+5|t|The suffix '-ful' means 'full of'.|Build the word meaning 'full of care':|CAREFUL|CARE + FUL (only one 'l' in -ful).
+5|t|The prefix 're-' means 'again'.|Build the word meaning 'play again':|REPLAY|Combine RE + PLAY.
+5|t|The prefix 'dis-' means 'not' or 'the opposite of'.|Build the word meaning 'the opposite of like':|DISLIKE|Combine DIS + LIKE (drop nothing!).
+5|t|The suffix '-less' means 'without'.|Build the word meaning 'without hope':|HOPELESS|Combine HOPE + LESS (keep the 'e').
+5|t|The suffix '-ly' turns an adjective into an adverb.|Build the adverb from 'slow':|SLOWLY|SLOW + LY.
+6|t|During the drought, the soil became so parched that deep cracks formed across the empty dam.|Spell the word that means 'extremely dry':|PARCHED|Find the word describing the soil during the drought.
+6|t|Unlike his timid puppy that hid under the bed, Sipho's older dog was fearless during thunder.|Spell the antonym of 'fearless' from the text:|TIMID|It describes the puppy that hid under the bed.
+6|t|The enormous elephant was so huge that it blocked the whole road.|Spell the word that means 'very big':|ENORMOUS|It is the describing word before 'elephant'.
+6|t|Thandi was exhausted after the long run; she could hardly lift her legs and fell asleep at once.|Spell the word meaning 'very tired':|EXHAUSTED|Look for what Thandi felt after the run.
+6|t|The shop was crowded and noisy, but the library was calm and silent.|Spell the antonym of 'noisy' found in the text:|SILENT|Look at how the library is described.
+6|t|The rude boy pushed past everyone, but his sister was courteous and thanked the driver.|Spell a synonym for 'polite' from the text:|COURTEOUS|It describes the sister who said thank you.
+7|c|Table Mountain in Cape Town rises 1,085 metres above sea level. Many visitors believe it is the most beautiful landmark in Africa.|Which statement is a verifiable FACT?|Table Mountain rises 1,085 metres above sea level.~It is the most beautiful landmark in Africa.~Everyone loves climbing Table Mountain.|Facts can be measured; opinions use belief words like 'most beautiful'.
+7|c|Honeybees perform a 'waggle dance' inside the hive to show other bees the exact direction and distance to flowers rich in nectar.|Why do honeybees perform a waggle dance?|To show other bees the direction and distance to nectar.~To celebrate making honey.~To warn predators away.|Re-read the part after 'to show'.
+7|c|The Kruger National Park was proclaimed in 1926. Many people think it is the best park to visit.|Which statement is an OPINION?|It is the best park to visit.~It was proclaimed in 1926.~It is a national park.|Opinions can't be proven: look for 'best'.
+7|c|African penguins at Boulders Beach waddle on land but swim fast, reaching about 20 km/h in the water.|How fast can the penguins swim?|About 20 km/h~About 2 km/h~About 200 km/h|Find the number in the passage.
+7|c|Rooibos grows only in the Cederberg region of the Western Cape. Its leaves are cut, bruised and left to dry in the sun.|Where does rooibos grow?|In the Cederberg region of the Western Cape~In KwaZulu-Natal~Along the Limpopo River|Scan for a place name.
+7|c|Soccer is the most exciting sport in the world. A soccer team has eleven players on the field.|Which sentence is a FACT?|A soccer team has eleven players on the field.~Soccer is the most exciting sport in the world.~Soccer is boring to watch.|A fact can be checked and counted.
+8|c|Jabu stared at the shattered classroom window, hiding his cricket bat behind his back as the principal walked down the corridor.|What can the reader INFER happened?|Jabu accidentally broke the window while playing cricket.~Jabu is waiting to play a match.~The principal asked Jabu to fix the window.|Combine: shattered window + hidden bat + nervous reaction.
+8|c|When the Grade 5 choir stepped onto the stage, Zanele's legs turned to jelly, yet her voice rang out clear as a bell.|What does 'Zanele's legs turned to jelly' mean?|She felt nervous and shaky before performing.~She had been running a long race.~She was hungry after practice.|Think how your knees feel before speaking on stage.
+8|c|Mpho's eyes were red and his sleeves were damp. 'I'm fine,' he whispered, as Gogo handed him a tissue.|What can you INFER about Mpho?|He had been crying.~He had been swimming.~He was laughing.|Red eyes + damp sleeves + tissue.
+8|c|The old bakkie coughed along the dusty road like a tired old man.|What does this simile suggest about the bakkie?|It was slow and struggling.~It was brand new and fast.~It was driven by an old man.|Compare the bakkie to a tired old man.
+8|c|'It's raining cats and dogs!' said Dad, shutting the window.|What does the idiom mean?|It is raining very heavily.~Animals are falling from the sky.~It has just stopped raining.|Idioms are not literal.
+8|c|The classroom was a zoo after the bell rang.|What does this metaphor mean?|The learners were noisy and wild.~Animals were in the classroom.~The class was very quiet.|A metaphor says one thing IS another to show a quality.
+9|t|The Greek root 'bio-' means 'life', and '-logy' means 'the study of'.|Build the word for the scientific study of living things:|BIOLOGY|Join BIO + LOGY.
+9|c|Sentence A: 'We gonna check out the water sample later.' // Sentence B: 'The learners will examine the water sample during Natural Sciences.'|What is the register of Sentence B?|Formal academic register suitable for a science report.~Informal slang used in text messages.~Poetic figurative language.|Compare 'gonna check out' with 'will examine'.
+9|t|The Greek root 'tele-' means 'far' and 'phone' means 'sound'.|Build the word for a device that carries sound from far away:|TELEPHONE|TELE + PHONE.
+9|c|The Latin root 'spect' means 'to look'.|Which word means 'to look at something carefully'?|Inspect~Import~Describe|Find the word containing 'spect'.
+9|t|The Latin root 'port' means 'to carry' and 'ex-' means 'out'.|Build the word meaning 'to carry goods out of a country':|EXPORT|EX + PORT.
+9|t|The Greek root 'geo' means 'earth' and 'graph' means 'to write'.|Build the school subject that describes the earth's features:|GEOGRAPHY|GEO + GRAPHY.
+10|c|Wetlands act like giant natural sponges. They absorb storm water to prevent flooding, filter pollutants from rivers, and provide safe habitats for birds and amphibians.|What is the MAIN IDEA?|Wetlands protect ecosystems by controlling floods, filtering water, and sheltering wildlife.~Amphibians only live near large rivers.~Heavy storms damage city roads.|Choose the sentence that covers all three functions.
+10|c|Our school should plant a vegetable garden. Learners would eat fresher food, learn how plants grow, and save money on the feeding scheme.|What is the author's PURPOSE?|To persuade the school to start a garden.~To entertain with a funny story.~To explain how to cook vegetables.|The word 'should' signals persuasion.
+10|c|The Cape sugarbird feeds on nectar from protea flowers. Its long tail and curved beak help it reach deep into blooms, and in return it carries pollen from flower to flower.|What is the MAIN IDEA?|The sugarbird and proteas help each other survive.~Sugarbirds have long tails.~Proteas are the national flower.|Which sentence summarises the whole passage?
+10|c|Load shedding affects daily life. Families cook on gas stoves, learners study by candlelight, and shops lose cold stock.|What is the best one-sentence SUMMARY?|Load shedding disrupts daily life in many ways.~Gas stoves are better than electric stoves.~Shops should close early.|A summary captures the central point.
+10|c|To make a paper boat: 1. Fold the page in half. 2. Fold the corners to the middle. 3. Pull the sides apart.|What is the author's PURPOSE?|To instruct the reader how to do something.~To persuade the reader to buy paper.~To describe a beautiful boat.|Numbered steps are a clue.
+10|c|Lwazi lost the race, but he helped his rival up when she fell. 'Being kind matters more than a medal,' he said.|What is the central MESSAGE?|Kindness matters more than winning.~Racing is dangerous.~Rivals should never speak.|What lesson does Lwazi's choice teach?
+11|c|Because single-use plastic bags often blow into storm drains, municipal pipes become blocked during winter rains, resulting in street flooding.|What is the immediate CAUSE of blocked pipes?|Single-use plastic bags blowing into storm drains.~Heavy winter traffic.~Street flooding in summer.|Look right after 'Because'.
+11|c|The dam levels dropped because little rain fell. Consequently, the town introduced water restrictions.|What was the EFFECT of the low dam levels?|The town introduced water restrictions.~Little rain fell.~The dam was rebuilt.|'Consequently' introduces the result.
+11|c|Despite the heavy rain, the netball match went ahead as planned.|What does 'despite' show?|The match continued even though it was raining.~The match was cancelled by rain.~The rain helped the players.|'Despite' signals something unexpected.
+11|c|Cycling is cheap and healthy. However, it can be dangerous on busy roads.|What does 'however' signal?|A contrasting idea.~An example.~A repeated idea.|It turns the sentence in the opposite direction.
+11|c|I could not believe the unfair decision! My team trained all week and the referee ruined everything.|What is the narrator's attitude?|Angry and disappointed.~Proud and cheerful.~Bored and uninterested.|Look at 'unfair' and 'ruined'.
+11|c|The scientist praised the new solar panels as a brilliant, low-cost answer to load shedding.|What is the writer's attitude to the solar panels?|Approving.~Doubtful.~Fearful.|Look at 'praised' and 'brilliant'.
+12|c|Advertisement: '9 out of 10 champions drink MegaBoost Energy! Buy a bottle today to ace every exam and sprint faster!'|Which flaw is most evident?|An unsupported claim and false cause linking a drink to exam success.~Accurate citation of medical research.~A balanced comparison of ingredients.|Who are the 'champions' and can a drink make you pass?
+12|c|My cousin got lost in Johannesburg, so everyone from Gauteng has no sense of direction.|What is the flaw in this reasoning?|A generalisation from a single example.~It uses reliable statistics.~It compares two sources fairly.|How many people is the claim based on?
+12|c|Review by the shop owner: 'Our shop is the best in town. Never buy anywhere else!'|Why might this source be BIASED?|The owner benefits if you buy from his shop.~The owner has no connection to the shop.~The review contains statistics.|Ask who gains from the message.
+12|c|Don't be left out! Everybody in Grade 7 already owns the new Zoom Sneakers!|Which persuasive technique is used?|Bandwagon: everyone is doing it.~Expert testimony.~Scientific evidence.|The writer wants you to follow the crowd.
+12|c|Statement 1: Plastic bags block storm drains. Statement 2: Blocked drains cause street flooding.|Which sentence correctly SYNTHESISES both?|Plastic bags can indirectly lead to street flooding.~Street flooding only happens in winter.~Storm drains are made of plastic.|Link the two statements into one chain.
+12|c|An unknown blogger claims eating sweets makes learners smarter. No study or source is given.|What most weakens this claim?|It offers no evidence or reliable source.~It is written in English.~It mentions learners.|A strong claim needs evidence.
+`;
+        // Compact bank: level|t(iles)/c(hoice)|passage|prompt|answer (choices: correct~wrong~wrong)|hint
+        const DEFAULT_ACTIVITIES = RAW_BANK.trim().split("\n").map((ln, i) => {
+            const [l, t, ps, pr, an, h] = ln.split("|");
+            const o = { id: "d" + (i + 1), level: +l, type: t === "c" ? "choice" : "tiles", prompt: pr, hint: h };
+            if (ps) o.passage = ps;
+            if (t === "c") { o.choices = an.split("~"); o.answer = o.choices[0]; }
+            else { o.answer = an; o.distractors = +l < 3 ? 2 : 3; }
+            return o;
+        });
+
+        let SESSION_ITEMS = 10; // items per practice round (random sample from the level)
+        const STORAGE_KEYS = {
+            ACTIVITIES: "caps_rq_activities_v1",
+            LEARNERS: "caps_rq_learners_v1",
+            ASSETS: "caps_rq_assets_v1"
+        };
+
+        let activities = [];
+        let learners = [];
+        let customAssets = { letters: {}, bg: null, slot: null };
+
+        let state = {
+            activeLearnerId: null,
+            phaseFilter: "ALL",
+            selectedLevel: 1,
+            levelQueue: [],
+            queueIndex: 0,
+            currentItem: null,
+            poolTiles: [],
+            placedSlots: [],
+            mistakes: 0,
+            hintUsed: false,
+            startTime: 0,
+            timerInterval: null,
+            isSolved: false,
+            sfxEnabled: true
+        };
+
+        let audioCtx = null;
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadData(); mergeNewDefaults();
+            populateLearnerSelect();
+            populateActivityLevelSelect();
+            renderLevelMap();
+            renderAssetEditorGrid();
+            setupBulkDropzoneListeners();
+            startLevel(1);
+        });
+
+        function loadData() {
+            try {
+                const savedAct = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVITIES));
+                activities = Array.isArray(savedAct) && savedAct.length ? savedAct : JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+
+                const savedLearners = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEARNERS));
+                if (Array.isArray(savedLearners) && savedLearners.length) {
+                    learners = savedLearners;
+                } else {
+                    learners = [
+                        { id: "L-1001", name: "Amahle Ndlovu", grade: "Grade 3", points: 0, levelStats: {} },
+                        { id: "L-1002", name: "Liam van der Merwe", grade: "Grade 5", points: 0, levelStats: {} },
+                        { id: "L-1003", name: "Zinhle Khumalo", grade: "Grade 6", points: 0, levelStats: {} }
+                    ];
+                    saveLearners();
+                }
+
+                const savedAssets = JSON.parse(localStorage.getItem(STORAGE_KEYS.ASSETS));
+                if (savedAssets) customAssets = { letters: savedAssets.letters || {}, bg: null, slot: null };
+            } catch (e) {
+                activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+            }
+            state.activeLearnerId = learners[0].id;
+        }
+
+        function saveActivities() {
+            localStorage.setItem(STORAGE_KEYS.ACTIVITIES, JSON.stringify(activities));
+        }
+
+        function saveLearners() {
+            if (typeof SRV !== "undefined" && SRV.token) return; // server mode: progress is saved on the teacher's computer
+            localStorage.setItem(STORAGE_KEYS.LEARNERS, JSON.stringify(learners));
+        }
+
+        function getActiveLearner() {
+            return learners.find(l => l.id === state.activeLearnerId) || learners[0];
+        }
+
+        function populateLearnerSelect() {
+            const sel = document.getElementById("active-learner-select");
+            sel.innerHTML = learners.map(l =>
+                `<option value="${l.id}" ${l.id === state.activeLearnerId ? "selected" : ""}>${escapeHtml(l.name)} (${l.grade})</option>`
+            ).join("");
+            updateLearnerHeaderStats();
+        }
+
+        function handleLearnerChange(learnerId) {
+            state.activeLearnerId = learnerId;
+            const learner = getActiveLearner();
+            const recLevel = getRecommendedLevel(learner);
+            updateLearnerHeaderStats();
+            renderLevelMap();
+            startLevel(recLevel);
+            showToast(`Switched to ${learner.name} (${learner.grade})`, "info");
+        }
+
+        function updateLearnerHeaderStats() {
+            const learner = getActiveLearner();
+            document.getElementById("hud-score").textContent = learner.points || 0;
+            const rec = getRecommendedLevel(learner);
+            document.getElementById("hud-recommended-lvl").textContent = `Level ${rec}`;
+        }
+
+        function getRecommendedLevel(learner) {
+            for (let lvl = learner.placedLevel || 1; lvl <= 12; lvl++) {
+                const st = learner.levelStats[lvl];
+                if (!st || st.accuracy < 80) return lvl;
+            }
+            return 12;
+        }
+
+        function switchMode(mode) {
+            ["play", "heatmap", "fluency", "teacher", "assets"].forEach(v => {
+                const view = document.getElementById(`view-${v}`);
+                const btn = document.getElementById(`nav-${v}`);
+                if (v === mode) {
+                    view.classList.remove("hidden");
+                    btn.className = "px-3.5 py-2 rounded-xl font-display font-semibold text-sm flex items-center gap-2 transition-all bg-emerald-500 text-white shadow-[0_3px_0_#047857]";
+                } else {
+                    view.classList.add("hidden");
+                    btn.className = "px-3.5 py-2 rounded-xl font-display font-semibold text-sm flex items-center gap-2 transition-all text-slate-600 hover:bg-white";
+                }
+            });
+
+            if (mode === "heatmap") renderHeatmapMatrix();
+            if (mode === "fluency") renderFluencyView();
+            if (mode === "teacher") renderActivityBankTable();
+            if (mode === "assets") renderAssetEditorGrid();
+            if (mode === "play") renderLevelMap();
+        }
+
+        function selectPhaseFilter(phase) {
+            state.phaseFilter = phase;
+            document.querySelectorAll(".phase-btn").forEach(btn => {
+                const active = btn.dataset.phase === phase;
+                btn.classList.toggle("ring-2", active);
+                btn.classList.toggle("ring-slate-800", active);
+            });
+            renderLevelMap();
+        }
+
+        function renderLevelMap() {
+            const container = document.getElementById("level-selector-grid");
+            const learner = getActiveLearner();
+            container.innerHTML = "";
+
+            LEVELS_META.forEach(meta => {
+                const isFilteredOut = state.phaseFilter !== "ALL" && meta.phase !== state.phaseFilter;
+                const stat = learner.levelStats[meta.level];
+                const isSelected = state.selectedLevel === meta.level;
+
+                let statusBg = "bg-slate-100 text-slate-600 border-slate-300";
+                let iconHtml = `<span class="text-[10px] opacity-70">${meta.phase}</span>`;
+
+                if (stat) {
+                    if (stat.accuracy >= 80) {
+                        statusBg = "bg-emerald-100 text-emerald-900 border-emerald-400";
+                        iconHtml = `<i class="fa-solid fa-star text-amber-500 text-[10px]"></i>`;
+                    } else if (stat.accuracy >= 50) {
+                        statusBg = "bg-amber-100 text-amber-900 border-amber-400";
+                        iconHtml = `<span class="text-[10px]">${stat.accuracy}%</span>`;
+                    } else {
+                        statusBg = "bg-rose-100 text-rose-900 border-rose-400";
+                        iconHtml = `<span class="text-[10px]">${stat.accuracy}%</span>`;
+                    }
+                }
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => startLevel(meta.level);
+                btn.title = `${meta.title} (${meta.phaseLabel})`;
+                btn.className = `px-2 py-1.5 rounded-xl border-2 font-display font-bold text-xs flex items-center justify-between transition ${statusBg} ${
+                    isSelected ? "ring-2 ring-orange-500 scale-105 bg-white shadow-sm" : "hover:brightness-95"
+                } ${isFilteredOut ? "opacity-30" : ""}`;
+                btn.innerHTML = `<span>L${meta.level}</span>${iconHtml}`;
+                container.appendChild(btn);
+            });
+        }
+
+        function startLevel(levelNum) {
+            state.placement = null; showBanner("");
+            state.selectedLevel = levelNum;
+            const levelItems = activities.filter(a => a.level === levelNum);
+            const pool = levelItems.slice().sort(() => Math.random() - 0.5);
+            state.levelQueue = pool.length ? pool.slice(0, SESSION_ITEMS) : [DEFAULT_ACTIVITIES[0]];
+            state.queueIndex = 0;
+            renderLevelMap();
+            loadActivityItem(0);
+        }
+
+        function loadActivityItem(idx) {
+            clearInterval(state.timerInterval);
+            document.getElementById("word-success-overlay").classList.add("hidden");
+            document.getElementById("scaffold-hint-box").classList.add("hidden");
+            document.getElementById("feedback-message").textContent = "";
+
+            if (idx >= state.levelQueue.length) {
+                const nextLvl = state.selectedLevel < 12 ? state.selectedLevel + 1 : 1;
+                showToast(`Level ${state.selectedLevel} complete! Advancing to Level ${nextLvl}.`, "success");
+                startLevel(nextLvl);
+                return;
+            }
+
+            state.queueIndex = idx;
+            const item = state.levelQueue[idx];
+            state.currentItem = item;
+            state.mistakes = 0;
+            state.hintUsed = false; state.hintTier = 0; state.lockedFirst = false; document.querySelector("#btn-scaffold-hint span").textContent = "Scaffold Hint";
+            state.isSolved = false;
+
+            const meta = LEVELS_META.find(m => m.level === item.level) || LEVELS_META[0];
+            document.getElementById("hud-phase-badge").textContent = meta.phaseLabel;
+            document.getElementById("hud-level-title").textContent = meta.title;
+            document.getElementById("hud-skill-tag").textContent = `CAPS Skill: ${meta.skill}` + (item.tag === "scan" ? " \u2022 Skim & Scan" : item.type === "dictation" ? " \u2022 Dictation" : item.type === "proof" ? " \u2022 Proofreading" : "");
+            document.getElementById("hud-item-num").textContent = idx + 1;
+            document.getElementById("hud-item-total").textContent = state.levelQueue.length;
+
+            const passageBox = document.getElementById("reading-passage-box");
+            if (item.passage) {
+                passageBox.textContent = item.passage; passageBox.classList.add("whitespace-pre-line");
+                passageBox.classList.remove("hidden");
+            } else {
+                passageBox.classList.add("hidden");
+            }
+
+            document.getElementById("clue-text").textContent = item.prompt;
+
+            const tilesArea = document.getElementById("interaction-tiles-area");
+            const choiceArea = document.getElementById("interaction-choice-area");
+
+            setupTextArea(item);
+            if (item.type === "dictation" || item.type === "proof") {
+                tilesArea.classList.add("hidden"); choiceArea.classList.add("hidden");
+            } else if (item.type === "choice") {
+                tilesArea.classList.add("hidden");
+                choiceArea.classList.remove("hidden");
+                renderChoiceOptions(item);
+            } else {
+                choiceArea.classList.add("hidden");
+                tilesArea.classList.remove("hidden");
+                setupTilePool(item);
+            }
+
+            state.startTime = Date.now();
+            document.getElementById("hud-timer").textContent = "0s";
+            state.timerInterval = setInterval(() => {
+                if (!state.isSolved) {
+                    const sec = Math.floor((Date.now() - state.startTime) / 1000);
+                    document.getElementById("hud-timer").textContent = `${sec}s`;
+                }
+            }, 500);
+        }
+
+        function setupTilePool(item) {
+            const cleanAnswer = item.answer.toUpperCase().replace(/[^A-Z]/g, "");
+            state.placedSlots = new Array(cleanAnswer.length).fill(null);
+
+            const letters = cleanAnswer.split("");
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const distCount = item.distractors || 2;
+            for (let i = 0; i < distCount; i++) {
+                letters.push(alphabet[Math.floor(Math.random() * alphabet.length)]);
+            }
+            for (let i = letters.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [letters[i], letters[j]] = [letters[j], letters[i]];
+            }
+
+            state.poolTiles = letters.map((char, idx) => ({ id: `t-${idx}-${char}`, char, used: false }));
+            renderSlotsAndPool();
+        }
+
+        function renderSlotsAndPool() {
+            const slotsEl = document.getElementById("answer-slots-container");
+            const poolEl = document.getElementById("letter-pool-container");
+            slotsEl.innerHTML = "";
+            poolEl.innerHTML = "";
+
+            const nextEmpty = state.placedSlots.indexOf(null);
+
+            state.placedSlots.forEach((tileId, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                if (tileId) {
+                    const tile = state.poolTiles.find(t => t.id === tileId);
+                    const hasCustom = Boolean(customAssets.letters[tile.char]);
+                    btn.className = `w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-display font-bold text-2xl text-slate-900 cursor-pointer ${hasCustom ? "letter-tile-custom" : "letter-tile"}`;
+                    btn.onclick = () => removeTileFromSlot(idx);
+                    if (hasCustom) {
+                        btn.innerHTML = `<img src="${customAssets.letters[tile.char]}" class="w-full h-full object-contain pointer-events-none">`;
+                    } else {
+                        btn.textContent = tile.char;
+                    }
+                } else {
+                    btn.className = `letter-slot w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-amber-400 bg-white/90 ${idx === nextEmpty ? "letter-slot-active" : ""}`;
+                    btn.disabled = true;
+                }
+                slotsEl.appendChild(btn);
+            });
+
+            state.poolTiles.forEach(tile => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const hasCustom = Boolean(customAssets.letters[tile.char]);
+                btn.className = `w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-display font-bold text-2xl text-slate-900 ${hasCustom ? "letter-tile-custom" : "letter-tile"} ${tile.used ? "opacity-25 scale-90 pointer-events-none" : "cursor-pointer"}`;
+                btn.disabled = tile.used;
+                btn.onclick = () => placeTileIntoSlot(tile.id);
+                if (hasCustom) {
+                    btn.innerHTML = `<img src="${customAssets.letters[tile.char]}" class="w-full h-full object-contain pointer-events-none">`;
+                } else {
+                    btn.textContent = tile.char;
+                }
+                poolEl.appendChild(btn);
+            });
+        }
+
+        function placeTileIntoSlot(tileId) {
+            if (state.isSolved) return;
+            const emptyIdx = state.placedSlots.indexOf(null);
+            if (emptyIdx === -1) return;
+            const tile = state.poolTiles.find(t => t.id === tileId);
+            if (!tile || tile.used) return;
+            tile.used = true;
+            state.placedSlots[emptyIdx] = tile.id;
+            playTone("pop");
+            renderSlotsAndPool();
+            if (!state.placedSlots.includes(null)) {
+                setTimeout(() => submitTileCheck(), 240);
+            }
+        }
+
+        function removeTileFromSlot(slotIdx) {
+            if (state.isSolved) return;
+            if (state.lockedFirst && slotIdx === 0) return;
+            const tileId = state.placedSlots[slotIdx];
+            if (!tileId) return;
+            const tile = state.poolTiles.find(t => t.id === tileId);
+            if (tile) tile.used = false;
+            state.placedSlots[slotIdx] = null;
+            playTone("remove");
+            renderSlotsAndPool();
+        }
+
+        function removeLastLetter() {
+            for (let i = state.placedSlots.length - 1; i >= 0; i--) {
+                if (state.placedSlots[i] !== null) {
+                    removeTileFromSlot(i);
+                    return;
+                }
+            }
+        }
+
+        function clearCurrentAttempt() {
+            state.placedSlots.forEach((id, i) => {
+                if (id && !(state.lockedFirst && i === 0)) {
+                    const t = state.poolTiles.find(x => x.id === id);
+                    if (t) t.used = false;
+                    state.placedSlots[i] = null;
+                }
+            });
+            renderSlotsAndPool();
+        }
+
+        function submitTileCheck() {
+            if (state.isSolved || state.placedSlots.includes(null)) return;
+            const target = state.currentItem.answer.toUpperCase().replace(/[^A-Z]/g, "");
+            const attempt = state.placedSlots.map(id => state.poolTiles.find(t => t.id === id).char).join("");
+
+            if (attempt === target) {
+                completeCurrentTask();
+            } else {
+                state.mistakes++;
+                playTone("wrong");
+                document.getElementById("feedback-message").textContent = "Not quite — check the highlighted letters or tap Scaffold Hint!";
+                document.getElementById("feedback-message").className = "h-6 mt-2.5 text-sm font-extrabold text-rose-600 text-center";
+                const btns = document.getElementById("answer-slots-container").children;
+                attempt.split("").forEach((ch, idx) => {
+                    if (ch !== target[idx]) {
+                        btns[idx].classList.remove("tile-wrong");
+                        void btns[idx].offsetWidth;
+                        btns[idx].classList.add("tile-wrong");
+                    }
+                });
+                if (state.mistakes >= 2) revealScaffoldHint(true);
+            }
+        }
+
+        function renderChoiceOptions(item) {
+            const container = document.getElementById("interaction-choice-area");
+            container.innerHTML = "";
+            const shuffled = [...(item.choices || [item.answer])].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((choiceText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "btn-chunky w-full text-left p-4 rounded-2xl bg-white hover:bg-sky-50 border-3 border-slate-200 hover:border-sky-400 font-bold text-slate-800 text-sm sm:text-base shadow-sm flex items-center gap-3 transition";
+                btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 font-display font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span><span>${escapeHtml(choiceText)}</span>`;
+                btn.onclick = () => {
+                    if (state.isSolved) return;
+                    if (choiceText === item.answer) {
+                        btn.classList.add("bg-emerald-100", "border-emerald-500");
+                        completeCurrentTask();
+                    } else {
+                        state.mistakes++;
+                        playTone("wrong");
+                        btn.classList.add("bg-rose-100", "border-rose-400", "opacity-70");
+                        btn.disabled = true;
+                        document.getElementById("feedback-message").textContent = "Re-read the passage carefully and try another option.";
+                        document.getElementById("feedback-message").className = "h-6 mt-2.5 text-sm font-extrabold text-rose-600 text-center";
+                        revealScaffoldHint(true);
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function revealScaffoldHint(auto) {
+            if (typeof SRV !== "undefined" && SRV.formal) return; // formal task: no hints
+            const it = state.currentItem;
+            if (!it || state.isSolved || state.hintTier >= 3 || (auto && state.hintTier >= 2)) return;
+            state.hintTier++; state.hintUsed = true;
+            const ans = String(it.answer).toUpperCase().replace(/[^A-Z]/g, "");
+            let txt = "";
+            if (state.hintTier === 1) {
+                const syl = (String(it.answer).toLowerCase().match(/[aeiouy]+/g) || []).length || 1;
+                txt = it.type === "tiles"
+                    ? `Tier 1 \u2022 Strategy: ${ans.length} letters, about ${syl} syllable${syl > 1 ? "s" : ""}. ${it.hint || ""}`
+                    : `Tier 1 \u2022 Strategy: ${it.hint || "Re-read the passage and look for signal words."}`;
+            } else if (state.hintTier === 2) {
+                if (it.type === "choice") {
+                    let n = 0;
+                    document.querySelectorAll("#interaction-choice-area button").forEach(b => {
+                        if (n < 2 && !b.disabled && b.lastElementChild.textContent !== it.answer) {
+                            b.disabled = true; b.classList.add("opacity-30", "line-through"); n++;
+                        }
+                    });
+                    txt = "Tier 2 \u2022 Two wrong choices were removed. Pick from what is left.";
+                } else if (it.type === "dictation") {
+                    const w = it.answer.split(" ");
+                    txt = `Tier 2 \u2022 The sentence has ${w.length} words and begins: "${w.slice(0, 2).join(" ")} ..."`;
+                } else if (it.type === "proof") {
+                    const es = it.answer.split(";");
+                    txt = `Tier 2 \u2022 There are ${es.length} mistakes. One wrong word starts with "${es[0][0]}".`;
+                } else {
+                    clearCurrentAttempt();
+                    const t = state.poolTiles.find(x => !x.used && x.char === ans[0]);
+                    if (t) { t.used = true; state.placedSlots[0] = t.id; state.lockedFirst = true; renderSlotsAndPool(); }
+                    txt = `Tier 2 \u2022 The first letter (${ans[0]}) is locked in. Build the rest!`;
+                }
+            } else {
+                txt = `Tier 3 \u2022 The answer is: ${it.type === "proof" ? it.answer.replace(/;/g, ", ").replace(/>/g, " \u2192 ") : it.answer}`;
+            }
+            document.getElementById("scaffold-hint-text").textContent = txt;
+            document.getElementById("scaffold-hint-box").classList.remove("hidden");
+            document.querySelector("#btn-scaffold-hint span").textContent = state.hintTier >= 3 ? "Answer shown" : "Next Hint (" + state.hintTier + "/3)";
+        }
+
+        function completeCurrentTask() {
+            state.isSolved = true;
+            clearInterval(state.timerInterval);
+            playTone("win");
+
+            const elapsed = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+            const item = state.currentItem;
+            const meta = LEVELS_META.find(m => m.level === item.level) || LEVELS_META[0];
+
+            const itemAccuracy = Math.max(20, 100 - state.mistakes * 25 - (state.hintTier * 10));
+            const earned = Math.round((100 + item.level * 15) * (itemAccuracy / 100));
+
+            state.placementOk = state.mistakes === 0 && state.hintTier === 0;
+            const learner = state.placement ? { points: 0, levelStats: {} } : getActiveLearner();
+            learner.points = (learner.points || 0) + earned;
+            if (!learner.levelStats[item.level]) {
+                learner.levelStats[item.level] = {
+                    attempts: 0,
+                    accuracy: 0,
+                    avgSeconds: 0,
+                    hintsUsed: 0,
+                    errorTags: {},
+                    lastPracticed: ""
+                };
+            }
+            const st = learner.levelStats[item.level];
+            const prevTotalAcc = st.accuracy * st.attempts;
+            const prevTotalTime = st.avgSeconds * st.attempts;
+            st.attempts += 1;
+            st.accuracy = Math.round((prevTotalAcc + itemAccuracy) / st.attempts);
+            st.avgSeconds = Math.round((prevTotalTime + elapsed) / st.attempts);
+            if (state.hintUsed) st.hintsUsed += 1;
+            if (state.mistakes > 0) {
+                st.errorTags[meta.errorTag] = (st.errorTags[meta.errorTag] || 0) + state.mistakes;
+            }
+            st.lastPracticed = new Date().toISOString().slice(0, 10);
+            (st.history = st.history || []).push({ id: item.id, p: item.prompt.slice(0, 110), a: String(item.answer).slice(0, 60), m: state.mistakes, h: state.hintTier, s: elapsed, d: st.lastPracticed });
+            if (st.history.length > 40) st.history.shift();
+
+            saveLearners();
+            updateLearnerHeaderStats();
+            renderLevelMap();
+            if (SRV.token && !state.placement) reportProgress(item, itemAccuracy, elapsed, state.hintTier, state.mistakes, earned);
+
+            document.getElementById("success-heading").textContent = state.mistakes === 0 ? "First-Try Mastery!" : "Great Persistence!";
+            document.getElementById("success-explanation").textContent = `Answer: ${item.type === "proof" ? item.answer.replace(/;/g, ", ").replace(/>/g, " \u2192 ") : item.answer}${state.styleNote || ""}`;
+            document.getElementById("breakdown-points").textContent = `+${earned} pts`;
+            document.getElementById("breakdown-acc-label").textContent = `${itemAccuracy}% (${state.mistakes} retries)`;
+            document.getElementById("breakdown-hint-label").textContent = state.hintUsed ? "Used Scaffold Hint" : "Independent";
+            document.getElementById("word-success-overlay").classList.remove("hidden");
+        }
+
+        function advanceAfterSuccess() {
+            if (state.placement) { nextPlacement(state.placementOk); return; }
+            loadActivityItem(state.queueIndex + 1);
+        }
+
+        function renderHeatmapMatrix() {
+            const headerRow = document.getElementById("heatmap-level-headers");
+            headerRow.innerHTML = LEVELS_META.map(m =>
+                `<th class="py-2 px-1.5 text-center border-r border-slate-200 min-w-[54px]" title="${m.title}">L${m.level}</th>`
+            ).join("");
+
+            const tbody = document.getElementById("heatmap-table-body");
+            tbody.innerHTML = "";
+
+            getHeatmapLearners().forEach(learner => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-sky-50/60 cursor-pointer transition";
+                tr.onclick = () => showLearnerDiagnostics(learner.id);
+
+                let masteredCount = 0;
+                let cellsHtml = "";
+
+                for (let lvl = 1; lvl <= 12; lvl++) {
+                    const st = learner.levelStats[lvl];
+                    if (!st) {
+                        cellsHtml += `<td class="py-2.5 px-1 text-center bg-slate-50 text-slate-400 border-r border-slate-200">—</td>`;
+                    } else {
+                        if (st.accuracy >= 80) masteredCount++;
+                        let cellClass = "bg-rose-200 text-rose-950";
+                        if (st.accuracy >= 80) cellClass = "bg-emerald-400 text-emerald-950";
+                        else if (st.accuracy >= 50) cellClass = "bg-amber-200 text-amber-950";
+
+                        cellsHtml += `<td tabindex="0" onclick="event.stopPropagation();openCellModal('${learner.id}',${lvl})" onkeydown="if(event.key==='Enter')openCellModal('${learner.id}',${lvl})" class="cursor-pointer hover:brightness-95 py-2.5 px-1 text-center border-r border-slate-200 ${cellClass}" title="L${lvl}: ${st.accuracy}% acc | ${st.avgSeconds}s avg | ${st.attempts} tasks">${st.accuracy}%</td>`;
+                    }
+                }
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 border-r border-slate-200 bg-white">
+                        <div class="font-display font-bold text-slate-800 text-sm">${escapeHtml(learner.name)}</div>
+                        <div class="text-[11px] text-slate-500">${learner.grade} • ${learner.points || 0} pts</div>
+                    </td>
+                    ${cellsHtml}
+                    <td class="py-2.5 px-3 text-center font-display font-bold text-emerald-700 bg-emerald-50/50">${masteredCount} / 12</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const hl = getHeatmapLearners(); document.getElementById("hm-count").textContent = `${hl.length} of ${learners.length} learners`; if (hl.length) showLearnerDiagnostics(hl[0].id);
+        }
+
+        function showLearnerDiagnostics(learnerId) {
+            const learner = learners.find(l => l.id === learnerId);
+            if (!learner) return;
+
+            const rec = getRecommendedLevel(learner);
+            const recMeta = LEVELS_META.find(m => m.level === rec);
+            document.getElementById("diag-learner-title").textContent = `${learner.name} (${learner.grade}) — Reading Diagnostic`;
+            document.getElementById("diag-learner-rec").textContent = `Recommended Next: ${recMeta.title}`;
+
+            const allErrors = {};
+            let totalTime = 0, activeLevels = 0, totalHints = 0;
+            Object.values(learner.levelStats).forEach(st => {
+                activeLevels++;
+                totalTime += st.avgSeconds;
+                totalHints += st.hintsUsed || 0;
+                Object.entries(st.errorTags || {}).forEach(([tag, cnt]) => {
+                    allErrors[tag] = (allErrors[tag] || 0) + cnt;
+                });
+            });
+
+            const sortedErrors = Object.entries(allErrors).sort((a, b) => b[1] - a[1]);
+            const topGap = sortedErrors.length ? `${sortedErrors[0][0]} (${sortedErrors[0][1]} retries)` : "No significant error pattern detected";
+            const avgPace = activeLevels ? `${Math.round(totalTime / activeLevels)}s avg/task` : "Not yet assessed";
+
+            document.getElementById("diag-learner-details").innerHTML = `
+                <div class="bg-white p-3 rounded-xl border border-sky-200">
+                    <div class="text-[11px] uppercase text-slate-400 font-extrabold mb-1">Primary Support Area</div>
+                    <div class="text-slate-800 font-bold text-sm">${topGap}</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-sky-200">
+                    <div class="text-[11px] uppercase text-slate-400 font-extrabold mb-1">Reading Fluency & Scaffolding</div>
+                    <div class="text-slate-800 font-bold text-sm">${avgPace} • ${totalHints} hints used</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-sky-200 flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] uppercase text-slate-400 font-extrabold mb-1">Launch Guided Practice</div>
+                        <div class="text-slate-800 font-bold text-sm">Start at Level ${rec}</div>
+                    </div>
+                    <button onclick="state.activeLearnerId='${learner.id}'; populateLearnerSelect(); switchMode('play'); startLevel(${rec});"
+                        class="btn-chunky px-3 py-1.5 rounded-xl bg-emerald-500 text-white font-display font-bold text-xs">
+                        Launch
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleAddLearner(e) {
+            e.preventDefault();
+            const name = document.getElementById("new-learner-name").value.trim();
+            const grade = document.getElementById("new-learner-grade").value;
+            if (!name) return;
+            learners.push({ id: `L-${Date.now().toString().slice(-4)}`, name, grade, points: 0, levelStats: {} });
+            saveLearners();
+            populateLearnerSelect();
+            renderHeatmapMatrix();
+            document.getElementById("new-learner-name").value = "";
+            showToast(`Added ${name} (${grade}) to class roster.`, "success");
+        }
+
+        function seedSampleClassTelemetry() {
+            learners = [
+                {
+                    id: "L-1001", name: "Amahle Ndlovu", grade: "Grade 3", points: 920,
+                    levelStats: {
+                        1: { attempts: 4, accuracy: 95, avgSeconds: 8, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-28" },
+                        2: { attempts: 4, accuracy: 88, avgSeconds: 10, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-28" },
+                        3: { attempts: 3, accuracy: 72, avgSeconds: 16, hintsUsed: 1, errorTags: { "Blends/Digraphs": 2 }, lastPracticed: "2026-11-29" },
+                        4: { attempts: 2, accuracy: 45, avgSeconds: 24, hintsUsed: 2, errorTags: { "Sentence Cloze": 3 }, lastPracticed: "2026-11-29" }
+                    }
+                },
+                {
+                    id: "L-1002", name: "Liam van der Merwe", grade: "Grade 5", points: 1640,
+                    levelStats: {
+                        1: { attempts: 2, accuracy: 100, avgSeconds: 6, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-25" },
+                        2: { attempts: 2, accuracy: 100, avgSeconds: 6, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-25" },
+                        3: { attempts: 2, accuracy: 92, avgSeconds: 9, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-26" },
+                        4: { attempts: 3, accuracy: 88, avgSeconds: 11, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-26" },
+                        5: { attempts: 3, accuracy: 82, avgSeconds: 14, hintsUsed: 1, errorTags: {}, lastPracticed: "2026-11-27" },
+                        6: { attempts: 3, accuracy: 68, avgSeconds: 19, hintsUsed: 1, errorTags: { "Context Vocabulary": 2 }, lastPracticed: "2026-11-28" },
+                        7: { attempts: 2, accuracy: 85, avgSeconds: 17, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-29" },
+                        8: { attempts: 2, accuracy: 48, avgSeconds: 26, hintsUsed: 2, errorTags: { "Inference/Figurative": 3 }, lastPracticed: "2026-11-29" }
+                    }
+                },
+                {
+                    id: "L-1003", name: "Zinhle Khumalo", grade: "Grade 7", points: 2410,
+                    levelStats: {
+                        1: { attempts: 2, accuracy: 100, avgSeconds: 5, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-20" },
+                        2: { attempts: 2, accuracy: 100, avgSeconds: 5, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-20" },
+                        3: { attempts: 2, accuracy: 96, avgSeconds: 7, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-21" },
+                        4: { attempts: 2, accuracy: 95, avgSeconds: 8, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-21" },
+                        5: { attempts: 2, accuracy: 90, avgSeconds: 10, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-22" },
+                        6: { attempts: 2, accuracy: 92, avgSeconds: 11, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-23" },
+                        7: { attempts: 2, accuracy: 95, avgSeconds: 12, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-24" },
+                        8: { attempts: 3, accuracy: 86, avgSeconds: 15, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-25" },
+                        9: { attempts: 3, accuracy: 84, avgSeconds: 16, hintsUsed: 1, errorTags: {}, lastPracticed: "2026-11-26" },
+                        10: { attempts: 2, accuracy: 88, avgSeconds: 18, hintsUsed: 0, errorTags: {}, lastPracticed: "2026-11-27" },
+                        11: { attempts: 3, accuracy: 74, avgSeconds: 21, hintsUsed: 1, errorTags: { "Cause/Viewpoint": 2 }, lastPracticed: "2026-11-28" },
+                        12: { attempts: 2, accuracy: 65, avgSeconds: 25, hintsUsed: 1, errorTags: { "Critical Evaluation": 2 }, lastPracticed: "2026-11-29" }
+                    }
+                }
+            ];
+            state.activeLearnerId = learners[0].id;
+            saveLearners();
+            populateLearnerSelect();
+            renderHeatmapMatrix();
+            showToast("Loaded sample Grade 3, 5 & 7 progression heatmap data!", "success");
+        }
+
+        function exportTelemetryJson() {
+            const payload = { exportedAt: new Date().toISOString(), learners, activities };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `caps-reading-progression-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importTelemetryJson(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.learners)) {
+                        learners = data.learners;
+                        saveLearners();
+                        populateLearnerSelect();
+                        renderHeatmapMatrix();
+                        showToast("Imported class progression data!", "success");
+                    }
+                } catch (err) {
+                    showToast("Invalid JSON file.", "error");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function populateActivityLevelSelect() {
+            const sel = document.getElementById("add-act-level");
+            sel.innerHTML = LEVELS_META.map(m => `<option value="${m.level}">${m.title}</option>`).join("");
+        }
+
+        function toggleActivityFormFields() {
+            const type = document.getElementById("add-act-type").value;
+            document.getElementById("add-act-answer-label").textContent = type === "tiles" ? "Target Word" : "Correct Option";
+        }
+
+        function handleAddActivity(e) {
+            e.preventDefault();
+            const g = id => document.getElementById(id).value.trim();
+            const level = +g("add-act-level"), type = g("add-act-type"), rawAns = g("add-act-answer");
+            const wrong = g("add-act-distractors").split(/[;~]/).map(x => x.trim()).filter(Boolean);
+            const idx = +document.getElementById("add-act-edit-idx").value;
+            if (type === "choice" && wrong.length < 1) { showToast("Choice mode needs at least one wrong option (separate with ;).", "error"); return; }
+            const entry = { id: idx >= 0 ? activities[idx].id : `act-${Date.now()}`, level, type, prompt: g("add-act-prompt"),
+                answer: type === "tiles" ? rawAns.toUpperCase().replace(/[^A-Z]/g, "") : rawAns, hint: g("add-act-hint") };
+            if (g("add-act-passage")) entry.passage = g("add-act-passage");
+            if (type === "tiles") entry.distractors = 3; else if (type === "choice") entry.choices = [rawAns, ...wrong];
+            if (idx >= 0) activities[idx] = entry; else activities.push(entry);
+            saveActivities(); cancelEditActivity(); renderActivityBankTable();
+            showToast(idx >= 0 ? "Activity updated." : `Added activity to Level ${level}!`, "success");
+        }
+
+        function cancelEditActivity() {
+            document.getElementById("add-act-edit-idx").value = -1;
+            document.querySelector('form[onsubmit="handleAddActivity(event)"]').reset();
+            document.getElementById("btn-act-save").textContent = "Add";
+            toggleActivityFormFields();
+        }
+
+        function editActivity(i) {
+            const a = activities[i], set = (id, v) => document.getElementById(id).value = v || "";
+            set("add-act-level", a.level); set("add-act-type", a.type); toggleActivityFormFields();
+            set("add-act-prompt", a.prompt); set("add-act-answer", a.answer); set("add-act-passage", a.passage); set("add-act-hint", a.hint);
+            set("add-act-distractors", (a.choices || []).filter(c => c !== a.answer).join("; "));
+            set("add-act-edit-idx", i); document.getElementById("btn-act-save").textContent = "Save";
+            document.getElementById("add-act-prompt").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function deleteActivity(i) { activities.splice(i, 1); saveActivities(); renderActivityBankTable(); }
+
+        function splitLine(l) {
+            if (l.includes("|")) return l.split("|").map(x => x.trim());
+            const o = []; let c = "", q = false;
+            for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { o.push(c.trim()); c = ""; } else c += ch; }
+            o.push(c.trim()); return o;
+        }
+
+        function loadBulkFile(file) {
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = e => { document.getElementById("bulk-act-text").value = e.target.result; showToast(`Loaded ${e.target.result.split("\n").length} lines. Press Import Activities.`, "info"); };
+            r.readAsText(file);
+        }
+
+        function bulkImportActivities() {
+            let n = 0, skipped = 0;
+            document.getElementById("bulk-act-text").value.split("\n").map(l => l.trim()).filter(Boolean).forEach((ln, k) => {
+                const [lv, ty, prompt, ans, hint, passage, wr] = splitLine(ln);
+                const level = parseInt(lv, 10);
+                if (!(level >= 1 && level <= 12) || !prompt || !ans) return;
+                const isC = /^c/i.test(ty || "");
+                const e = { id: `imp-${Date.now()}-${k}`, level, type: isC ? "choice" : /^d/i.test(ty || "") ? "dictation" : /^p/i.test(ty || "") ? "proof" : "tiles", prompt, hint: hint || "Re-read carefully." };
+                if (passage) e.passage = passage;
+                if (isC) { e.answer = ans; e.choices = [ans, ...(wr || "").split(/[;~]/).map(x => x.trim()).filter(Boolean)]; if (e.choices.length < 2) return; }
+                else if (e.type === "tiles") { e.answer = ans.toUpperCase().replace(/[^A-Z]/g, ""); e.distractors = 3; if (!e.answer) return; } else { e.answer = ans; }
+                if (activities.some(a => a.level === e.level && a.prompt === e.prompt && (a.passage || "") === (e.passage || "") && String(a.answer) === String(e.answer))) { skipped++; return; }
+                activities.push(e); n++;
+            });
+            if (n) { saveActivities(); renderActivityBankTable(); document.getElementById("bulk-act-text").value = ""; }
+            showToast(n ? `Imported ${n} activities${skipped ? ` (${skipped} duplicates skipped)` : ""}.` : (skipped ? "All lines were already in the bank." : "No valid lines found. Check the column order."), n ? "success" : "error");
+        }
+
+        function renderActivityBankTable() {
+            const lfEl = document.getElementById("act-filter"), lf = lfEl ? lfEl.value : "ALL";
+            document.getElementById("activity-bank-tbody").innerHTML = activities.map((a, i) => ({ a, i })).filter(x => lf === "ALL" || x.a.level === +lf).slice(0, 400).map(({ a, i }) => `
+                <tr class="hover:bg-sky-50/50">
+                    <td class="py-2.5 px-3 font-display font-bold text-slate-800">L${a.level}</td>
+                    <td class="py-2.5 px-3 uppercase text-[11px] font-extrabold text-indigo-700">${a.type}</td>
+                    <td class="py-2.5 px-3 text-slate-700">${a.passage ? `<div class="text-[11px] text-slate-400 italic mb-0.5">"${escapeHtml(a.passage.slice(0, 75))}..."</div>` : ""}<div>${escapeHtml(a.prompt)}</div>${a.type === "choice" ? `<div class="text-[11px] text-rose-500">Wrong: ${escapeHtml((a.choices || []).filter(c => c !== a.answer).join(" ; "))}</div>` : ""}</td>
+                    <td class="py-2.5 px-3 font-bold text-emerald-700">${escapeHtml(a.answer)}</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                        <button onclick="editActivity(${i})" class="px-2 py-1 rounded bg-amber-100 text-amber-800 hover:bg-amber-200 mr-1" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteActivity(${i})" class="px-2 py-1 rounded bg-rose-100 text-rose-700 hover:bg-rose-200" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>`).join("");
+        }
+
+        function resetDefaultActivities() {
+            activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+            saveActivities();
+            renderActivityBankTable();
+            showToast("Restored default CAPS 12-level activity bank.", "success");
+        }
+
+        function setupBulkDropzoneListeners() {
+            const dz = document.getElementById("bulk-asset-dropzone");
+            ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("bg-amber-200"); }));
+            ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("bg-amber-200"); }));
+            dz.addEventListener("drop", e => { if (e.dataTransfer?.files) handleBulkAssetFiles(e.dataTransfer.files); });
+        }
+
+        function detectLetterFromFilename(filename) {
+            const base = filename.replace(/\.[^/.]+$/, "");
+            if (/^[a-zA-Z]$/.test(base)) return base.toUpperCase();
+            const tok = base.split(/[^a-zA-Z]+/).find(t => t.length === 1);
+            return tok ? tok.toUpperCase() : null;
+        }
+
+        function handleBulkAssetFiles(fileList) {
+            Array.from(fileList).forEach(file => {
+                const letter = detectLetterFromFilename(file.name);
+                if (!letter) return;
+                const reader = new FileReader();
+                reader.onload = e => {
+                    customAssets.letters[letter] = e.target.result;
+                    localStorage.setItem(STORAGE_KEYS.ASSETS, JSON.stringify(customAssets));
+                    renderAssetEditorGrid();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function clearAllCustomAssets() {
+            customAssets = { letters: {}, bg: null, slot: null };
+            localStorage.setItem(STORAGE_KEYS.ASSETS, JSON.stringify(customAssets));
+            renderAssetEditorGrid();
+        }
+
+        function renderAssetEditorGrid() {
+            const grid = document.getElementById("alphabet-asset-grid");
+            document.getElementById("asset-storage-badge").textContent = `${Object.keys(customAssets.letters).length} / 26 Mapped`;
+            grid.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(letter => {
+                const url = customAssets.letters[letter];
+                return `
+                    <div class="rounded-xl border-2 p-2 flex flex-col items-center ${url ? "bg-emerald-50 border-emerald-400" : "bg-slate-50 border-slate-200"}">
+                        <span class="text-xs font-extrabold mb-1">${letter}</span>
+                        ${url ? `<img src="${url}" class="w-9 h-9 object-contain">` : `<div class="w-9 h-9 rounded-lg letter-tile flex items-center justify-center font-display font-bold text-sm">${letter}</div>`}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function speakPassageAndPrompt() {
+            if (!("speechSynthesis" in window) || !state.currentItem) return;
+            window.speechSynthesis.cancel();
+            const text = `${state.currentItem.passage || ""} ${state.currentItem.prompt.replace(/_+/g, "blank")}`;
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = parseFloat(document.getElementById("speech-rate").value || "0.95");
+            window.speechSynthesis.speak(u);
+        }
+
+        function toggleSoundEffects() {
+            state.sfxEnabled = !state.sfxEnabled;
+            document.getElementById("icon-sfx").className = state.sfxEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark text-rose-500";
+        }
+
+        function playTone(type) {
+            if (!state.sfxEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.setValueAtTime(type === "win" ? 660 : type === "wrong" ? 190 : 520, now);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                osc.start(now);
+                osc.stop(now + 0.19);
+            } catch (e) {}
+        }
+
+        document.addEventListener("keydown", e => {
+            if (document.getElementById("view-play").classList.contains("hidden")) return;
+            if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+            if (state.isSolved && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); advanceAfterSuccess(); return; }
+            if (state.currentItem?.type !== "tiles") return;
+            if (e.key === "Backspace") { e.preventDefault(); removeLastLetter(); }
+            else if (e.key === "Enter") { e.preventDefault(); submitTileCheck(); }
+            else if (/^[a-zA-Z]$/.test(e.key)) {
+                const tile = state.poolTiles.find(t => !t.used && t.char === e.key.toUpperCase());
+                if (tile) placeTileIntoSlot(tile.id);
+            }
+        });
+
+        function showToast(msg, type = "info") {
+            const box = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            const bg = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-slate-800";
+            el.className = `px-4 py-2.5 rounded-2xl text-white font-bold text-xs sm:text-sm shadow-lg animate-pop ${bg}`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+    
+        // ===== Placement check, heatmap filters, cell inspection, CSV =====
+        function showBanner(t) {
+            const b = document.getElementById("placement-banner");
+            b.classList.toggle("hidden", !t);
+            if (t) document.getElementById("placement-text").textContent = t;
+        }
+
+        function startPlacement() { state.placement = { step: 0, res: [], lv: [] }; loadPlacementItem(); }
+
+        function loadPlacementItem() {
+            const p = state.placement, r = p.res;
+            const lvl = p.step === 0 ? 3 : p.step === 1 ? (r[0] ? 7 : 5) : (r[1] ? 11 : 9);
+            const pool = activities.filter(a => a.level === lvl);
+            const it = pool.length ? pool[Math.floor(Math.random() * pool.length)] : DEFAULT_ACTIVITIES.find(a => a.level === lvl);
+            p.lv[p.step] = lvl; state.selectedLevel = lvl; state.levelQueue = [it];
+            renderLevelMap(); loadActivityItem(0);
+            showBanner(`Placement Check ${p.step + 1}/3 \u2014 ${["Foundation", "Intermediate", "Senior"][p.step]} phase item`);
+        }
+
+        function nextPlacement(ok) {
+            const p = state.placement; if (!p) return;
+            p.res.push(!!ok); p.step++;
+            if (p.step < 3) { loadPlacementItem(); return; }
+            let best = 0; p.res.forEach((x, i) => { if (x) best = Math.max(best, p.lv[i]); });
+            const placed = Math.max(1, best - 1);
+            state.placement = null; showBanner("");
+            const L = getActiveLearner(); L.placedLevel = placed; saveLearners(); if (SRV.token) srvPost("/api/progress", { placed }); updateLearnerHeaderStats();
+            showToast(`Placement complete: ${L.name} starts at Level ${placed}.`, "success");
+            startLevel(placed);
+        }
+
+        function getHeatmapLearners() {
+            const g = document.getElementById("hm-grade"), so = document.getElementById("hm-sort");
+            const grade = g ? g.value : "ALL", sort = so ? so.value : "name";
+            const mastered = l => Object.values(l.levelStats).filter(x => x.accuracy >= 80).length;
+            const support = l => { const v = Object.values(l.levelStats); return v.length ? v.reduce((a, x) => a + x.accuracy, 0) / v.length : 101; };
+            const list = learners.filter(l => grade === "ALL" || l.grade === grade);
+            if (sort === "mastery") list.sort((a, b) => mastered(b) - mastered(a));
+            else if (sort === "support") list.sort((a, b) => support(a) - support(b));
+            else list.sort((a, b) => a.name.localeCompare(b.name));
+            return list;
+        }
+
+        const PHASE_BENCH = { P1: 15, P2: 25, P3: 40 }; // benchmark seconds per task by phase
+
+        function openCellModal(id, lvl) {
+            const L = learners.find(l => l.id === id), st = L && L.levelStats[lvl]; if (!st) return;
+            const meta = LEVELS_META[lvl - 1], bench = PHASE_BENCH[meta.phase], diff = st.avgSeconds - bench;
+            const hist = st.history || [], missed = hist.filter(h => h.m > 0);
+            const rel = st.attempts ? Math.round((st.hintsUsed || 0) / st.attempts * 100) : 0;
+            const box = (k, v) => `<div class="bg-slate-50 rounded-xl border border-slate-200 p-2.5"><div class="text-[11px] uppercase text-slate-400 font-extrabold">${k}</div><div class="font-bold text-slate-800 text-sm">${v}</div></div>`;
+            document.getElementById("cell-modal-title").textContent = `${L.name} \u2014 ${meta.title}`;
+            document.getElementById("cell-modal-body").innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                    ${box("Accuracy", st.accuracy + "%")}${box("Tasks", st.attempts)}
+                    ${box("Avg time vs benchmark", `${st.avgSeconds}s vs ${bench}s (${diff > 0 ? "+" : ""}${diff}s)`)}
+                    ${box("Hint reliance", rel + "%")}
+                </div>
+                <div class="text-xs font-bold text-slate-600 mb-3">Error tags: ${Object.entries(st.errorTags || {}).map(([k, v]) => `${escapeHtml(k)} (${v})`).join(", ") || "none"} \u2022 Last practised: ${st.lastPracticed || "\u2014"}</div>
+                <h4 class="font-display font-bold text-slate-700 mb-1">Missed prompts</h4>
+                ${missed.length ? `<ul class="text-xs font-semibold text-slate-700 list-disc pl-5 mb-3">${missed.map(h => `<li>${escapeHtml(h.p)} <span class="text-rose-600">(${h.m} retries, answer: ${escapeHtml(h.a)})</span></li>`).join("")}</ul>` : `<p class="text-xs text-slate-400 mb-3">${hist.length ? "No missed prompts recorded." : "No itemised history yet (sample or older data)."}</p>`}
+                <h4 class="font-display font-bold text-slate-700 mb-1">Attempt history (latest 10)</h4>
+                <table class="w-full text-[11px] font-semibold"><thead><tr class="text-slate-400 uppercase text-left"><th>Date</th><th>Prompt</th><th>Retries</th><th>Hint tier</th><th>Secs</th></tr></thead><tbody>
+                ${hist.slice(-10).reverse().map(h => `<tr class="border-t border-slate-100"><td>${h.d}</td><td>${escapeHtml(h.p.slice(0, 55))}</td><td>${h.m}</td><td>${h.h}</td><td>${h.s}</td></tr>`).join("")}</tbody></table>`;
+            document.getElementById("cell-modal").classList.remove("hidden");
+        }
+        function closeCellModal() { document.getElementById("cell-modal").classList.add("hidden"); }
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closeCellModal(); });
+
+        function exportTelemetryCsv() {
+            const q = v => `"${String(v).replace(/"/g, '""')}"`;
+            const rows = [["Learner", "Grade", "Points", ...LEVELS_META.map(m => `L${m.level} %`), "Levels Mastered (>=80%)", "Recommended Level", "Hint Reliance %"]];
+            getHeatmapLearners().forEach(l => {
+                let m = 0, h = 0, a = 0;
+                const cells = LEVELS_META.map(x => { const st = l.levelStats[x.level]; if (!st) return ""; if (st.accuracy >= 80) m++; h += st.hintsUsed || 0; a += st.attempts; return st.accuracy; });
+                rows.push([l.name, l.grade, l.points || 0, ...cells, m, getRecommendedLevel(l), a ? Math.round(h / a * 100) : ""]);
+            });
+            const blob = new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+            const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+            a.download = `caps-reading-sba-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+        }
+    
+        // ===== Sample content for the four new activity types =====
+        const SCAN_TXT = [
+            "MINIBUS TIMETABLE: Durban to Umhlanga\nDeparts Durban: 06:30, 07:15, 08:00, 12:45\nFare: R18 (learners R12)\nNo service on Sundays",
+            "LIBRARY RULES\nBorrow up to 3 books for 14 days.\nLate books cost R1 per day.\nSilence in the reading corner.",
+            "SCHOOL NOTICE\nSports Day: Friday 14 March\nWear your house colours.\nBring a water bottle and a hat.\nParents may watch from the top field only.\nGates open at 07:30.",
+            "TUCKSHOP PRICES\nPolony roll R9\nCheese toastie R14\nApple R5\nJuice R8\nCombo (roll + juice) R15",
+            "WEATHER: Thursday, Cape Town\nMorning: Cloudy, 14\u00B0C\nAfternoon: Sunny, 22\u00B0C\nEvening: Windy, 17\u00B0C\nUV Index: High"
+        ];
+        const EXTRA_ACTIVITIES = [
+            // Dictation (listen, then type the full sentence)
+            { id: "x1", level: 2, type: "dictation", prompt: "Listen carefully, then type the whole sentence.", answer: "They went into the big house.", hint: "Sight words to watch: they, went, into." },
+            { id: "x2", level: 3, type: "dictation", prompt: "Listen carefully, then type the whole sentence.", answer: "She wished for a fresh peach.", hint: "'sh' is in wished and fresh; 'ea' is in peach." },
+            { id: "x3", level: 4, type: "dictation", prompt: "Listen carefully, then type the whole sentence.", answer: "Thabo kicked the ball over the fence.", hint: "Listen for the -ed ending in kicked." },
+            { id: "x4", level: 6, type: "dictation", prompt: "Listen carefully, then type the whole sentence.", answer: "The exhausted hikers rested beside the stream.", hint: "Exhausted starts with 'ex' and has 'au' in the middle." },
+            { id: "x5", level: 9, type: "dictation", prompt: "Listen carefully, then type the whole sentence.", answer: "The biologist examined the specimen carefully.", hint: "Bio + logist; careful + ly." },
+            { id: "x6", level: 11, type: "dictation", prompt: "Listen carefully, then type the whole sentence.", answer: "Consequently, the match was postponed.", hint: "A signal word at the start, followed by a comma." },
+            // Proofreading (tap a wrong word, type the fix). answer = wrong>right;wrong>right
+            { id: "x7", level: 3, type: "proof", prompt: "Find and fix the spelling mistakes in this paragraph.", passage: "The sun was brite and we went to the beech. We could not find our shels.", answer: "brite>bright;beech>beach;shels>shells", hint: "Look at words that sound right but look odd. Try the 'igh' and 'ea' patterns." },
+            { id: "x8", level: 4, type: "proof", prompt: "Find and fix the spelling mistakes in this paragraph.", passage: "Sipho put on his shoos and ran to the taxi rank. The taxi was allready full.", answer: "shoos>shoes;allready>already", hint: "Check the plural of shoe, and how many l's are in already." },
+            { id: "x9", level: 5, type: "proof", prompt: "Find and fix the spelling mistakes in this paragraph.", passage: "Thandi was carful when she crossed the road. It was unsafe to run, so she waited paitently.", answer: "carful>careful;paitently>patiently", hint: "Root word + suffix: care + ful, patient + ly." },
+            { id: "x10", level: 6, type: "proof", prompt: "Find and fix the spelling mistakes in this paragraph.", passage: "The librery was quiet and calm. Their was a whole shelf of books about wildlife.", answer: "librery>library;Their>There", hint: "One word is a homophone (sounds the same, spelled differently)." },
+            { id: "x11", level: 8, type: "proof", prompt: "Find and fix the mistakes in this paragraph.", passage: "Gogo said its raining cats and dogs, so we stayed inside. We drank lemonaid and ate sandwiches while we waited.", answer: "its>it's;lemonaid>lemonade", hint: "'it is' needs an apostrophe; lemon + ade." },
+            { id: "x12", level: 10, type: "proof", prompt: "Find and fix the spelling mistakes in this paragraph.", passage: "Wetlands are important becuase they absorb flood water. They also provide a habitat for many speices of birds and frogs.", answer: "becuase>because;speices>species", hint: "Two long words have swapped letters. Say them slowly." },
+            // Skim & scan (find the detail in a real-world text)
+            { id: "x13", level: 5, type: "choice", tag: "scan", passage: SCAN_TXT[0], prompt: "Scan the timetable. What time is the LAST minibus from Durban?", answer: "12:45", choices: ["12:45", "08:00", "06:30"], hint: "Look at the times on the 'Departs' line and find the largest." },
+            { id: "x14", level: 5, type: "choice", tag: "scan", passage: SCAN_TXT[1], prompt: "Scan the rules. What is the fine for a book that is 5 days late?", answer: "R5", choices: ["R5", "R14", "R3"], hint: "R1 per day x 5 days." },
+            { id: "x15", level: 6, type: "choice", tag: "scan", passage: SCAN_TXT[2], prompt: "Scan the notice. Where may parents watch Sports Day?", answer: "From the top field only", choices: ["From the top field only", "Anywhere on the grounds", "From the school hall"], hint: "Look for the line that mentions parents." },
+            { id: "x16", level: 7, type: "choice", tag: "scan", passage: SCAN_TXT[3], prompt: "How much do a cheese toastie and an apple cost together?", answer: "R19", choices: ["R19", "R14", "R23"], hint: "Find both prices and add them: R14 + R5." },
+            { id: "x17", level: 8, type: "choice", tag: "scan", passage: SCAN_TXT[4], prompt: "Which would be MOST useful to bring at midday on Thursday?", answer: "Sunscreen and a hat", choices: ["Sunscreen and a hat", "A warm jersey", "An umbrella"], hint: "Check the afternoon weather and the UV Index." }
+        ];
+        DEFAULT_ACTIVITIES.push(...EXTRA_ACTIVITIES);
+
+        function mergeNewDefaults() {
+            if (localStorage.getItem("caps_rq_ext_v2")) return;
+            const have = new Set(activities.map(a => a.id));
+            DEFAULT_ACTIVITIES.forEach(d => { if (!have.has(d.id)) activities.push(JSON.parse(JSON.stringify(d))); });
+            saveActivities(); localStorage.setItem("caps_rq_ext_v2", "1");
+        }
+
+        // ===== Dictation + proofreading =====
+        function setupTextArea(item) {
+            const area = document.getElementById("interaction-text-area");
+            const isD = item.type === "dictation", isP = item.type === "proof";
+            state.styleNote = "";
+            area.classList.toggle("hidden", !(isD || isP));
+            document.getElementById("dict-block").classList.toggle("hidden", !isD);
+            document.getElementById("proof-block").classList.toggle("hidden", !isP);
+            if (isD) {
+                const inp = document.getElementById("dict-input"); inp.value = ""; inp.disabled = false;
+                document.getElementById("dict-diff").innerHTML = "";
+                setTimeout(() => { speakDictation(false); inp.focus(); }, 450);
+            }
+            if (isP) {
+                document.getElementById("reading-passage-box").classList.add("hidden");
+                const errs = {};
+                item.answer.split(";").forEach(p => { const [w, r] = p.split(">"); errs[w.toLowerCase()] = r; });
+                state.proof = { errs, toks: [] };
+                const box = document.getElementById("proof-words"); box.innerHTML = "";
+                item.passage.split(" ").forEach((tok, i) => {
+                    const m = tok.match(/^([^A-Za-z']*)([A-Za-z']+)([^A-Za-z']*)$/) || [tok, "", tok, ""];
+                    state.proof.toks.push({ core: m[2] });
+                    const wrap = document.createElement("span"); wrap.className = "mr-1.5 whitespace-nowrap";
+                    wrap.append(m[1]);
+                    const b = document.createElement("button"); b.type = "button"; b.textContent = m[2];
+                    b.className = "px-1 rounded-lg hover:bg-amber-100 underline decoration-dotted decoration-slate-300";
+                    b.onclick = () => {
+                        if (state.isSolved) return;
+                        const inp = document.createElement("input"); inp.type = "text"; inp.value = m[2]; inp.dataset.i = i;
+                        inp.size = Math.max(4, m[2].length + 1); inp.spellcheck = false; inp.autocomplete = "off";
+                        inp.className = "px-1 rounded-lg border-2 border-sky-400 font-bold text-slate-800 focus:outline-none";
+                        b.replaceWith(inp); inp.focus(); inp.select();
+                    };
+                    wrap.append(b); wrap.append(m[3]);
+                    box.appendChild(wrap);
+                });
+            }
+        }
+
+        function speakDictation(slow) {
+            if (!("speechSynthesis" in window) || !state.currentItem || state.currentItem.type !== "dictation") return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(state.currentItem.answer);
+            u.rate = Math.max(0.4, parseFloat(document.getElementById("speech-rate").value || "0.95") * (slow ? 0.6 : 1));
+            window.speechSynthesis.speak(u);
+        }
+
+        function submitDictation() {
+            if (state.isSolved) return;
+            const it = state.currentItem, val = document.getElementById("dict-input").value.trim();
+            if (!val) return;
+            const norm = t => t.toLowerCase().replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
+            const a = norm(val), b = norm(it.answer);
+            const bad = a.map((w, i) => w !== b[i]);
+            const wrong = bad.filter(Boolean).length + Math.max(0, b.length - a.length);
+            if (!wrong) {
+                state.styleNote = val === it.answer ? "" : " (Also check capital letters and full stops!)";
+                document.getElementById("dict-input").disabled = true;
+                completeCurrentTask();
+            } else {
+                state.mistakes++; playTone("wrong");
+                document.getElementById("dict-diff").innerHTML = a.map((w, i) => `<span class="px-2 py-0.5 rounded-lg ${bad[i] ? "bg-rose-200 text-rose-900" : "bg-emerald-100 text-emerald-900"}">${escapeHtml(w)}</span>`).join("")
+                    + (a.length < b.length ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900">${b.length - a.length} word(s) missing</span>` : "");
+                const f = document.getElementById("feedback-message");
+                f.textContent = "Red words need another look. Listen again!";
+                f.className = "h-6 mt-2.5 text-sm font-extrabold text-rose-600 text-center";
+                if (state.mistakes >= 2) revealScaffoldHint(true);
+            }
+        }
+
+        function submitProof() {
+            if (state.isSolved) return;
+            const p = state.proof; let wrong = 0, fixed = 0;
+            p.toks.forEach((t, i) => {
+                const inp = document.querySelector(`#proof-words input[data-i="${i}"]`);
+                const fix = p.errs[t.core.toLowerCase()];
+                let ok = true;
+                if (fix) { if (inp && inp.value.trim().toLowerCase() === fix.toLowerCase()) fixed++; else { wrong++; ok = false; } }
+                else if (inp && inp.value.trim() !== t.core) { wrong++; ok = false; }
+                if (inp) { inp.classList.toggle("border-emerald-500", ok); inp.classList.toggle("border-rose-500", !ok); }
+            });
+            if (!wrong) { completeCurrentTask(); return; }
+            state.mistakes++; playTone("wrong");
+            const f = document.getElementById("feedback-message");
+            f.textContent = `${fixed} of ${Object.keys(p.errs).length} mistakes fixed. Red boxes or missed words need work.`;
+            f.className = "h-6 mt-2.5 text-sm font-extrabold text-rose-600 text-center";
+            if (state.mistakes >= 2) revealScaffoldHint(true);
+        }
+
+        // ===== Teacher-led oral reading fluency =====
+        const FLUENCY_PASSAGES = [
+            { id: "fp1", title: "Gr 2-3 (L3): At the Shop", target: 50, text: "Thabo and his gran walked to the shop. It was a hot day, so they stopped under a big tree. A little bird sang in the branches. Thabo gave the bird a crumb. 'Eat up,' he said. Then they went on to the shop to buy bread and milk." },
+            { id: "fp2", title: "Gr 4-5 (L6): Flamingos", target: 90, text: "Every winter, thousands of flamingos gather at Kamfers Dam near Kimberley. From a distance, the water looks pink, as if someone has painted the dam. The birds sift tiny shrimps and algae from the mud with their curved beaks. Scientists count the flamingos each year to check that the colony is healthy. When the dam level drops during a drought, the birds may leave to find a safer place to nest." },
+            { id: "fp3", title: "Gr 6-7 (L10): Load Shedding", target: 120, text: "Load shedding has changed the way many South African families live. When the power goes off, learners study by candlelight or under a gas lamp, and parents plan their cooking around the schedule. Small businesses suffer too, because fridges stop working and food spoils. However, some communities have found creative solutions. Neighbours share generators, schools install solar panels, and entrepreneurs sell rechargeable lights. These examples show that people can adapt quickly when they work together." }
+        ]; // targets are indicative words-correct-per-minute; replace with your school's benchmarks
+        let FL = { running: false, awaitLast: false, errs: new Set(), start: 0, stopAt: 0, last: -1, timer: null };
+
+        function renderFluencyView() {
+            clearInterval(FL.timer);
+            FL = { running: false, awaitLast: false, errs: new Set(), start: 0, stopAt: 0, last: -1, timer: null };
+            const sel = document.getElementById("fl-pass");
+            if (!sel.options.length) sel.innerHTML = FLUENCY_PASSAGES.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
+            const P = FLUENCY_PASSAGES[+sel.value];
+            document.getElementById("fl-learner").textContent = `${getActiveLearner().name} (${getActiveLearner().grade})`;
+            document.getElementById("fl-passage").innerHTML = P.text.split(" ").map((w, i) => `<button type="button" id="flw-${i}" onclick="flTap(${i})" class="px-1 rounded-lg hover:bg-purple-100">${escapeHtml(w)}</button>`).join(" ");
+            document.getElementById("fl-timer").textContent = "0.0s";
+            document.getElementById("fl-status").textContent = "Ready: press Start when the learner begins reading.";
+            document.getElementById("fl-result").classList.add("hidden");
+            renderFlHistory();
+        }
+
+        function flStart() {
+            if (FL.running) return;
+            FL.errs = new Set(); FL.last = -1; FL.awaitLast = false; FL.running = true; FL.start = Date.now();
+            document.querySelectorAll("#fl-passage button").forEach(b => b.className = "px-1 rounded-lg hover:bg-purple-100");
+            document.getElementById("fl-result").classList.add("hidden");
+            document.getElementById("fl-status").textContent = "Reading... tap any misread word.";
+            FL.timer = setInterval(() => { document.getElementById("fl-timer").textContent = ((Date.now() - FL.start) / 1000).toFixed(1) + "s"; }, 100);
+        }
+
+        function flStop() {
+            if (!FL.running) return;
+            FL.running = false; FL.stopAt = Date.now(); clearInterval(FL.timer); FL.awaitLast = true;
+            document.getElementById("fl-timer").textContent = ((FL.stopAt - FL.start) / 1000).toFixed(1) + "s";
+            document.getElementById("fl-status").textContent = "Now tap the LAST word the learner read.";
+        }
+
+        function flTap(i) {
+            const b = document.getElementById("flw-" + i);
+            if (FL.running) {
+                if (FL.errs.has(i)) { FL.errs.delete(i); b.classList.remove("bg-rose-300", "line-through"); }
+                else { FL.errs.add(i); b.classList.add("bg-rose-300", "line-through"); }
+            } else if (FL.awaitLast) {
+                FL.awaitLast = false; FL.last = i; flFinish();
+            }
+        }
+
+        function flFinish() {
+            const P = FLUENCY_PASSAGES[+document.getElementById("fl-pass").value];
+            const secs = Math.max(1, (FL.stopAt - FL.start) / 1000);
+            const att = FL.last + 1, errs = [...FL.errs].filter(i => i <= FL.last);
+            const correct = att - errs.length, wcpm = Math.round(correct / (secs / 60)), acc = Math.round(correct / att * 100);
+            const ratio = wcpm / P.target, band = ratio >= 1 ? "Meets target" : ratio >= 0.75 ? "Approaching target" : "Needs support";
+            document.querySelectorAll("#fl-passage button").forEach((b, i) => { if (i > FL.last) b.classList.add("opacity-30"); });
+            const L = getActiveLearner();
+            (L.fluency = L.fluency || []).push({ d: new Date().toISOString().slice(0, 10), pid: P.id, t: P.title, wcpm, acc, secs: Math.round(secs), err: errs.length, att, band });
+            saveLearners();
+            const r = document.getElementById("fl-result");
+            r.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-display">
+                <div><div class="text-[11px] uppercase text-slate-500 font-extrabold">Words correct / min</div><div class="text-3xl font-bold text-emerald-700">${wcpm}</div></div>
+                <div><div class="text-[11px] uppercase text-slate-500 font-extrabold">Accuracy</div><div class="text-3xl font-bold text-sky-700">${acc}%</div></div>
+                <div><div class="text-[11px] uppercase text-slate-500 font-extrabold">Miscues</div><div class="text-3xl font-bold text-rose-600">${errs.length}</div></div>
+                <div><div class="text-[11px] uppercase text-slate-500 font-extrabold">Indicative target ${P.target}</div><div class="text-lg font-bold text-amber-700 pt-1.5">${band}</div></div></div>
+                <p class="text-xs font-semibold text-slate-600 mt-2">Miscues: ${errs.map(i => escapeHtml(document.getElementById("flw-" + i).textContent)).join(", ") || "none"}</p>`;
+            r.classList.remove("hidden");
+            document.getElementById("fl-status").textContent = "Saved to learner record.";
+            renderFlHistory();
+        }
+
+        function renderFlHistory() {
+            const h = (getActiveLearner().fluency || []).slice(-6).reverse();
+            document.getElementById("fl-history").innerHTML = h.length
+                ? `<table class="w-full text-left"><thead class="text-slate-400 uppercase"><tr><th>Date</th><th>Passage</th><th>WCPM</th><th>Acc</th><th>Miscues</th><th>Band</th></tr></thead><tbody>${h.map(x => `<tr class="border-t border-slate-100"><td>${x.d}</td><td>${escapeHtml(x.t)}</td><td>${x.wcpm}</td><td>${x.acc}%</td><td>${x.err}</td><td>${x.band}</td></tr>`).join("")}</tbody></table>`
+                : "No fluency records yet for this learner.";
+        }
+    
+        // ===== Classroom server sign-in (only active when served by server.py) =====
+        const SRV = { token: null, formal: false, classes: [], on: false };
+        // In classroom-server mode learners never see the teacher-only screens, even if switchMode is called.
+        const _switchMode = switchMode;
+        switchMode = function (m) {
+            if (SRV.on) { m = "play"; ["heatmap", "fluency", "teacher", "assets"].forEach(x => { const b = document.getElementById("nav-" + x), v = document.getElementById("view-" + x); if (b) b.classList.add("hidden"); if (v) v.classList.add("hidden"); }); }
+            _switchMode(m);
+            if (SRV.on) ["heatmap", "fluency", "teacher", "assets"].forEach(x => { const b = document.getElementById("nav-" + x); if (b) b.classList.add("hidden"); });
+        };
+        let SL = { step: "grade", opts: [], grade: null, cls: null, names: [], who: null, pin: "", msg: "" };
+        const srvHead = () => ({ "Content-Type": "application/json", ...(SRV.token ? { Authorization: "Bearer " + SRV.token } : {}) });
+        async function srvPost(p, b) {
+            try { const r = await fetch(p, { method: "POST", headers: srvHead(), body: JSON.stringify(b) }); return { ok: r.ok, j: await r.json() }; }
+            catch (e) { showToast("Cannot reach the teacher's computer. Progress was not saved.", "error"); return { ok: false, j: {} }; }
+        }
+        function reportProgress(it, acc, sec, hints, mist, earned) { srvPost("/api/progress", { track: "EN-HL", level: it.level, acc, sec, hints, mistakes: mist, earned, p: it.prompt }); }
+        function srvBox(html) {
+            let o = document.getElementById("srv-login");
+            if (!o) { o = document.createElement("div"); o.id = "srv-login"; o.className = "fixed inset-0 z-50 bg-sky-500/95 flex items-center justify-center p-4 overflow-y-auto"; document.body.appendChild(o); }
+            o.innerHTML = `<div class="bg-white rounded-[2rem] border-4 border-amber-300 shadow-2xl p-6 w-full max-w-lg text-center font-display">${html}</div>`;
+        }
+        const BIG = "px-4 py-3 rounded-2xl font-display font-bold text-xl border-2 border-sky-300 bg-sky-50 hover:bg-sky-100 ";
+        function srvRender() {
+            const back = SL.step === "grade" ? "" : `<button onclick="srvBack()" class="block text-sm font-bold text-slate-500 mb-2">&larr; Back</button>`;
+            const grid = (kind, arr, label, cols) => `${back}<div class="grid ${cols} gap-3">${arr.map((x, i) => `<button class="${BIG}" onclick="srvPick('${kind}',${i})">${escapeHtml(label(x))}</button>`).join("") || "<p class='col-span-3 text-slate-500 font-bold'>Nobody here yet. Ask your teacher.</p>"}</div>`;
+            if (SL.step === "grade") { SL.opts = [...new Set(SRV.classes.map(c => c.grade))].sort(); srvBox(`<h2 class="text-3xl font-bold mb-4">Which grade are you in?</h2>` + grid("grade", SL.opts, x => x, "grid-cols-2")); }
+            else if (SL.step === "class") { SL.opts = SRV.classes.filter(c => c.grade === SL.grade).map(c => c.id); srvBox(`<h2 class="text-3xl font-bold mb-4">Which class?</h2>` + grid("class", SL.opts, x => x, "grid-cols-3")); }
+            else if (SL.step === "name") { SL.opts = SL.names; srvBox(`<h2 class="text-3xl font-bold mb-4">Tap your name</h2>` + grid("name", SL.opts, x => x.name, "grid-cols-2")); }
+            else {
+                const dots = [0, 1, 2, 3].map(i => `<span class="w-5 h-5 rounded-full border-4 border-sky-400 ${i < SL.pin.length ? "bg-sky-500" : "bg-white"}"></span>`).join("");
+                const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "<"].map(k => k === "" ? "<span></span>" : `<button class="${BIG}" onclick="srvKey('${k}')">${k === "<" ? "&larr;" : k}</button>`).join("");
+                srvBox(`${back}<h2 class="text-3xl font-bold mb-1">Hi ${escapeHtml(SL.who.name.split(" ")[0])}!</h2><p class="font-bold text-slate-500 mb-3">Enter your PIN</p><div class="flex justify-center gap-3 mb-2">${dots}</div><p class="h-6 text-rose-600 font-bold mb-2">${escapeHtml(SL.msg)}</p><div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">${keys}</div>`);
+            }
+        }
+        async function srvPick(kind, i) {
+            if (kind === "grade") { SL.grade = SL.opts[i]; SL.step = "class"; }
+            else if (kind === "class") { SL.cls = SL.opts[i]; try { SL.names = await (await fetch("/api/roster?cls=" + encodeURIComponent(SL.cls))).json(); } catch (e) { SL.names = []; } SL.step = "name"; }
+            else { SL.who = SL.opts[i]; SL.pin = ""; SL.msg = ""; SL.step = "pin"; }
+            srvRender();
+        }
+        function srvBack() { SL.step = { pin: "name", name: "class", class: "grade" }[SL.step] || "grade"; SL.pin = ""; SL.msg = ""; srvRender(); }
+        function srvKey(k) {
+            if (k === "<") SL.pin = SL.pin.slice(0, -1); else if (SL.pin.length < 4) SL.pin += k;
+            SL.msg = ""; srvRender(); if (SL.pin.length === 4) srvLogin();
+        }
+        async function srvLogin() {
+            const { ok, j } = await srvPost("/api/login", { id: SL.who.id, pin: SL.pin });
+            if (!ok) { SL.pin = ""; SL.msg = j.error || "Try again"; srvRender(); return; }
+            SRV.token = j.token; document.getElementById("srv-login").remove(); applyProfile(j.me);
+        }
+        function applyProfile(me) {
+            const st = (me.stats || {})["EN-HL"] || {}, ls = {};
+            for (const l in st) ls[l] = { attempts: st[l].n, accuracy: Math.round(st[l].acc), avgSeconds: Math.round(st[l].sec), hintsUsed: st[l].hints || 0, errorTags: {}, lastPracticed: "" };
+            learners = [{ id: me.id, name: me.name, grade: me.grade, points: me.points || 0, levelStats: ls, placedLevel: me.pl || undefined }];
+            state.activeLearnerId = me.id; populateLearnerSelect();
+            const sel = document.getElementById("active-learner-select"); sel.disabled = true;
+            if (!document.getElementById("btn-signout")) {
+                const b = document.createElement("button"); b.id = "btn-signout"; b.textContent = "Sign out";
+                b.className = "px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 border-2 border-rose-300 text-xs font-extrabold"; b.onclick = () => location.reload();
+                sel.parentElement.after(b);
+            }
+            renderLevelMap(); switchMode("play");
+            const a = (me.assign || [])[0];
+            if (me.plc && !me.pl) { showToast("Your teacher asked you to do the placement check first.", "info"); startPlacement(); }
+            else if (a) { SRV.formal = !!a.formal; SESSION_ITEMS = a.n || 10; showToast(`Your teacher assigned Level ${a.level}${a.formal ? " (no hints)" : ""}.`, "info"); startLevel(a.level); }
+            else startLevel(getRecommendedLevel(learners[0]));
+            SRV.assess = me.assess || []; if (SRV.assess.length) asPrompt();
+        }
+        let idleT; ["click", "keydown", "touchstart"].forEach(e => document.addEventListener(e, () => { clearTimeout(idleT); if (SRV.token) idleT = setTimeout(() => location.reload(), 10 * 60 * 1000); }));
+        document.addEventListener("keydown", e => { if (document.getElementById("srv-login") && SL.step === "pin") { if (/^\d$/.test(e.key)) srvKey(e.key); else if (e.key === "Backspace") srvKey("<"); } });
+        window.addEventListener("DOMContentLoaded", async () => {
+            if (!location.protocol.startsWith("http")) return;
+            try { const r = await fetch("/api/classes"); if (!r.ok) return; SRV.classes = await r.json(); } catch (e) { return; }
+            ["heatmap", "fluency", "teacher", "assets"].forEach(m => { const b = document.getElementById("nav-" + m); if (b) b.classList.add("hidden"); });
+            SRV.on = true; SL.step = "grade"; srvRender();
+        });
+    
+        // ===== Teacher assessment runner (marked on the server; no hints, no feedback) =====
+        let AS = null;
+        function asBox(html) {
+            let o = document.getElementById("as-box");
+            if (!o) { o = document.createElement("div"); o.id = "as-box"; o.className = "fixed inset-0 z-50 bg-sky-500/95 flex items-center justify-center p-4 overflow-y-auto"; document.body.appendChild(o); }
+            o.innerHTML = `<div class="bg-white rounded-[2rem] border-4 border-amber-300 shadow-2xl p-6 w-full max-w-2xl font-display">${html}</div>`;
+        }
+        function addAsBtn() {
+            if (document.getElementById("btn-assess") || !document.getElementById("btn-signout")) return;
+            const b = document.createElement("button"); b.id = "btn-assess"; b.textContent = "Assessment";
+            b.className = "px-3 py-1.5 rounded-xl bg-amber-200 text-amber-900 border-2 border-amber-400 text-xs font-extrabold animate-pulse"; b.onclick = asPrompt;
+            document.getElementById("btn-signout").after(b);
+        }
+        function asPrompt() {
+            const a = (SRV.assess || [])[0]; if (!a) return;
+            asBox(`<h2 class="text-2xl font-bold mb-2">Teacher assessment</h2><p class="font-bold mb-4">${escapeHtml(a.title)}: ${a.n} questions${a.limit ? ", " + a.limit + " minutes" : ""}. No hints. You can only do it once.</p><div class="flex gap-3 justify-center"><button class="${BIG}" onclick="asStart('${a.id}')">Start now</button><button class="${BIG}" onclick="document.getElementById('as-box').remove()">Later</button></div>`);
+            addAsBtn();
+        }
+        async function asStart(id) {
+            const { ok, j } = await srvPost("/api/assess/start", { id });
+            if (!ok) { showToast(j.error || "Cannot start", "error"); document.getElementById("as-box")?.remove(); return; }
+            AS = { id, items: j.items, i: 0, ans: {}, end: j.limit ? Date.now() + j.remaining * 1000 : 0 };
+            asRender(); AS.t = setInterval(asTick, 1000);
+        }
+        function asTick() {
+            if (!AS || !AS.end) return; const left = Math.max(0, Math.round((AS.end - Date.now()) / 1000));
+            const e = document.getElementById("as-timer"); if (e) e.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+            if (left <= 0) asSubmit();
+        }
+        function asRender() {
+            const it = AS.items[AS.i], n = AS.items.length, v = AS.ans[it.id] ?? "";
+            let h = `<p class="text-sm font-bold text-slate-500 mb-1">Question ${AS.i + 1} of ${n} <span id="as-timer" class="float-right"></span></p>`;
+            if (it.passage && it.type !== "proof") h += `<div class="bg-sky-50 rounded-2xl border-2 border-sky-200 p-3 mb-3 font-semibold whitespace-pre-line">${escapeHtml(it.passage)}</div>`;
+            h += `<p class="font-bold text-xl mb-3">${escapeHtml(it.prompt)}</p>`;
+            if (it.type === "choice") h += it.choices.map((c, k) => `<button onclick="asSet(${k})" class="block w-full text-left p-3 mb-2 rounded-2xl border-2 font-bold ${c === v ? "bg-emerald-100 border-emerald-500" : "bg-white border-slate-200"}">${escapeHtml(c)}</button>`).join("");
+            else if (it.type === "proof") h += `<p class="text-xs font-bold text-slate-500 mb-1">Edit the text to fix the mistakes.</p><textarea rows="4" oninput="AS.ans['${it.id}']=this.value" class="w-full border-4 border-sky-300 rounded-2xl p-3 text-lg font-semibold">${escapeHtml(v || it.passage)}</textarea>`;
+            else {
+                if (it.type === "dictation") h += `<div class="mb-2 flex gap-2"><button class="${BIG}" onclick="asSay(false)">Hear sentence</button><button class="${BIG}" onclick="asSay(true)">Slowly</button></div>`;
+                h += `<input type="text" autocomplete="off" spellcheck="false" value="${escapeHtml(v)}" oninput="AS.ans['${it.id}']=this.value" class="w-full border-4 border-sky-300 rounded-2xl p-3 text-lg font-bold">`;
+            }
+            h += `<div class="flex justify-between mt-4">${AS.i ? `<button class="${BIG}" onclick="AS.i--;asRender()">Back</button>` : "<span></span>"}${AS.i < n - 1 ? `<button class="${BIG}" onclick="AS.i++;asRender()">Next</button>` : `<button class="${BIG} !bg-emerald-100" onclick="asFinish()">Submit</button>`}</div>`;
+            asBox(h); asTick();
+        }
+        function asSet(k) { const it = AS.items[AS.i]; AS.ans[it.id] = it.choices[k]; asRender(); }
+        function asSay(slow) {
+            const it = AS.items[AS.i]; if (!("speechSynthesis" in window) || !it.say) return;
+            speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(it.say); u.rate = (parseFloat(document.getElementById("speech-rate").value) || 0.95) * (slow ? 0.6 : 1); speechSynthesis.speak(u);
+        }
+        function asFinish() { const un = AS.items.filter(i => !AS.ans[i.id]).length; if (un && !confirm(un + " question(s) are unanswered. Submit anyway?")) return; asSubmit(); }
+        async function asSubmit() {
+            if (!AS || AS.sending) return; AS.sending = true; clearInterval(AS.t);
+            const { ok, j } = await srvPost("/api/assess/submit", { id: AS.id, answers: AS.ans });
+            if (!ok) { AS.sending = false; AS.t = setInterval(asTick, 1000); showToast(j.error || "Could not submit. Tell your teacher.", "error"); return; }
+            SRV.assess = SRV.assess.filter(a => a.id !== AS.id); document.getElementById("btn-assess")?.remove(); AS = null;
+            asBox(`<h2 class="text-2xl font-bold mb-2">Submitted!</h2><p class="font-bold mb-4">${j.show ? `You scored ${j.score} out of ${j.max} (${j.pct}%).` : "Thank you. Your teacher will share your results."}</p><button class="${BIG}" onclick="document.getElementById('as-box').remove()">Close</button>`);
+        }
+    </script>
+</body>
+</html>

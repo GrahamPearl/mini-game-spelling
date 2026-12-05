@@ -1,0 +1,57 @@
+Level | Type | Prompt | Answer | Hint | Passage | Wrong options (choice only, separated by ;) | Skill
+1 | choice | Which word is a naming word (noun)? | cat | A naming word names a person, animal or thing. |  | run; jump | grammar
+1 | choice | Which word is a doing word (verb)? | jump | A doing word tells what someone does. |  | cat; hat | grammar
+1 | choice | Which sentence begins correctly? | The dog is big. | A sentence starts with a capital letter. |  | the dog is big.; the Dog is big. | grammar
+1 | choice | Which sentence ends correctly? | I see a pig. | A sentence ends with a full stop. |  | I see a pig; I see a pig, | grammar
+1 | choice | One cat, two ___. | cats | Add s to make more than one. |  | cat; cates | grammar
+1 | choice | One dog, two ___. | dogs | Add s to make more than one. |  | dog; doges | grammar
+1 | choice | One hen, three ___. | hens | Add s to make more than one. |  | hen; henes | grammar
+1 | choice | Which word means the opposite of 'big'? | small | Opposites are very different. |  | hot; red | vocab
+1 | choice | Which word means the opposite of 'hot'? | cold | Opposites are very different. |  | big; fast | vocab
+1 | choice | Which word means the opposite of 'up'? | down | Opposites are very different. |  | in; on | vocab
+1 | choice | Which sentence makes sense? | The cat sat on the mat. | Words must be in the right order. |  | Mat the on sat cat the.; Sat the cat mat on the. | grammar
+1 | choice | Which sentence is a question? | Is it a dog? | A question asks something. |  | It is a dog.; I see a dog. | grammar
+2 | choice | I can ___ a bird in the tree. | see | Which word means to look? |  | sea; sun | homophones
+2 | choice | The fish swims in the ___. | sea | Which word is a big body of water? |  | see; so | homophones
+2 | choice | I have ___ eyes. | two | Which word is the number 2? |  | to; too | homophones
+2 | choice | I want to go ___ the shop. | to | Which word shows where you go? |  | two; too | homophones
+2 | choice | I like ice cream ___. | too | Which word means 'also'? |  | to; two | homophones
+2 | choice | Come ___, please. | here | Which word means 'in this place'? |  | hear; her | homophones
+2 | choice | I ___ with my ears. | hear | You hear with your ears. |  | here; hair | homophones
+2 | choice | I ___ the answer. | know | Which word means 'I understand it'? |  | no; now | homophones
+2 | choice | Say ___ to the stranger. | no | Which word is the opposite of yes? |  | know; now | homophones
+2 | choice | The ___ is hot and bright. | sun | It shines in the sky. |  | son; run | homophones
+2 | choice | Her ___ is in Grade 3. | son | A son is a boy child. |  | sun; run | homophones
+2 | choice | She ___ a big dog. | has | Use has with he, she and it. |  | have; are | grammar
+2 | choice | We ___ at school. | are | Use are with we. |  | is; am | grammar
+2 | choice | He ___ my brother. | is | Use is with he, she and it. |  | are; am | grammar
+2 | choice | I ___ happy. | am | Use am with I. |  | is; are | grammar
+2 | choice | This is ___ apple. | an | Use an before a vowel sound. |  | a; two | grammar
+2 | choice | I saw ___ ant. | an | Use an before a vowel sound. |  | a; two | grammar
+2 | choice | Yesterday I ___ to the shop. | went | Yesterday means it already happened. |  | go; going | grammar
+2 | choice | Yesterday I ___ a bird. | saw | Yesterday means it already happened. |  | see; seeing | grammar
+2 | choice | Which name is written correctly? | Thandi | Names start with a capital letter. |  | thandi; thANDi | grammar
+3 | choice | One dish, two ___. | dishes | Words that end in sh add es. |  | dishs; dishies | grammar
+3 | choice | One bench, two ___. | benches | Words that end in ch add es. |  | benchs; benchies | grammar
+3 | choice | One brush, two ___. | brushes | Words that end in sh add es. |  | brushs; brushies | grammar
+3 | choice | One watch, two ___. | watches | Words that end in ch add es. |  | watchs; watchies | grammar
+3 | choice | The dog wagged its ___. | tail | Which word is part of a dog? |  | tale; tall | homophones
+3 | choice | Gogo told us a ___ about the moon. | tale | Which word means a story? |  | tail; tall | homophones
+3 | choice | Let us ___ at the gate. | meet | Which word means to come together? |  | meat; melt | homophones
+3 | choice | We eat ___ at supper. | meat | Which word names food from animals? |  | meet; melt | homophones
+3 | choice | The sky is ___. | blue | Which word is a colour? |  | blew; blow | homophones
+3 | choice | The wind ___ the leaves away. | blew | Which word is the past tense of blow? |  | blue; blow | homophones
+3 | choice | I ate a juicy ___. | pear | Which word is a fruit? |  | pair; peer | homophones
+3 | choice | I have a ___ of shoes. | pair | Which word means two of something? |  | pear; peer | homophones
+3 | choice | ___ bag is yours? | Which | Which word asks a question? |  | Witch; Wish | homophones
+3 | choice | The ___ flew on a broom. | witch | Which word names a person in a story? |  | which; wish | homophones
+3 | choice | Mama bought ___ to bake bread. | flour | Which word is used for baking? |  | flower; floor | homophones
+3 | choice | A pretty ___ grew in the garden. | flower | Which word names a plant with petals? |  | flour; floor | homophones
+3 | choice | Which is the adjective (describing word) in 'The big dog ran'? | big | A describing word tells more about a noun. |  | dog; ran | grammar
+3 | choice | Which is the verb in 'The girl sang a song'? | sang | A verb is a doing word. |  | girl; song | grammar
+3 | choice | Which sentence ends correctly? | What is your name? | A question ends with a question mark. |  | What is your name.; What is your name! | grammar
+3 | choice | Today I jump. Yesterday I ___. | jumped | Add ed to show it already happened. |  | jumpd; jumping | grammar
+3 | choice | The bird ___ away yesterday. | flew | Use the past tense of fly. |  | flyed; fly | grammar
+3 | tiles | Spell the word that completes the sentence: 'The wind ___ the leaves away.' | BLEW | It rhymes with 'new'. 4 letters. |  |  | homophones
+3 | tiles | Spell the word that completes the sentence: 'Let us ___ at the gate.' | MEET | It has two e letters. 4 letters. |  |  | homophones
+3 | tiles | Spell the word that completes the sentence: 'I ate a juicy ___.' | PEAR | It is a fruit. 4 letters. |  |  | homophones
