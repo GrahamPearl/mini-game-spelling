@@ -359,6 +359,18 @@
                     <button onclick="submitProof()" class="btn-chunky px-7 py-2.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold shadow-[0_4px_0_#047857]"><i class="fa-solid fa-check-circle mr-1"></i>Check Corrections</button>
                 </div>
             </div>
+            <!-- INTERACTION MODE D: WORD / SENTENCE ORDER -->
+            <div id="interaction-order-area" class="hidden w-full max-w-3xl flex flex-col items-center">
+                <div id="order-slots" class="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 min-h-[72px] p-3 rounded-3xl bg-amber-100/70 border-2 border-dashed border-amber-300 mb-3"></div>
+                <div class="w-full bg-amber-50/90 rounded-3xl border-2 border-amber-200 p-4 mb-4 shadow-inner">
+                    <div class="text-center text-[11px] font-extrabold uppercase tracking-wider text-amber-700/80 mb-2.5">Tap the pieces in the right order</div>
+                    <div id="order-pool" class="flex flex-wrap items-center justify-center gap-2.5 min-h-[68px]"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="clearOrder()" class="btn-chunky px-4 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-display font-bold text-sm shadow-[0_3px_0_#94A3B8]"><i class="fa-solid fa-rotate-left mr-1"></i> Clear</button>
+                    <button onclick="submitOrder()" class="btn-chunky px-7 py-2.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold text-base shadow-[0_4px_0_#047857]"><i class="fa-solid fa-check-circle mr-1"></i> Check Answer</button>
+                </div>
+            </div>
             <!-- INTERACTION MODE B: COMPREHENSION CHOICE -->
             <div id="interaction-choice-area" class="hidden w-full max-w-3xl flex flex-col gap-2.5 mb-2">
             </div>
@@ -976,8 +988,10 @@
             const tilesArea = document.getElementById("interaction-tiles-area");
             const choiceArea = document.getElementById("interaction-choice-area");
 
-            setupTextArea(item);
+            setupTextArea(item); setupOrderArea(item);
             if (item.type === "dictation" || item.type === "proof") {
+                tilesArea.classList.add("hidden"); choiceArea.classList.add("hidden");
+            } else if (item.type === "order") {
                 tilesArea.classList.add("hidden"); choiceArea.classList.add("hidden");
             } else if (item.type === "choice") {
                 tilesArea.classList.add("hidden");
@@ -1187,6 +1201,8 @@
                 } else if (it.type === "dictation") {
                     const w = it.answer.split(" ");
                     txt = `Tier 2 \u2022 The sentence has ${w.length} words and begins: "${w.slice(0, 2).join(" ")} ..."`;
+                } else if (it.type === "order") {
+                    txt = orderHint();
                 } else if (it.type === "proof") {
                     const es = it.answer.split(";");
                     txt = `Tier 2 \u2022 There are ${es.length} mistakes. One wrong word starts with "${es[0][0]}".`;
@@ -1197,7 +1213,7 @@
                     txt = `Tier 2 \u2022 The first letter (${ans[0]}) is locked in. Build the rest!`;
                 }
             } else {
-                txt = `Tier 3 \u2022 The answer is: ${it.type === "proof" ? it.answer.replace(/;/g, ", ").replace(/>/g, " \u2192 ") : it.answer}`;
+                txt = `Tier 3 \u2022 The answer is: ${fmtAns(it)}`;
             }
             document.getElementById("scaffold-hint-text").textContent = txt;
             document.getElementById("scaffold-hint-box").classList.remove("hidden");
@@ -1249,7 +1265,7 @@
             if (SRV.token && !state.placement) reportProgress(item, itemAccuracy, elapsed, state.hintTier, state.mistakes, earned);
 
             document.getElementById("success-heading").textContent = state.mistakes === 0 ? "First-Try Mastery!" : "Great Persistence!";
-            document.getElementById("success-explanation").textContent = `Answer: ${item.type === "proof" ? item.answer.replace(/;/g, ", ").replace(/>/g, " \u2192 ") : item.answer}${state.styleNote || ""}`;
+            document.getElementById("success-explanation").textContent = `Answer: ${fmtAns(item)}${state.styleNote || ""}`;
             document.getElementById("breakdown-points").textContent = `+${earned} pts`;
             document.getElementById("breakdown-acc-label").textContent = `${itemAccuracy}% (${state.mistakes} retries)`;
             document.getElementById("breakdown-hint-label").textContent = state.hintUsed ? "Used Scaffold Hint" : "Independent";
@@ -2053,6 +2069,7 @@
             if (it.passage && it.type !== "proof") h += `<div class="bg-sky-50 rounded-2xl border-2 border-sky-200 p-3 mb-3 font-semibold whitespace-pre-line">${escapeHtml(it.passage)}</div>`;
             h += `<p class="font-bold text-xl mb-3">${escapeHtml(it.prompt)}</p>`;
             if (it.type === "choice") h += it.choices.map((c, k) => `<button onclick="asSet(${k})" class="block w-full text-left p-3 mb-2 rounded-2xl border-2 font-bold ${c === v ? "bg-emerald-100 border-emerald-500" : "bg-white border-slate-200"}">${escapeHtml(c)}</button>`).join("");
+            else if (it.type === "order") h += asOrderHtml(it);
             else if (it.type === "proof") h += `<p class="text-xs font-bold text-slate-500 mb-1">Edit the text to fix the mistakes.</p><textarea rows="4" oninput="AS.ans['${it.id}']=this.value" class="w-full border-4 border-sky-300 rounded-2xl p-3 text-lg font-semibold">${escapeHtml(v || it.passage)}</textarea>`;
             else {
                 if (it.type === "dictation") h += `<div class="mb-2 flex gap-2"><button class="${BIG}" onclick="asSay(false)">Hear sentence</button><button class="${BIG}" onclick="asSay(true)">Slowly</button></div>`;
@@ -2108,7 +2125,7 @@ function printBadges(idx) {
 }
 
         // ===== Server practice bank, word-bank chips, skill tags =====
-        const SKILL_LABEL = { literal: "Literal", inference: "Inference", evaluation: "Evaluation", vocab: "Vocabulary", main: "Main idea", tf: "True / false / not stated", cause: "Cause and effect", pov: "Point of view", fact: "Fact and opinion", purpose: "Purpose", title: "Titles", grammar: "Grammar", homophones: "Homophones", reference: "Dictionary skills", morphology: "Word structure", roots: "Word roots", register: "Register" };
+        const SKILL_LABEL = { literal: "Literal", inference: "Inference", evaluation: "Evaluation", vocab: "Vocabulary", main: "Main idea", tf: "True / false / not stated", cause: "Cause and effect", pov: "Point of view", fact: "Fact and opinion", purpose: "Purpose", title: "Titles", grammar: "Grammar", homophones: "Homophones", reference: "Dictionary skills", syntax: "Sentence building", sequence: "Sequencing", morphology: "Word structure", roots: "Word roots", register: "Register" };
 
         function renderBank(item) {
             const clue = document.getElementById("clue-text");
@@ -2140,6 +2157,83 @@ function printBadges(idx) {
             }
             startLevelLocal(levelNum);
         }
+
+        // ===== Word / sentence ordering (patch_order) =====
+        const orderParts = a => a.indexOf("~") > -1 ? a.split("~") : a.split(" ");
+        const fmtAns = x => x.type === "proof" ? x.answer.replace(/;/g, ", ").replace(/>/g, " \u2192 ") : x.type === "order" ? x.answer.split("~").join(" / ") : x.answer;
+
+        function setupOrderArea(item) {
+            const area = document.getElementById("interaction-order-area");
+            area.classList.toggle("hidden", item.type !== "order");
+            if (item.type === "order") setupOrder(item);
+        }
+        function setupOrder(item) {
+            const target = orderParts(item.answer), seq = item.answer.indexOf("~") > -1;
+            let pool, tries = 0;
+            do { pool = target.map((t, i) => ({ id: i, text: t })).sort(() => Math.random() - 0.5); }
+            while (target.length > 1 && pool.every((p, i) => p.text === target[i]) && ++tries < 10);
+            state.order = { target, seq, pool, placed: [], lock: false };
+            renderOrder();
+        }
+        function renderOrder() {
+            const o = state.order, slots = document.getElementById("order-slots"), poolEl = document.getElementById("order-pool");
+            slots.classList.toggle("flex-col", o.seq); slots.classList.toggle("flex-wrap", !o.seq);
+            const chip = (p, fn) => `<button type="button" onclick="${fn}" class="letter-tile px-4 py-3 rounded-2xl font-display font-bold text-lg text-slate-900 cursor-pointer ${o.seq ? "w-full text-left" : ""}">${escapeHtml(p.text)}</button>`;
+            slots.innerHTML = o.placed.length ? o.placed.map((p, k) => chip(p, `orderRemove(${k})`)).join("") : '<span class="text-amber-700/80 font-bold text-sm">Your answer goes here</span>';
+            poolEl.innerHTML = o.pool.filter(p => !o.placed.includes(p)).map(p => chip(p, `orderPlace(${p.id})`)).join("");
+        }
+        function orderPlace(id) {
+            if (state.isSolved) return;
+            const o = state.order, p = o.pool.find(x => x.id === id);
+            if (!p || o.placed.includes(p)) return;
+            o.placed.push(p); playTone("pop"); renderOrder();
+        }
+        function orderRemove(k) {
+            const o = state.order;
+            if (state.isSolved || (o.lock && k === 0)) return;
+            o.placed.splice(k, 1); playTone("remove"); renderOrder();
+        }
+        function clearOrder() {
+            if (state.isSolved) return;
+            const o = state.order; o.placed = o.lock ? o.placed.slice(0, 1) : []; renderOrder();
+        }
+        function submitOrder() {
+            if (state.isSolved) return;
+            const o = state.order, f = document.getElementById("feedback-message");
+            if (o.placed.length < o.target.length) {
+                f.textContent = "Place every piece first."; f.className = "h-6 mt-2.5 text-sm font-extrabold text-rose-600 text-center"; return;
+            }
+            const bad = o.placed.map((p, i) => p.text !== o.target[i]);
+            if (!bad.some(Boolean)) { completeCurrentTask(); return; }
+            state.mistakes++; playTone("wrong");
+            f.textContent = "Not quite. The red pieces are in the wrong place.";
+            f.className = "h-6 mt-2.5 text-sm font-extrabold text-rose-600 text-center";
+            const kids = document.getElementById("order-slots").children;
+            bad.forEach((b, i) => { if (b && kids[i]) { kids[i].classList.remove("tile-wrong"); void kids[i].offsetWidth; kids[i].classList.add("tile-wrong"); } });
+            if (state.mistakes >= 2) revealScaffoldHint(true);
+        }
+        function orderHint() {
+            const o = state.order, first = o.pool.find(p => p.text === o.target[0]);
+            o.placed = first ? [first] : []; o.lock = true; renderOrder();
+            return `Tier 2 \u2022 The first piece is placed for you: "${o.target[0]}". Now build the rest!`;
+        }
+
+        // Formal assessments: pieces arrive shuffled from the server; the answer is the chosen pieces joined by ~
+        function asOrderHtml(it) {
+            AS.ord = AS.ord || {};
+            const ch = AS.ord[it.id] || [];
+            const placed = ch.map((idx, k) => `<button class="${BIG}" onclick="asOrd('${it.id}',${k},true)">${escapeHtml(it.pieces[idx])}</button>`).join(" ");
+            const left = it.pieces.map((t, idx) => ch.includes(idx) ? "" : `<button class="${BIG}" onclick="asOrd('${it.id}',${idx},false)">${escapeHtml(t)}</button>`).join(" ");
+            return `<p class="text-xs font-bold text-slate-500 mb-1">Tap the pieces in the right order.</p><div class="flex flex-wrap gap-2 mb-3 p-2 border-2 border-dashed border-amber-300 rounded-2xl min-h-[72px]">${placed}</div><div class="flex flex-wrap gap-2 mb-2">${left}</div><button class="${BIG}" onclick="asOrdClear('${it.id}')">Clear</button>`;
+        }
+        function asOrd(id, i, remove) {
+            AS.ord = AS.ord || {};
+            const a = AS.ord[id] = AS.ord[id] || [], it = AS.items.find(x => x.id === id);
+            if (remove) a.splice(i, 1); else a.push(i);
+            AS.ans[id] = a.map(j => it.pieces[j]).join("~");
+            asRender();
+        }
+        function asOrdClear(id) { AS.ord = AS.ord || {}; AS.ord[id] = []; AS.ans[id] = ""; asRender(); }
 </script>
 </body>
 </html>

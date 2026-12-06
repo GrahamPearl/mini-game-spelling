@@ -1,0 +1,62 @@
+Level | Type | Prompt | Answer | Hint | Passage | Wrong options (choice only, separated by ;) | Skill
+3 | order | Put the words in order to make a sentence. | The dog ran home. | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | My mother sells fresh fruit. | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | We play on the grass. | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | Can you see the moon? | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | The bird sat in a tree. | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | Gogo bakes bread for us. | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | I like to eat apples. | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | Where is my red hat? | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | The sun is very hot. | Start with the capital letter and finish with the full stop. |  |  | syntax
+3 | order | Put the words in order to make a sentence. | She has a big green bag. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | The farmer fed the hungry goats. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | Nandi packed her bag for school. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | A small frog sat on the log. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | Thabo and Sipho kicked the ball. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | The children waved at the bus. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | Do you want tea or coffee? | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | Our teacher reads us a story. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | The baby giggled at the funny clown. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | Mama made hot soup for supper. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | Who left the gate open? | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | The wind blew the leaves away. | Start with the capital letter and finish with the full stop. |  |  | syntax
+4 | order | Put the words in order to make a sentence. | My brother rides a red bicycle. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | The careful driver slowed down near the school. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | The helpless kitten cried beside the road. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | Gogo planted tomatoes and spinach in the garden. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | The learners made a colourful poster for the hall. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | Dad had to unlock the gate before we could leave. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | It was unfair to blame the whole class. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | The magician made the rabbit disappear. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | A kind neighbour returned the lost wallet. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | The enormous tractor carried the harvest to the barn. | Start with the capital letter and finish with the full stop. |  |  | syntax
+5 | order | Put the words in order to make a sentence. | Mistakes help us learn if we correct them. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | The traveller felt exhausted after the long journey. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | Heavy rain made the river dangerous to cross. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | Our school has a spacious library with thousands of books. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | The curious puppy sniffed every corner of the room. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | A gentle breeze moved through the tall grass. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | The scientist examined the strange leaf under a lens. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | We were grateful for the cool shade of the old tree. | Start with the capital letter and finish with the full stop. |  |  | syntax
+6 | order | Put the words in order to make a sentence. | The teacher was pleased with the polite behaviour of the class. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | Fresh vegetables provide essential vitamins for growing children. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | The explorer discovered a hidden waterfall in the forest. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | Scientists measure rainfall with a special instrument. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | A volcano erupts when hot rock pushes up through the earth. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | The government announced a new recycling plan for the town. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | Farmers depend on regular rain to grow their crops. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | The museum has an interesting collection of ancient tools. | Start with the capital letter and finish with the full stop. |  |  | syntax
+7 | order | Put the words in order to make a sentence. | We should protect endangered species from extinction. | Start with the capital letter and finish with the full stop. |  |  | syntax
+8 | order | Put the words in order to make a sentence. | The old man had a twinkle in his eyes. | Start with the capital letter and finish with the full stop. |  |  | syntax
+8 | order | Put the words in order to make a sentence. | His excuse was as thin as paper. | Start with the capital letter and finish with the full stop. |  |  | syntax
+8 | order | Put the words in order to make a sentence. | The audience applauded when the singer finished the last song. | Start with the capital letter and finish with the full stop. |  |  | syntax
+8 | order | Put the words in order to make a sentence. | It was a blessing in disguise because we met new friends. | Start with the capital letter and finish with the full stop. |  |  | syntax
+8 | order | Put the words in order to make a sentence. | The wind whispered a secret through the branches. | Start with the capital letter and finish with the full stop. |  |  | syntax
+8 | order | Put the words in order to make a sentence. | She was as nervous as a cat in a thunderstorm. | Start with the capital letter and finish with the full stop. |  |  | syntax
+9 | order | Put the words in order to make a sentence. | The committee reached a unanimous decision after a long debate. | Start with the capital letter and finish with the full stop. |  |  | syntax
+9 | order | Put the words in order to make a sentence. | The biologist examined the specimen under the microscope. | Start with the capital letter and finish with the full stop. |  |  | syntax
+9 | order | Put the words in order to make a sentence. | The ancient manuscript was kept in a glass case. | Start with the capital letter and finish with the full stop. |  |  | syntax
+9 | order | Put the words in order to make a sentence. | She wrote a persuasive paragraph for the school newsletter. | Start with the capital letter and finish with the full stop. |  |  | syntax
+10 | order | Put the words in order to make a sentence. | The writer supports her argument with several relevant examples. | Start with the capital letter and finish with the full stop. |  |  | syntax
+10 | order | Put the words in order to make a sentence. | A topic sentence introduces the central idea of a paragraph. | Start with the capital letter and finish with the full stop. |  |  | syntax
+10 | order | Put the words in order to make a sentence. | The newspaper reported a significant increase in recycling. | Start with the capital letter and finish with the full stop. |  |  | syntax
