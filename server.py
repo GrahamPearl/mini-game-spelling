@@ -150,6 +150,19 @@ def promote(b):
 
 def norm(t): return re.sub(r"[^a-z0-9' ]", " ", str(t).lower()).split()
 
+def pairs_of(it):  # PHASE3
+    # match: "left>right;left>right"   sort: "Bucket:item~item;Bucket:item~item"  ->  [(item, target), ...]
+    out = []
+    if it["type"] == "match":
+        for x in it["answer"].split(";"):
+            l, _, r = x.partition(">")
+            if l.strip() and r.strip(): out.append((l.strip(), r.strip()))
+    else:
+        for b in it["answer"].split(";"):
+            n, _, rest = b.partition(":")
+            out += [(x.strip(), n.strip()) for x in rest.split("~") if x.strip() and n.strip()]
+    return out
+
 def mark(it, r):
     """Marks one answer (0..1) on the server so answers never reach the learner's device."""
     t = it["type"]; r = "" if r is None else str(r)
@@ -167,6 +180,11 @@ def mark(it, r):
         right = sum(1 for i, w in enumerate(orig) if w in fx and i < len(got) and got[i] == fx[w])
         bad = sum(1 for i, w in enumerate(orig) if w not in fx and i < len(got) and got[i] != w)
         return max(0.0, (right - bad) / max(1, len(fx)))
+    if t in ("match", "sort"):  # PHASE3: partial credit per correct pair
+        want = dict(pairs_of(it)); got = {}
+        for x in r.split(";"):
+            l, _, rt = x.partition(">"); got[l.strip()] = rt.strip()
+        return sum(1 for l, rt in want.items() if got.get(l) == rt) / max(1, len(want))
     return 0.0
 
 BANKD = json.load(open(BANK, encoding="utf-8")) if os.path.exists(BANK) else []
@@ -175,11 +193,11 @@ def import_bank(text):
     for ln in text.splitlines():
         p = [x.strip() for x in ln.split("|")]
         if len(p) < 4 or not p[0].isdigit() or not 1 <= int(p[0]) <= 12: continue
-        ty = {"c": "choice", "d": "dictation", "p": "proof", "o": "order"}.get(p[1][:1].lower(), "tiles")  # patch_order
+        ty = {"c": "choice", "d": "dictation", "p": "proof", "o": "order", "m": "match", "s": "sort"}.get(p[1][:1].lower(), "tiles")  # patch_order, PHASE3
         ans = re.sub(r"[^A-Za-z]", "", p[3]).upper() if ty == "tiles" else p[3]
         wr = [w.strip() for w in re.split(r"[;~]", p[6]) if w.strip()] if len(p) > 6 else []
-        psg = p[5] if len(p) > 5 else ""
-        if not p[2] or not ans or (ty == "choice" and not wr): continue
+        psg = p[5].replace("\\n", "\n") if len(p) > 5 else ""
+        if not p[2] or not ans or (ty == "choice" and not wr) or (ty in ("match", "sort") and len(pairs_of({"type": ty, "answer": ans})) < 2): continue
         key = (int(p[0]), ty, p[2], psg, ans)
         sk = re.sub(r"[^a-z]", "", (p[7] if len(p) > 7 else "").lower())[:12]
         if key in seen:
@@ -221,6 +239,21 @@ def pick(pool, n, keep=True):                # random items; a passage set is ne
         if len(res) >= n: break
         res.extend(u)
     return res
+
+def fluency_extras(r):  # PHASE3: running-record fields from the teacher dashboard; malformed parts are skipped
+    x = {}
+    try:
+        mc = r.get("mc")
+        if isinstance(mc, dict): x["mc"] = {k: max(0, min(500, int(mc.get(k, 0)))) for k in ("S", "O", "I", "SC")}
+        mis = r.get("mis")
+        if isinstance(mis, list): x["mis"] = [{"w": str(m.get("w", ""))[:30], "c": m["c"]} for m in mis[:60] if isinstance(m, dict) and m.get("c") in ("S", "O", "I", "SC")]
+        for k, lo, hi in (("retell", 0, 4), ("expr", 1, 4)):
+            if k in r: x[k] = max(lo, min(hi, int(r[k])))
+        for k in ("rr", "sc", "lvl"):
+            if k in r: x[k] = str(r[k])[:20]
+        if r.get("note"): x["note"] = str(r["note"])[:200]
+    except (ValueError, TypeError, AttributeError): pass
+    return x
 
 def tid(h):
     e = TOK.get(h.headers.get("Authorization", "")[7:])
@@ -344,7 +377,7 @@ class H(BaseHTTPRequestHandler):
                 try: rec = {"d": str(r.get("d", ""))[:10], "pid": str(r.get("pid", ""))[:20], "t": str(r.get("t", ""))[:60], "wcpm": int(r["wcpm"]), "acc": int(r["acc"]),
                             "secs": int(r["secs"]), "err": int(r["err"]), "att": int(r["att"]), "band": str(r.get("band", ""))[:30]}
                 except (KeyError, ValueError, TypeError): return self.send(400, {"error": "Bad data"})
-                l["fluency"] = (l.get("fluency", []) + [rec])[-40:]; l["flu"] = rec["wcpm"]; save(); return self.send(200, {"ok": True})
+                rec.update(fluency_extras(r)); l["fluency"] = (l.get("fluency", []) + [rec])[-40:]; l["flu"] = rec["wcpm"]; save(); return self.send(200, {"ok": True})
             if p == "/api/assess": return self.teacher_assess(b)
         self.send(404, {"error": "Not found"})
     def route_put(self):
@@ -388,7 +421,7 @@ class H(BaseHTTPRequestHandler):
         A = D["assessments"]; op = b.get("op")
         if op == "save":
             a = b.get("assessment") or {}
-            items = [i for i in a.get("items", []) if isinstance(i, dict) and i.get("type") in ("tiles", "choice", "dictation", "proof", "order") and i.get("answer")][:60]
+            items = [i for i in a.get("items", []) if isinstance(i, dict) and i.get("type") in ("tiles", "choice", "dictation", "proof", "order", "match", "sort") and i.get("answer")][:60]
             if not str(a.get("title", "")).strip() or not items or not a.get("cls"): return self.send(400, {"error": "A title, a class and at least one item are needed"})
             ex = next((x for x in A if x["id"] == a.get("id")), None)
             if ex and ex["results"]: return self.send(400, {"error": "Results exist, so this assessment can no longer be edited"})
@@ -422,6 +455,10 @@ class H(BaseHTTPRequestHandler):
                 o = {"id": it["id"], "type": it["type"], "prompt": it["prompt"], "passage": it.get("passage", "")}
                 if it["type"] == "choice": ch = [it["answer"]] + list(it.get("wrong", [])); rnd.shuffle(ch); ch = ["True", "False", "Not stated"] if sorted(ch) == ["False", "Not stated", "True"] else ch; o["choices"] = ch
                 if it["type"] == "dictation": o["say"] = it["answer"]  # needed for text-to-speech
+                if it["type"] in ("match", "sort"):  # PHASE3: shuffled pieces only, never the answer
+                    pr = pairs_of(it); o["left"] = [l for l, _ in pr]; rnd.shuffle(o["left"])
+                    o["targets"] = list(dict.fromkeys(r for _, r in pr))
+                    if it["type"] == "match": rnd.shuffle(o["targets"])
                 if it["type"] == "order":
                     pcs = it["answer"].split("~") if "~" in it["answer"] else it["answer"].split(); o["pieces"] = pcs[:]
                     for _ in range(8):
