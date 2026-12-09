@@ -128,7 +128,7 @@ function imp(f){if(!f)return;const r=new FileReader();r.onload=e=>{try{S=JSON.pa
 fetch("/api/classes").then(r=>{if(r.ok){SERVER=true;document.querySelector("#login p").innerHTML="Connected to the classroom server.<br>Enter your teacher PIN."}}).catch(()=>{});
 
 // ===== Assessments + fluency (teacher only; the server rejects learner tokens) =====
-const ATYPES=["tiles","choice","dictation","proof","order"];
+const ATYPES=["tiles","choice","dictation","proof","order","match","sort"];
 const srvOnly=t=>panel(t,"<p class='text-sm'>This tab needs the classroom server. Start <code>server.py</code> and open this page from the address it prints.</p>");
 async function refresh(){try{S=await api("GET","/api/data");render()}catch(e){toast("Could not reach the server")}}
 let BK=null,bkAsked=false;
@@ -198,7 +198,7 @@ function reportHtml(l){const cls=S.classes.find(c=>c.id===l.cls)||{grade:""},ter
  const f=(l.fluency||[]).slice(-1)[0],rl=recT(l,l.hl||"EN-HL"),tip=TIPS[rl<=4?"F":rl<=8?"I":"S"];
  return `<div class="rep" style="font-family:system-ui,sans-serif;color:#0f172a;max-width:182mm;margin:0 auto;padding:4mm"><div style="display:flex;justify-content:space-between;border-bottom:3px solid #f59e0b;padding-bottom:6px;margin-bottom:8px"><div><div style="font-size:11px;color:#64748b">${esc(S.school||"")}</div><h2 style="font-size:20px;font-weight:900;margin:0">Reading and Spelling Progress Report</h2></div><div style="text-align:right;font-size:12px">Year ${esc(S.year||new Date().getFullYear())}<br>Term ${term[1]}</div></div>
  <table style="width:100%;font-size:12px;margin-bottom:8px"><tr><td><b>Learner:</b> ${esc(l.name)}</td><td><b>Grade:</b> ${esc(cls.grade)} &nbsp; <b>Class:</b> ${esc(l.cls)}</td></tr></table>${blocks}
- <h3 style="font-size:14px;font-weight:800;margin:0 0 4px">Oral reading fluency</h3>${f?`<p style="font-size:11px;margin:0 0 10px">${f.wcpm} words correct per minute on "${esc(f.t)}" (${f.acc}% accuracy), recorded ${f.d}. Result: <b>${esc(f.band)}</b>. Target for this passage: ${(FP.find(x=>x.id===f.pid)||{}).tg||"-"} words per minute.</p>`:`<p style="font-size:11px;color:#64748b;margin:0 0 10px">No fluency check recorded yet.</p>`}
+ <h3 style="font-size:14px;font-weight:800;margin:0 0 4px">Oral reading fluency</h3>${f?`<p style="font-size:11px;margin:0 0 10px">${f.wcpm} words correct per minute on "${esc(f.t)}" (${f.acc}% accuracy), recorded ${f.d}. Result: <b>${esc(f.band)}</b>.${f.expr?` Expression ${f.expr} out of 4; retell ${f.retell} out of 4.`:""} Target for this passage: ${(FP.find(x=>x.id===f.pid)||{}).tg||"-"} words per minute.</p>`:`<p style="font-size:11px;color:#64748b;margin:0 0 10px">No fluency check recorded yet.</p>`}
  <h3 style="font-size:14px;font-weight:800;margin:0 0 4px">How you can help at home</h3><ul style="font-size:11px;margin:0 0 10px;padding-left:16px">${tip.map(x=>`<li>${x}</li>`).join("")}</ul>
  <h3 style="font-size:14px;font-weight:800;margin:0 0 4px">Teacher's comment</h3><div style="border:1px solid #94a3b8;min-height:46px;padding:4px;font-size:12px;white-space:pre-wrap">${esc((S.comments||{})[ck]||"")}</div>
  <table style="width:100%;font-size:11px;margin-top:22px"><tr><td>Teacher signature: ______________________</td><td>Parent signature: ______________________</td><td>Date: ____________</td></tr></table>
@@ -248,10 +248,124 @@ function vBadges(){if(!SERVER)return srvOnly("Badges");const p=classKids(),sg=su
  +panel("3. Award from an assessment",`<div class="flex flex-wrap gap-2 items-end text-xs font-bold">Assessment <select id="bd-as" class="${inp}">${(S.assessments||[]).filter(a=>a.cls===ui.cls).map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join("")}</select>Everyone scoring at least <input id="bd-min" type="number" value="80" class="${inp}w-16">%<button class="${btn}bg-indigo-600 text-white border-indigo-700" onclick="awardAssess()">Award chosen badge</button></div><p class="text-xs text-slate-500 mt-2">Uses the badge selected in step 2.</p>`)}
 
 // ===== Skills by question type =====
-const SKL={literal:"Literal",inference:"Inference",evaluation:"Evaluation",vocab:"Vocabulary",main:"Main idea",tf:"True / false / not stated",cause:"Cause and effect",pov:"Point of view",fact:"Fact and opinion",purpose:"Purpose",title:"Titles",grammar:"Grammar",homophones:"Homophones",reference:"Dictionary skills",syntax:"Sentence building",sequence:"Sequencing",morphology:"Word structure",roots:"Word roots",register:"Register"};
+const SKL={literal:"Literal",inference:"Inference",evaluation:"Evaluation",vocab:"Vocabulary",main:"Main idea",tf:"True / false / not stated",cause:"Cause and effect",pov:"Point of view",fact:"Fact and opinion",purpose:"Purpose",title:"Titles",grammar:"Grammar",homophones:"Homophones",reference:"Dictionary skills",syntax:"Sentence building",sequence:"Sequencing",morphology:"Word structure",roots:"Word roots",register:"Register",pairs:"Matching pairs", sorting:"Sorting", figurative:"Figurative language", poetry:"Poetry"};
 function skillPanel(){const t={};pool().forEach(l=>Object.entries(l.sk||{}).forEach(([k,v])=>{const o=t[k]=t[k]||{n:0,s:0,w:0};o.n+=v.n;o.s+=v.acc*v.n;if(v.acc<S.thr.acc)o.w++}));
  const rows=Object.entries(t).sort((a,b)=>a[1].s/a[1].n-b[1].s/b[1].n).map(([k,o])=>{const a=Math.round(o.s/o.n);return `<tr class="border-t"><td class="py-1 font-bold">${SKL[k]||esc(k)}</td><td>${o.n}</td><td class="font-black ${a>=80?"text-emerald-600":a>=50?"text-amber-700":"text-rose-600"}">${a}%</td><td class="text-xs text-slate-500">${o.w} learner(s) below ${S.thr.acc}%</td></tr>`}).join("");
  return panel("Skills by question type (weakest first)",rows?`<table class="w-full text-sm"><tr class="text-xs text-slate-400 text-left"><th>Skill</th><th>Items</th><th>Average</th><th></th></tr>${rows}</table>`:"<p class='text-sm text-slate-500'>No skill-tagged practice recorded yet.</p>")}
 function skillSum(a,subs){if(!subs.length)return"";const t={};a.items.forEach(it=>{if(!it.skill)return;const o=t[it.skill]=t[it.skill]||{n:0,s:0};o.n++;o.s+=subs.reduce((x,r)=>x+(r.det[it.id]||0),0)/subs.length});
  const e=Object.entries(t);return e.length?`<h3 class="font-bold text-sm mt-3">By skill (% correct)</h3><div class="flex flex-wrap gap-2 text-xs font-bold">${e.map(([k,o])=>{const v=Math.round(100*o.s/o.n);return `<span class="px-2 py-1 rounded-lg ${v>=80?"bg-emerald-200":v>=50?"bg-amber-200":"bg-rose-200"}">${SKL[k]||esc(k)}: ${v}%</span>`}).join("")}</div>`:""}
+
+/* PHASE3-APPLIED */
+
+// ===== Phase 3.1 running-record helpers (shared) =====
+const MC = { S: ["Substitution", "#fda4af"], O: ["Omission", "#fde68a"], I: ["Insertion", "#bae6fd"], SC: ["Self-corrected", "#a7f3d0"] };
+const rrEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rrWords = t => t.split(" ");
+const RR_RET = ["0 Did not retell", "1 A few details", "2 Some details", "3 Most details, in order", "4 Full retell with own ideas"];
+const RR_EXP = ["1 Word by word", "2 Two- or three-word phrases", "3 Some phrasing and expression", "4 Smooth, phrased, with expression"];
+function rrWordsHtml(t, m, pick, last, idp) {
+    return rrWords(t).map((w, i) => {
+        const c = m[i]; let st = c ? "background:" + MC[c][1] + ";" : "";
+        if (c === "O") st += "text-decoration:line-through;";
+        if (c === "I") st += "border-bottom:3px solid #0284c7;";
+        if (pick === i) st += "outline:3px solid #7c3aed;";
+        if (last >= 0 && i > last) st += "opacity:.3;";
+        return `<button type="button" id="${idp}${i}" onclick="flTap(${i})" style="${st}" class="px-1 rounded-lg">${rrEsc(w)}${c ? `<sup style="font-size:9px;font-weight:900">${c}</sup>` : ""}</button>`;
+    }).join(" ");
+}
+function rrPickHtml(t, pick) {
+    if (pick < 0) return "";
+    const b = "border:2px solid #94a3b8;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:800;margin:2px;";
+    return `<span style="font-size:12px;font-weight:700">"${rrEsc(rrWords(t)[pick].replace(/[^A-Za-z']/g, ""))}" was:</span> ` +
+        Object.entries(MC).map(([k, v]) => `<button type="button" onclick="flSet('${k}')" style="${b}background:${v[1]}">${v[0]}${k === "I" ? " (extra word after this one)" : ""}</button>`).join("") +
+        `<button type="button" onclick="flSet('')" style="${b}">Clear</button>`;
+}
+function rrScore(text, tg, m, last, secs, t, pid) {
+    const ws = rrWords(text), att = last + 1, mc = { S: 0, O: 0, I: 0, SC: 0 }, mis = [];
+    Object.keys(m).map(Number).filter(i => i <= last).sort((a, b) => a - b).forEach(i => { mc[m[i]]++; mis.push({ w: ws[i].replace(/[^A-Za-z']/g, ""), c: m[i] }); });
+    const err = mc.S + mc.O + mc.I, ok = Math.max(0, att - err), wcpm = Math.round(ok / (secs / 60)), acc = att ? Math.round(ok / att * 100) : 0, r = wcpm / tg;
+    return { d: new Date().toISOString().slice(0, 10), pid, t, wcpm, acc, secs: Math.round(secs), err, att,
+        band: r >= 1 ? "Meets target" : r >= .75 ? "Approaching target" : "Needs support", mc, mis,
+        rr: err ? "1:" + Math.round(att / err) : "no errors", sc: mc.SC ? "1:" + Math.round((err + mc.SC) / mc.SC) : "-",
+        lvl: acc >= 95 ? "Independent" : acc >= 90 ? "Instructional" : "Frustration" };
+}
+function rrSummary(f) {
+    return `<div style="font-weight:900;font-size:17px">${f.wcpm} words correct per minute &middot; ${f.acc}% accuracy (${f.lvl} level) &middot; <span style="color:#b45309">${f.band}</span></div>
+    <div style="font-size:12px;font-weight:700;margin-top:4px">Errors ${f.err} (substitutions ${f.mc.S}, omissions ${f.mc.O}, insertions ${f.mc.I}) &middot; self-corrections ${f.mc.SC} &middot; error rate ${f.rr} &middot; self-correction rate ${f.sc}</div>
+    <div style="font-size:12px;font-weight:700;margin-top:2px">Miscues: ${f.mis.map(x => rrEsc(x.w) + " (" + x.c + ")").join(", ") || "none"}</div>`;
+}
+function rrFormHtml(f) {
+    const o = (a, id) => `<select id="${id}" style="border:2px solid #94a3b8;border-radius:12px;padding:4px 8px;font-weight:700;font-size:13px;background:#fff">${a.map((x, i) => `<option value="${parseInt(x)}"${i === 2 ? " selected" : ""}>${x}</option>`).join("")}</select>`;
+    return `<div style="border:2px solid #6ee7b7;background:#ecfdf5;border-radius:16px;padding:12px;margin-top:12px">${rrSummary(f)}
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:12px;font-weight:800">Retell ${o(RR_RET, "rr-ret")} Expression ${o(RR_EXP, "rr-exp")}
+    <input id="rr-note" maxlength="200" placeholder="Note (optional)" style="border:2px solid #cbd5e1;border-radius:12px;padding:4px 8px;font-size:13px;background:#fff;min-width:180px">
+    <button type="button" onclick="flSave()" style="background:#10b981;color:#fff;border-radius:12px;padding:6px 16px;font-weight:900">Save record</button></div></div>`;
+}
+function rrReadForm(f) {
+    f.retell = +document.getElementById("rr-ret").value; f.expr = +document.getElementById("rr-exp").value;
+    const n = document.getElementById("rr-note").value.trim(); if (n) f.note = n.slice(0, 200);
+    return f;
+}
+function rrSavedHtml(f) {
+    return `<div style="border:2px solid #6ee7b7;background:#ecfdf5;border-radius:16px;padding:12px;margin-top:12px">${rrSummary(f)}<div style="font-size:12px;font-weight:700;margin-top:2px">Retell ${f.retell}/4 &middot; Expression ${f.expr}/4${f.note ? " &middot; " + rrEsc(f.note) : ""}</div></div>`;
+}
+function rrHistHtml(list) {
+    if (!list.length) return "No fluency records yet for this learner.";
+    return `<table class="w-full text-left"><thead style="font-size:10px;text-transform:uppercase;color:#94a3b8"><tr><th>Date</th><th>Passage</th><th>WCPM</th><th>Acc</th><th>S/O/I/SC</th><th>Retell</th><th>Expr</th><th>Band</th></tr></thead><tbody>${list.map(x => `<tr style="border-top:1px solid #e2e8f0"><td>${x.d}</td><td>${rrEsc(x.t)}</td><td><b>${x.wcpm}</b></td><td>${x.acc}%</td><td>${x.mc ? x.mc.S + "/" + x.mc.O + "/" + x.mc.I + "/" + x.mc.SC : x.err}</td><td>${x.retell ?? "-"}</td><td>${x.expr ?? "-"}</td><td>${x.band}</td></tr>`).join("")}</tbody></table>`;
+}
+function rrGuideHtml() {
+    const r = (c, n, d) => `<tr style="border-top:1px solid #e2e8f0;vertical-align:top"><td style="padding:4px 8px 4px 0;font-weight:900;white-space:nowrap"><span style="background:${MC[c][1]};padding:0 6px;border-radius:6px">${c}</span> ${n}</td><td style="padding:4px 0">${d}</td></tr>`;
+    return `<table style="font-size:13px;width:100%">${r("S", "Substitution", "The learner says a different word (reads <i>house</i> for <i>home</i>). Tap the word, choose Substitution. Counts as an error.")}
+    ${r("O", "Omission", "The learner skips a word. Counts as an error.")}
+    ${r("I", "Insertion", "The learner adds a word that is not there. Tap the word <b>before</b> the extra word. Counts as an error.")}
+    ${r("SC", "Self-corrected", "The learner makes a mistake and fixes it without help. <b>Not</b> an error: it shows the learner is monitoring meaning.")}</table>
+    <p style="font-size:13px;margin:8px 0"><b>Not counted:</b> repetitions, hesitations and a proper name misread more than once (count it once). If you have to tell a word, mark it Omission.</p>
+    <p style="font-size:13px;margin:8px 0"><b>Scoring.</b> Words correct = words attempted &minus; (S + O + I). WCPM = words correct &divide; minutes. Error rate 1:n = words attempted &divide; errors. Self-correction rate 1:n = (errors + SC) &divide; SC.</p>
+    <p style="font-size:13px;margin:8px 0"><b>Accuracy levels.</b> 95% or more: independent. 90 to 94%: instructional (best for guided reading). Below 90%: too hard.</p>
+    <p style="font-size:13px;margin:8px 0"><b>Retell (0 to 4):</b> 0 none, 1 a few details, 2 some details, 3 most details in order, 4 full retell with own ideas. <b>Expression (1 to 4):</b> 1 word by word, 2 short phrases, 3 some phrasing, 4 smooth and expressive.</p>
+    <p style="font-size:12px;color:#64748b;margin:8px 0">Patterns to look for: substitutions that keep the meaning (good), substitutions that only look similar (over-relying on letters), many omissions (rushing or losing the line), many self-corrections (healthy monitoring).</p>`;
+}
+
+FP.push(...[{"id": "fp4", "t": "Gr 1: Sam and Rex", "tg": 30, "x": "Sam has a red hat. The hat is on his head. Sam can run and jump. He runs to the big tree. His dog Rex runs too. Sam and Rex sit in the sun."}, {"id": "fp5", "t": "Gr 3: The Market", "tg": 60, "x": "On Saturday, Nandi and her gran went to the market. They bought ripe tomatoes, green beans and a loaf of warm bread. A man was selling little wooden animals. Nandi chose a giraffe with long legs. 'It is for my brother,' she said. Gran smiled and counted out the coins. Then they carried the heavy bags home along the dusty road."}, {"id": "fp6", "t": "Gr 4: Boulders Beach", "tg": 80, "x": "At Boulders Beach near Simon's Town, hundreds of African penguins waddle between the rocks. These small seabirds cannot fly, but they are excellent swimmers. They dive into the cold water to catch fish and squid. On land, the penguins nest in shallow holes in the sand. Visitors must keep a safe distance because the birds can bite. Scientists are worried because the number of penguins is falling each year. Protecting their nesting sites and fishing grounds will help them survive."}, {"id": "fp7", "t": "Gr 5: The Kite", "tg": 100, "x": "When Sipho was nine, his uncle taught him how to build a kite from plastic bags and thin sticks. They worked all afternoon behind the house, tying the frame with string and gluing on a long tail. The first time Sipho launched it, a gust of wind snatched it from his hands and it crashed into a thorn bush. He was ready to give up, but his uncle laughed and said that every flyer falls first. Sipho patched the hole, ran across the field, and watched his kite lift higher than the school roof. That evening, the whole street looked up and cheered."}, {"id": "fp8", "t": "Gr 6: Why Bees Matter", "tg": 115, "x": "Bees do far more than make honey. As they move from flower to flower collecting nectar, they carry pollen that helps plants produce fruit and seeds. Many of the foods we enjoy, such as apples, pumpkins and almonds, depend on this process. In recent years, however, beekeepers across the world have reported alarming losses. Scientists blame pesticides, disease and the loss of wild flowers. Some farmers now plant strips of indigenous flowers beside their fields to feed the bees. Ordinary families can help too, by growing flowering plants in pots or gardens and avoiding poisonous sprays. These small steps cost little, yet together they could protect an insect that feeds us all."}, {"id": "fp9", "t": "Gr 7: The Library on Wheels", "tg": 130, "x": "In many rural areas, the nearest library is hours away, and books are expensive. To solve this problem, a group of volunteers converted an old minibus into a mobile library. Every Thursday it travels along gravel roads, stopping at village schools, clinics and shady trees where children are waiting. Learners may borrow up to three books at a time, and a teacher reads aloud to the youngest ones. Although the bus has broken down twice, the volunteers refuse to give up. 'A book can change the direction of a life,' says the driver, who first learned to read at the age of twelve. Last year, the project lent more than four thousand books, and several learners improved their marks significantly."}]);
+function flPaint() {
+    const P = FP[FL.sel], a = document.getElementById("fl-pass"), b = document.getElementById("fl-pick");
+    if (a) a.innerHTML = rrWordsHtml(P.x, FL.m, FL.pick, FL.last, "fw-");
+    if (b) b.innerHTML = FL.run ? rrPickHtml(P.x, FL.pick) : "";
+}
+function flReset() { clearInterval(FL.tm); FL = { run: 0, wait: 0, m: {}, pick: -1, t0: 0, t1: 0, last: -1, tm: null, sel: FL.sel, who: FL.who, msg: "", res: "", fin: null }; render(); }
+function flStart() {
+    if (FL.run || !FL.who) return;
+    FL.m = {}; FL.pick = -1; FL.fin = null; FL.last = -1; FL.res = ""; FL.run = 1; FL.wait = 0; FL.t0 = Date.now();
+    FL.msg = "Reading... tap a misread word, then choose the miscue type."; render();
+    FL.tm = setInterval(() => { const e = document.getElementById("fl-t"); if (e) e.textContent = ((Date.now() - FL.t0) / 1000).toFixed(1) + "s"; }, 100);
+}
+function flSet(c) { if (FL.pick < 0) return; if (c) FL.m[FL.pick] = c; else delete FL.m[FL.pick]; FL.pick = -1; flPaint(); }
+function flTap(i) {
+    if (FL.run) { FL.pick = FL.pick === i ? -1 : i; flPaint(); }
+    else if (FL.wait) { FL.wait = 0; FL.last = i; flFinish(); }
+}
+function flFinish() {
+    const P = FP[FL.sel], secs = Math.max(1, (FL.t1 - FL.t0) / 1000);
+    FL.fin = rrScore(P.x, P.tg, FL.m, FL.last, secs, P.t, P.id);
+    FL.msg = "Score the retell and expression, then save."; render();
+}
+async function flSave() {
+    const f = FL.fin; if (!f) return; rrReadForm(f);
+    try { await api("POST", "/api/fluency", { id: FL.who, rec: f }); FL.res = rrSavedHtml(f); FL.fin = null; FL.msg = "Saved to the learner's record."; await refresh(); }
+    catch (e) { FL.msg = "Could not save: " + (e.error || "server unreachable"); render(); }
+}
+function flGuide() { modal(`<h3 class="font-black text-lg mb-2">Running record: miscue guide</h3>${rrGuideHtml()}<button class="${btn}bg-white border-slate-300 mt-3" onclick="closeModal()">Close</button>`); }
+function vFlu() {
+    if (!SERVER) return srvOnly("Fluency check");
+    if (!FL.m) FL.m = {}; if (FL.pick === undefined) FL.pick = -1;
+    const p = pool(); if (!p.some(l => l.id === FL.who)) FL.who = p[0] ? p[0].id : "";
+    const P = FP[FL.sel], L = S.learners.find(l => l.id === FL.who), h = ((L && L.fluency) || []).slice(-6).reverse();
+    return panel("Oral reading fluency and running record (teacher-led)", `<p class="text-sm mb-2">The learner reads aloud. Press <b>Start</b>. Tap a misread word and choose the miscue type (substitution, omission, insertion, self-corrected). Press <b>Stop</b>, tap the last word read, then score the retell and expression and save.</p>
+ <div class="flex flex-wrap gap-2 items-center mb-3 text-xs font-bold"><select class="${inp}" onchange="FL.who=this.value;render()">${p.map(l => `<option value="${l.id}" ${l.id === FL.who ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select><select class="${inp}" onchange="FL.sel=+this.value;flReset()">${FP.map((x, i) => `<option value="${i}" ${i === FL.sel ? "selected" : ""}>${x.t}</option>`).join("")}</select>
+ <button class="${btn}bg-emerald-500 text-white border-emerald-600" onclick="flStart()">Start</button><button class="${btn}bg-rose-500 text-white border-rose-600" onclick="flStop()">Stop</button><button class="${btn}bg-white border-slate-300" onclick="flReset()">Reset</button><button class="${btn}bg-indigo-100 border-indigo-300" onclick="flGuide()">Miscue guide</button><span id="fl-t" class="text-xl font-black tabular-nums">0.0s</span><span class="text-purple-700">${FL.msg || "Ready"}</span></div>
+ <div id="fl-pick" class="mb-2 min-h-[28px]">${FL.run ? rrPickHtml(P.x, FL.pick) : ""}</div>
+ <div id="fl-pass" class="bg-sky-50 rounded-2xl border-2 border-sky-200 p-4 text-xl leading-10 font-semibold">${rrWordsHtml(P.x, FL.m, FL.pick, FL.last, "fw-")}</div>${FL.fin ? rrFormHtml(FL.fin) : FL.res}
+ <h3 class="font-bold text-sm mt-4 mb-1">Recent records${L ? ": " + esc(L.name) : ""}</h3><div class="text-xs">${rrHistHtml(h)}</div>`);
+}
+
 </script></body></html>
