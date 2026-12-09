@@ -128,11 +128,7 @@ function imp(f){if(!f)return;const r=new FileReader();r.onload=e=>{try{S=JSON.pa
 fetch("/api/classes").then(r=>{if(r.ok){SERVER=true;document.querySelector("#login p").innerHTML="Connected to the classroom server.<br>Enter your teacher PIN."}}).catch(()=>{});
 
 // ===== Assessments + fluency (teacher only; the server rejects learner tokens) =====
-<<<<<<< HEAD
 const ATYPES=["tiles","choice","dictation","proof","order","match","sort"];
-=======
-const ATYPES=["tiles","choice","dictation","proof"];
->>>>>>> parent of 2314d2e (Update)
 const srvOnly=t=>panel(t,"<p class='text-sm'>This tab needs the classroom server. Start <code>server.py</code> and open this page from the address it prints.</p>");
 async function refresh(){try{S=await api("GET","/api/data");render()}catch(e){toast("Could not reach the server")}}
 let BK=null,bkAsked=false;
@@ -252,11 +248,7 @@ function vBadges(){if(!SERVER)return srvOnly("Badges");const p=classKids(),sg=su
  +panel("3. Award from an assessment",`<div class="flex flex-wrap gap-2 items-end text-xs font-bold">Assessment <select id="bd-as" class="${inp}">${(S.assessments||[]).filter(a=>a.cls===ui.cls).map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join("")}</select>Everyone scoring at least <input id="bd-min" type="number" value="80" class="${inp}w-16">%<button class="${btn}bg-indigo-600 text-white border-indigo-700" onclick="awardAssess()">Award chosen badge</button></div><p class="text-xs text-slate-500 mt-2">Uses the badge selected in step 2.</p>`)}
 
 // ===== Skills by question type =====
-<<<<<<< HEAD
 const SKL={literal:"Literal",inference:"Inference",evaluation:"Evaluation",vocab:"Vocabulary",main:"Main idea",tf:"True / false / not stated",cause:"Cause and effect",pov:"Point of view",fact:"Fact and opinion",purpose:"Purpose",title:"Titles",grammar:"Grammar",homophones:"Homophones",reference:"Dictionary skills",syntax:"Sentence building",sequence:"Sequencing",morphology:"Word structure",roots:"Word roots",register:"Register",pairs:"Matching pairs", sorting:"Sorting", figurative:"Figurative language", poetry:"Poetry"};
-=======
-const SKL={literal:"Literal",inference:"Inference",evaluation:"Evaluation",vocab:"Vocabulary",main:"Main idea",tf:"True / false / not stated",cause:"Cause and effect",pov:"Point of view",fact:"Fact and opinion",purpose:"Purpose",title:"Titles",grammar:"Grammar",homophones:"Homophones",reference:"Dictionary skills",morphology:"Word structure",roots:"Word roots",register:"Register"};
->>>>>>> parent of 2314d2e (Update)
 function skillPanel(){const t={};pool().forEach(l=>Object.entries(l.sk||{}).forEach(([k,v])=>{const o=t[k]=t[k]||{n:0,s:0,w:0};o.n+=v.n;o.s+=v.acc*v.n;if(v.acc<S.thr.acc)o.w++}));
  const rows=Object.entries(t).sort((a,b)=>a[1].s/a[1].n-b[1].s/b[1].n).map(([k,o])=>{const a=Math.round(o.s/o.n);return `<tr class="border-t"><td class="py-1 font-bold">${SKL[k]||esc(k)}</td><td>${o.n}</td><td class="font-black ${a>=80?"text-emerald-600":a>=50?"text-amber-700":"text-rose-600"}">${a}%</td><td class="text-xs text-slate-500">${o.w} learner(s) below ${S.thr.acc}%</td></tr>`}).join("");
  return panel("Skills by question type (weakest first)",rows?`<table class="w-full text-sm"><tr class="text-xs text-slate-400 text-left"><th>Skill</th><th>Items</th><th>Average</th><th></th></tr>${rows}</table>`:"<p class='text-sm text-slate-500'>No skill-tagged practice recorded yet.</p>")}
