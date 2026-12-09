@@ -359,6 +359,7 @@
                     <button onclick="submitProof()" class="btn-chunky px-7 py-2.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold shadow-[0_4px_0_#047857]"><i class="fa-solid fa-check-circle mr-1"></i>Check Corrections</button>
                 </div>
             </div>
+<<<<<<< HEAD
             <!-- INTERACTION MODE D: WORD / SENTENCE ORDER -->
             <div id="interaction-order-area" class="hidden w-full max-w-3xl flex flex-col items-center">
                 <div id="order-slots" class="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 min-h-[72px] p-3 rounded-3xl bg-amber-100/70 border-2 border-dashed border-amber-300 mb-3"></div>
@@ -381,6 +382,8 @@
                     <button onclick="submitPair()" class="btn-chunky px-7 py-2.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold text-base shadow-[0_4px_0_#047857]"><i class="fa-solid fa-check-circle mr-1"></i> Check Answer</button>
                 </div>
             </div>
+=======
+>>>>>>> parent of 2314d2e (Update)
             <!-- INTERACTION MODE B: COMPREHENSION CHOICE -->
             <div id="interaction-choice-area" class="hidden w-full max-w-3xl flex flex-col gap-2.5 mb-2">
             </div>
@@ -1002,11 +1005,17 @@
             const tilesArea = document.getElementById("interaction-tiles-area");
             const choiceArea = document.getElementById("interaction-choice-area");
 
+<<<<<<< HEAD
             setupTextArea(item); setupOrderArea(item); setupPairArea(item);
             if (item.type === "dictation" || item.type === "proof") {
                 tilesArea.classList.add("hidden"); choiceArea.classList.add("hidden");
             } else if (item.type === "order" || item.type === "match" || item.type === "sort") {
                 tilesArea.classList.add("hidden"); choiceArea.classList.add("hidden");
+=======
+            setupTextArea(item);
+            if (item.type === "dictation" || item.type === "proof") {
+                tilesArea.classList.add("hidden"); choiceArea.classList.add("hidden");
+>>>>>>> parent of 2314d2e (Update)
             } else if (item.type === "choice") {
                 tilesArea.classList.add("hidden");
                 choiceArea.classList.remove("hidden");
@@ -1215,10 +1224,13 @@
                 } else if (it.type === "dictation") {
                     const w = it.answer.split(" ");
                     txt = `Tier 2 \u2022 The sentence has ${w.length} words and begins: "${w.slice(0, 2).join(" ")} ..."`;
+<<<<<<< HEAD
                 } else if (it.type === "match" || it.type === "sort") {
                     txt = pairHint();
                 } else if (it.type === "order") {
                     txt = orderHint();
+=======
+>>>>>>> parent of 2314d2e (Update)
                 } else if (it.type === "proof") {
                     const es = it.answer.split(";");
                     txt = `Tier 2 \u2022 There are ${es.length} mistakes. One wrong word starts with "${es[0][0]}".`;
@@ -1229,7 +1241,7 @@
                     txt = `Tier 2 \u2022 The first letter (${ans[0]}) is locked in. Build the rest!`;
                 }
             } else {
-                txt = `Tier 3 \u2022 The answer is: ${fmtAns(it)}`;
+                txt = `Tier 3 \u2022 The answer is: ${it.type === "proof" ? it.answer.replace(/;/g, ", ").replace(/>/g, " \u2192 ") : it.answer}`;
             }
             document.getElementById("scaffold-hint-text").textContent = txt;
             document.getElementById("scaffold-hint-box").classList.remove("hidden");
@@ -1281,7 +1293,7 @@
             if (SRV.token && !state.placement) reportProgress(item, itemAccuracy, elapsed, state.hintTier, state.mistakes, earned);
 
             document.getElementById("success-heading").textContent = state.mistakes === 0 ? "First-Try Mastery!" : "Great Persistence!";
-            document.getElementById("success-explanation").textContent = `Answer: ${fmtAns(item)}${state.styleNote || ""}`;
+            document.getElementById("success-explanation").textContent = `Answer: ${item.type === "proof" ? item.answer.replace(/;/g, ", ").replace(/>/g, " \u2192 ") : item.answer}${state.styleNote || ""}`;
             document.getElementById("breakdown-points").textContent = `+${earned} pts`;
             document.getElementById("breakdown-acc-label").textContent = `${itemAccuracy}% (${state.mistakes} retries)`;
             document.getElementById("breakdown-hint-label").textContent = state.hintUsed ? "Used Scaffold Hint" : "Independent";
@@ -2098,8 +2110,11 @@
             if (it.passage && it.type !== "proof") h += `<div class="bg-sky-50 rounded-2xl border-2 border-sky-200 p-3 mb-3 font-semibold whitespace-pre-line">${escapeHtml(it.passage)}</div>`;
             h += `<p class="font-bold text-xl mb-3">${escapeHtml(it.prompt)}</p>`;
             if (it.type === "choice") h += it.choices.map((c, k) => `<button onclick="asSet(${k})" class="block w-full text-left p-3 mb-2 rounded-2xl border-2 font-bold ${c === v ? "bg-emerald-100 border-emerald-500" : "bg-white border-slate-200"}">${escapeHtml(c)}</button>`).join("");
+<<<<<<< HEAD
             else if (it.type === "order") h += asOrderHtml(it);
             else if (it.type === "match" || it.type === "sort") h += asPairHtml(it);
+=======
+>>>>>>> parent of 2314d2e (Update)
             else if (it.type === "proof") h += `<p class="text-xs font-bold text-slate-500 mb-1">Edit the text to fix the mistakes.</p><textarea rows="4" oninput="AS.ans['${it.id}']=this.value" class="w-full border-4 border-sky-300 rounded-2xl p-3 text-lg font-semibold">${escapeHtml(v || it.passage)}</textarea>`;
             else {
                 if (it.type === "dictation") h += `<div class="mb-2 flex gap-2"><button class="${BIG}" onclick="asSay(false)">Hear sentence</button><button class="${BIG}" onclick="asSay(true)">Slowly</button></div>`;
@@ -2155,7 +2170,11 @@ function printBadges(idx) {
 }
 
         // ===== Server practice bank, word-bank chips, skill tags =====
+<<<<<<< HEAD
         const SKILL_LABEL = { literal: "Literal", inference: "Inference", evaluation: "Evaluation", vocab: "Vocabulary", main: "Main idea", tf: "True / false / not stated", cause: "Cause and effect", pov: "Point of view", fact: "Fact and opinion", purpose: "Purpose", title: "Titles", grammar: "Grammar", homophones: "Homophones", reference: "Dictionary skills", syntax: "Sentence building", sequence: "Sequencing", morphology: "Word structure", roots: "Word roots", register: "Register", pairs: "Matching pairs", sorting: "Sorting", figurative: "Figurative language", poetry: "Poetry" };
+=======
+        const SKILL_LABEL = { literal: "Literal", inference: "Inference", evaluation: "Evaluation", vocab: "Vocabulary", main: "Main idea", tf: "True / false / not stated", cause: "Cause and effect", pov: "Point of view", fact: "Fact and opinion", purpose: "Purpose", title: "Titles", grammar: "Grammar", homophones: "Homophones", reference: "Dictionary skills", morphology: "Word structure", roots: "Word roots", register: "Register" };
+>>>>>>> parent of 2314d2e (Update)
 
         function renderBank(item) {
             const clue = document.getElementById("clue-text");
@@ -2187,6 +2206,7 @@ function printBadges(idx) {
             }
             startLevelLocal(levelNum);
         }
+<<<<<<< HEAD
 
         // ===== Word / sentence ordering (patch_order) =====
         const orderParts = a => a.indexOf("~") > -1 ? a.split("~") : a.split(" ");
@@ -2457,6 +2477,8 @@ function flGuide() {
 }
 function renderFlHistory() { document.getElementById("fl-history").innerHTML = rrHistHtml((getActiveLearner().fluency || []).slice(-6).reverse()); }
 
+=======
+>>>>>>> parent of 2314d2e (Update)
 </script>
 </body>
 </html>

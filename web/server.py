@@ -155,6 +155,9 @@ def mark(it, r):
     t = it["type"]; r = "" if r is None else str(r)
     if t == "tiles": return 1.0 if re.sub(r"[^A-Za-z]", "", r).upper() == it["answer"].upper() else 0.0
     if t == "choice": return 1.0 if r.strip() == it["answer"].strip() else 0.0
+    if t == "order":
+        a = it["answer"]; want = a.split("~") if "~" in a else a.split(); got = r.split("~") if r else []
+        return sum(1 for i, w in enumerate(want) if i < len(got) and got[i] == w) / max(1, len(want))
     if t == "dictation":
         a, b = norm(r), norm(it["answer"])
         return sum(1 for i, w in enumerate(b) if i < len(a) and a[i] == w) / max(1, len(b))
@@ -172,7 +175,7 @@ def import_bank(text):
     for ln in text.splitlines():
         p = [x.strip() for x in ln.split("|")]
         if len(p) < 4 or not p[0].isdigit() or not 1 <= int(p[0]) <= 12: continue
-        ty = {"c": "choice", "d": "dictation", "p": "proof"}.get(p[1][:1].lower(), "tiles")
+        ty = {"c": "choice", "d": "dictation", "p": "proof", "o": "order"}.get(p[1][:1].lower(), "tiles")  # patch_order
         ans = re.sub(r"[^A-Za-z]", "", p[3]).upper() if ty == "tiles" else p[3]
         wr = [w.strip() for w in re.split(r"[;~]", p[6]) if w.strip()] if len(p) > 6 else []
         psg = p[5] if len(p) > 5 else ""
@@ -385,7 +388,7 @@ class H(BaseHTTPRequestHandler):
         A = D["assessments"]; op = b.get("op")
         if op == "save":
             a = b.get("assessment") or {}
-            items = [i for i in a.get("items", []) if isinstance(i, dict) and i.get("type") in ("tiles", "choice", "dictation", "proof") and i.get("answer")][:60]
+            items = [i for i in a.get("items", []) if isinstance(i, dict) and i.get("type") in ("tiles", "choice", "dictation", "proof", "order") and i.get("answer")][:60]
             if not str(a.get("title", "")).strip() or not items or not a.get("cls"): return self.send(400, {"error": "A title, a class and at least one item are needed"})
             ex = next((x for x in A if x["id"] == a.get("id")), None)
             if ex and ex["results"]: return self.send(400, {"error": "Results exist, so this assessment can no longer be edited"})
@@ -419,6 +422,11 @@ class H(BaseHTTPRequestHandler):
                 o = {"id": it["id"], "type": it["type"], "prompt": it["prompt"], "passage": it.get("passage", "")}
                 if it["type"] == "choice": ch = [it["answer"]] + list(it.get("wrong", [])); rnd.shuffle(ch); ch = ["True", "False", "Not stated"] if sorted(ch) == ["False", "Not stated", "True"] else ch; o["choices"] = ch
                 if it["type"] == "dictation": o["say"] = it["answer"]  # needed for text-to-speech
+                if it["type"] == "order":
+                    pcs = it["answer"].split("~") if "~" in it["answer"] else it["answer"].split(); o["pieces"] = pcs[:]
+                    for _ in range(8):
+                        rnd.shuffle(o["pieces"])
+                        if o["pieces"] != pcs: break
                 items.append(o)
             return self.send(200, {"title": a["title"], "limit": a["limit"], "remaining": max(0, int(st + a["limit"] * 60 - now)) if a["limit"] else 0, "items": items})
         ans = b.get("answers") if isinstance(b.get("answers"), dict) else {}
